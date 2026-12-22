@@ -106,16 +106,22 @@ nav b{display:flex;align-items:center;gap:9px}nav svg.logo{width:30px;height:30p
 @media(max-width:700px){nav b{justify-content:center}}
 /* celular */
 @media(max-width:700px){
-nav{inset:auto 0 0 0;width:auto;flex-direction:row;gap:0;padding:4px 2px calc(4px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid var(--line);z-index:5}
-nav b{display:none}nav button{flex:1;min-width:0;flex-direction:column;gap:2px;padding:7px 0 4px;border-radius:12px}
-nav button::after{font-size:.62rem;line-height:1.2}nav button[data-v=home]::after{content:'Início'}nav button[data-v=study]::after{content:'Sessão'}nav button[data-v=errors]::after{content:'Erros'}nav button[data-v=fav]::after{content:'Favoritos'}nav button[data-v=lists]::after{content:'Bancos'}nav button[data-v=stats]::after{content:'Gráficos'}nav button[data-v=theme]::after{content:'Ajustes'}
-main{margin-left:0;padding:calc(14px + env(safe-area-inset-top)) 10px calc(90px + env(safe-area-inset-bottom))}
+nav{inset:auto 8px calc(8px + env(safe-area-inset-bottom)) 8px;width:auto;height:auto;flex-direction:row;gap:4px;padding:6px;border:1px solid var(--line);border-radius:22px;background:var(--card);z-index:5}
+nav b{display:none}nav button{flex:1;min-width:0;flex-direction:column;justify-content:center;gap:4px;min-height:54px;padding:6px 0;margin:0;border-radius:16px}
+nav svg{width:23px;height:23px}
+nav button::after{font-size:.74rem;line-height:1.2}nav button[data-v=home]::after{content:'Início'}nav button[data-v=study]::after{content:'Sessão'}nav button[data-v=lists]::after{content:'Bancos'}nav button[data-v=stats]::after{content:'Progresso'}nav button[data-v=more]::after{content:'Mais'}
+nav button[data-v=errors],nav button[data-v=fav],nav button[data-v=theme]{display:none}
+nav button.on{background:color-mix(in srgb,var(--acc) 18%,var(--card));color:var(--acc)}
+main{margin-left:0;padding:calc(14px + env(safe-area-inset-top)) 10px calc(100px + env(safe-area-inset-bottom))}
 .focus main,body.quiz main{padding-top:calc(12px + env(safe-area-inset-top))}
 body{overscroll-behavior-y:contain}button{touch-action:manipulation}input,select,textarea{max-width:100%;min-height:44px}
 .qnav{position:fixed;inset:auto 0 0 0;margin:0;z-index:4;background:var(--side);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
 .qz{padding-bottom:20px}.strike{width:40px;height:40px;right:8px}
 }
 .syncbar{justify-content:flex-end;align-items:center;margin-bottom:10px}
+nav button.more{display:none}@media(max-width:700px){nav button.more{display:flex}}
+.mitem{display:flex;align-items:center;gap:16px;width:100%;text-align:left;background:var(--card);border-radius:18px;padding:18px;margin-bottom:12px}
+.mitem svg{width:24px;height:24px;flex:none;fill:none;stroke:var(--acc);stroke-width:1.8}.mitem span{flex:1;display:flex;flex-direction:column;gap:3px}.mitem small{color:var(--mut)}.mitem i{font-style:normal;color:var(--mut);font-size:1.4rem}
 </style></head><body><nav id="nav"></nav><main><div id="app">Carregando…</div></main><div id="toast" role="status"></div><dialog id="dlg"></dialog>
 <script id="parser">
 /* Cada linha: Área|Tópico:palavras-chave (sem acento, casam pelo início da palavra) */
@@ -370,6 +376,8 @@ const full=q=>`<p class="q">${esc(q.stem)}\n\n${esc(q.alts.map(a=>a[0]+') '+a[1]
 const entry=(q,info,extra='')=>`<details class="entry"><summary><span class="clip">${esc(q.stem)}</span><small>${info}</small></summary>${full(q)}${extra}</details>`;
 const doubt=q=>!q.fix&&(q.sure===false||q.topic==='Outros'||q.sub==='Geral');
 const V={
+more(){const item=(v,t,d)=>`<button class="mitem" data-a="go" data-v="${v}">${NAV.find(x=>x[0]===v)[1]}<span><b>${t}</b><small>${d}</small></span><i>›</i></button>`,plural=(n,um,muitos)=>n+' '+(n===1?um:muitos);
+  return'<h2>Mais</h2>'+item('errors','Meus erros',plural(Object.keys(S.rev).length,'questão em revisão','questões em revisão'))+item('fav','Meus favoritos',plural(Object.keys(S.fav).length,'questão salva','questões salvas'))+item('theme','Personalização','Tema, meta, sincronização e backup')},
 home(){if(!S.lists.length)return`<header><h1>Bem-vindo ao MedQuest</h1><p class="mut">Importe um arquivo .txt para começar. Já tem um backup? Restaure em Personalização.</p></header><button class="p" data-a="go" data-v="lists">Importar banco</button>`;
  const d=daily(),ok=d.done>=d.meta,s=streak(),si=S.ses.findIndex(x=>x.ids.some(k=>!x.done[k])),bank=S.lists.find(l=>pending(all().filter(q=>q.l===l.id)).length),
  old=!S.lastBackup||(new Date(day())-new Date(S.lastBackup))/864e5>=7,
@@ -405,11 +413,16 @@ stats(){const p=period(off),now=day(),days=p.pts.flatMap(x=>x.days).filter(d=>d.
  return`<header><h1>Estatísticas</h1></header><section><div class="seg">${[['s','Semana'],['m','Mês'],['a','Ano']].map(([k,l])=>`<button class="${per===k?'on':''}" data-a="per" data-v="${k}">${l}</button>`).join('')}</div><div class="per"><button data-a="off" data-v="-1" aria-label="Anterior">‹</button>${p.title}<button data-a="off" data-v="1" aria-label="Seguinte" ${off<0?'':'disabled'}>›</button></div><div class="big">${tot}</div><p class="mut" style="text-align:center;margin:0 0 8px">questões</p>${chart(p)}<div class="cards"><div><b>${diff===null?'-':(diff>0?'+':'')+diff+'%'}</b><small>vs anterior</small></div><div><b>${act?Math.round(tot/act):0}</b><small>média/dia</small></div><div><b>${sum(Object.values(S.days),'n')}</b><small>total geral</small></div></div><div class="cards"><div><b>${best}</b><small>melhor dia</small></div><div><b>${tot?pct(sum(days,'ok'),tot)+'%':'-'}</b><small>acertos</small></div><div><b>${streak()}</b><small>dias seguidos</small></div></div></section>
  <section><h3>Acerto por tópico</h3>${topics(done).map(t=>{const a=done.filter(q=>q.topic===t),ok=a.filter(q=>S.hist[q.k]).length;return`<div class="row" style="justify-content:space-between;margin-bottom:2px"><span>${esc(t)}</span><small>${ok}/${a.length} · ${pct(ok,a.length)}%</small></div>${bar(ok,a.length)}`}).join('')||'<span class="mut">Responda questões para ver.</span>'}</section>`}};
 const NAV=[['home','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>','Início'],['study','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>','Criar Sessão'],['errors','<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg>','Meus erros'],['fav','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg>','Meus favoritos'],['lists','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/></svg>','Bancos'],['stats','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg>','Estatísticas'],['theme','<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 000-18z" fill="currentColor"/></svg>','Personalização']];
+/* no celular a barra tem cinco itens; o resto fica em "Mais" */
+const EXTRA=['errors','fav','theme'],svg=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`,mq=matchMedia('(max-width:700px)');
+const MOBI={study:svg('<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z"/>'),lists:svg('<path d="M3 9l9-5 9 5zM6 10v8M10 10v8M14 10v8M18 10v8M3 21h18"/>')};
+mq.addEventListener('change',()=>draw());
 /* mesmo desenho do medquest.ico, na cor da paleta */
 const logo=c=>`<svg xmlns="http://www.w3.org/2000/svg" class="logo" viewBox="0 0 256 256" aria-hidden="true"><rect x="10" y="10" width="236" height="236" rx="55" style="fill:${c}"/><path style="fill:#fff" d="M115 53h26a12 12 0 0 1 12 12v38h38a12 12 0 0 1 12 12v26a12 12 0 0 1-12 12h-38v38a12 12 0 0 1-12 12h-26a12 12 0 0 1-12-12v-38H65a12 12 0 0 1-12-12v-26a12 12 0 0 1 12-12h38V65a12 12 0 0 1 12-12z"/></svg>`;
 function draw(){const r=document.documentElement;r.classList.toggle('light',S.light);r.style.setProperty('--acc',(PALS[S.pal]||PALS.verde)[1]);document.body.classList.toggle('focus',view==='study'&&!!cur);
  const acc=(PALS[S.pal]||PALS.verde)[1],ic=$('link[rel="icon"]');ic.type='image/svg+xml';ic.href='data:image/svg+xml,'+encodeURIComponent(logo(acc));
- $('#nav').innerHTML='<b>'+logo('var(--acc)')+'<span>MedQuest</span></b>'+NAV.map(([k,i,v])=>`<button class="${view===k?'on':''}" data-a="go" data-v="${k}" title="${v}">${i}<span>${v}</span></button>`).join('');
+ $('#nav').innerHTML='<b>'+logo('var(--acc)')+'<span>MedQuest</span></b>'+NAV.map(([k,i,v])=>`<button class="${view===k?'on':''}" data-a="go" data-v="${k}" title="${v}">${mq.matches&&MOBI[k]||i}<span>${v}</span></button>`).join('')+
+  `<button class="more ${view==='more'||EXTRA.includes(view)?'on':''}" data-a="go" data-v="more">${svg('<path d="M4 6h16M4 12h16M4 18h16"/>')}<span>Mais</span></button>`;
  $('#app').innerHTML=(view!=='home'||cur?'<button class="back" data-a="back"><span aria-hidden="true">‹</span>Voltar</button>':'')+(view==='home'?syncBar():'')+V[view]();document.body.classList.toggle('quiz',!!$('.qz'));
  const m=$('.qmap'),c=m?.querySelector('.cur');if(c)m.scrollTop=c.offsetTop-m.clientHeight/2}
 
@@ -537,7 +550,7 @@ function loadSync(){const g=db.transaction('k').objectStore('k').get('sync');g.o
 const unsent=()=>!sy.base||!same(shared(),sy.base);
 const syncButton=()=>`<button class="p" data-a="syncnow" ${syBusy?'disabled':''}>${syBusy?'Sincronizando…':'⟳ Sincronizar'}</button>`;
 function syncBar(){return sy?`<div class="row syncbar">${syncButton()}<small>${syErr?'⚠ '+esc(syMsg):unsent()?'● Há mudanças não enviadas':sy.at?'Última sincronização: '+sy.at:''}</small></div>`:'<div class="row syncbar"><button data-a="go" data-v="theme">⟳ Configurar sincronização</button></div>'}
-function syncCard(){return`<section><h3>Sincronização</h3><small>Versão de 22/12 · sincronização manual</small>`+(sy?`<p class="mut">Repositório <b>${esc(sy.repo)}</b><br>${syErr?'⚠ '+esc(syMsg):sy.at?'Última sincronização: '+sy.at:'Ainda não sincronizado.'}${unsent()?'<br>● Há mudanças não enviadas':''}</p><div class="row">${syncButton()}<button data-a="syncoff">Desconectar</button></div>`
+function syncCard(){return`<section><h3>Sincronização</h3><small>Versão de 22/12 · sincronização manual · menu "Mais"</small>`+(sy?`<p class="mut">Repositório <b>${esc(sy.repo)}</b><br>${syErr?'⚠ '+esc(syMsg):sy.at?'Última sincronização: '+sy.at:'Ainda não sincronizado.'}${unsent()?'<br>● Há mudanças não enviadas':''}</p><div class="row">${syncButton()}<button data-a="syncoff">Desconectar</button></div>`
  :`<p class="mut">Use o mesmo repositório privado do GitHub e um token em cada aparelho.</p><div class="row"><input id="syrepo" placeholder="usuario/medquest-dados" autocapitalize="off" autocomplete="off" aria-label="Repositório"><input id="sytoken" type="password" placeholder="Token (github_pat_…)" autocomplete="off" aria-label="Token"><button class="p" data-a="syncon">Conectar</button></div>`)+'</section>'}
 async function syncConnect(){
   const repo=$('#syrepo').value.trim().replace(/^https:\/\/github\.com\//,'').replace(/\/$/,''),token=$('#sytoken').value.trim();
