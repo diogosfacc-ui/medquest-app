@@ -130,6 +130,34 @@ h4{margin:24px 0 10px}header h1{margin-bottom:4px}
 .ar summary{list-style:none;cursor:pointer}.ar[open]{padding-bottom:10px}.ar>div{padding-left:4px}
 .ico{border-radius:50%;background:var(--c);width:48px;height:48px;flex:none}.ico svg{width:28px;height:28px;fill:#f4f7ff;stroke:none}.ico svg .s{fill:none;stroke:#f4f7ff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ico.mini{display:inline-grid;width:28px;height:28px;margin-right:6px;vertical-align:middle}.ico.mini svg{width:17px;height:17px}.ah{display:flex;align-items:center;gap:12px}.kpis button{gap:4px}.kpis .ico{width:36px;height:36px}.kpis .ico svg{width:21px;height:21px}
+/* início */
+.task{padding:22px}.task>small{text-transform:uppercase;letter-spacing:.08em;color:var(--mut);font-weight:700}.task .num{margin:8px 0 2px}.task .p{width:100%;margin-top:14px;padding:13px}
+.stats{text-align:center;color:var(--mut);font-size:.9rem}button.link{background:none;border:0;padding:0;color:var(--acc);font-weight:600;font-size:inherit}
+.hrow{display:flex;justify-content:space-between;align-items:center}
+.lrow{display:flex;align-items:center;gap:8px}.lrow+.lrow,.lcfg+.lrow{border-top:1px solid var(--line)}.lmain{flex:1;min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:5px;text-align:left;background:none;border:0;padding:12px 0}.lmain small{color:var(--mut)}
+.gear{width:40px;height:40px;flex:none;display:grid;place-items:center;padding:0;border-radius:50%;background:none;border:0;color:var(--mut)}.gear:hover,.gear[aria-expanded=true]{background:var(--in);color:var(--acc)}.gear svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+.lcfg{display:flex;flex-direction:column;gap:10px;align-items:flex-start;padding:4px 0 14px}.lcfg input{width:120px;margin:0 6px}
+.areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-bottom:16px}.areas button{display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;border-radius:16px;padding:12px 4px;font-size:.8rem;line-height:1.3}.areas button:hover{background:var(--card)}
+.lcfg button.link{color:var(--no)}
+#dlg h3{margin-top:0}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fields label{display:flex;flex-direction:column;justify-content:space-between;gap:6px;font-size:.85rem;color:var(--mut)}.fields input{width:100%;margin:0;box-sizing:border-box}
+.dfoot{display:flex;gap:8px;justify-content:flex-end}.dfoot .del{margin-right:auto;background:none;border:0;padding-left:0;color:var(--no)}
+.hrow h4{margin:24px 0 10px}.hrow button{margin-top:14px}
+#dlg .fields input{font-size:1rem;color:var(--ink);padding:10px 12px}#dlg #cw{margin-top:12px;font-size:.9rem}
+/* formulários */
+#app input:not([type=checkbox]):not([type=radio]),#app select{box-sizing:border-box;max-width:100%}
+#sn,.stack input,#app select[id=ls]{width:100%}.stack{display:flex;flex-direction:column;gap:10px}#sn{margin-bottom:10px}#app .fields{margin-bottom:4px}#app .fields input{width:100%}
+input[type=file]{width:100%}input[type=file]::file-selector-button{font:inherit;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin-right:12px;cursor:pointer}
+#cw{margin:10px 0 16px}#app section{margin-bottom:12px}
+.areas{grid-template-columns:repeat(auto-fill,minmax(100px,1fr));align-items:start}
+/* acerto por área */
+.ar+.ar{border-top:1px solid var(--line)}.ar summary{display:grid;grid-template-columns:minmax(0,1fr) 14px;gap:12px;align-items:center;padding:12px 0}.ar summary::-webkit-details-marker{display:none}
+.ar summary .ico{width:40px;height:40px;margin:0}.ar summary .ico svg{width:22px;height:22px}.arh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}.arh small{white-space:nowrap}.ar .bar{margin:0}
+.ar summary>i{font-style:normal;color:var(--mut);font-size:1.3rem;text-align:center;transition:transform .15s}.ar[open] summary>i{transform:rotate(90deg)}.ar>.artop{padding:0 26px 4px 14px}.ar .artop>div{padding:8px 0;font-size:.9rem}
+/* áreas: lista simples */
+.acards{background:var(--card);border-radius:18px;padding:2px 16px;margin-bottom:16px}
+.acards button{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:none;border:0;border-radius:0;padding:13px 0}
+.acards button+button{border-top:1px solid var(--line)}.acards button span{flex:1}.acards button:hover span{color:var(--acc)}
+.acards small{color:var(--mut)}.acards i{font-style:normal;color:var(--mut);font-size:1.2rem}
 </style></head><body><nav id="nav"></nav><main><div id="app">Carregando…</div></main><div id="toast" role="status"></div><dialog id="dlg"></dialog>
 <script id="parser">
 /* Cada linha: Área|Tópico:palavras-chave (sem acento, casam pelo início da palavra) */
@@ -298,7 +326,7 @@ const clearF=()=>{filt.clear();filtS.clear()};
 const sk=q=>q.topic+'|'+(q.sub||'Geral');
 /* tópico marcado vale inteiro, a menos que haja subtópicos marcados dentro dele */
 const byT=qs=>{if(!filt.size&&!filtS.size)return qs;const narrowed=new Set([...filtS].map(k=>k.slice(0,k.lastIndexOf('|'))));return qs.filter(q=>filtS.has(sk(q))||filt.has(q.topic)&&!narrowed.has(q.topic))};
-function subChips(qs){if(!qs.length)return'';const ts=topics(qs).filter(t=>!filt.size&&!filtS.size||filt.has(t)||[...filtS].some(k=>k.startsWith(t+'|')));
+function subChips(qs){if(!qs.length)return'';const ts=topics(qs);
   return`<details class="filter" ${filtS.size?'open':''}><summary>Filtrar por subtópico${filtS.size?` (${filtS.size})`:''}</summary>`+ts.map(t=>{const x=qs.filter(q=>q.topic===t),names=[...new Set(x.map(q=>q.sub||'Geral'))].sort((a,b)=>a.localeCompare(b));
   return`<small>${esc(t)}</small><div class="row">${names.map(n=>{const k=t+'|'+n;return`<button class="chip ${filtS.has(k)?'on':''}" data-a="subchip" data-v="${esc(k)}">${esc(n)} (${x.filter(q=>sk(q)===k).length})</button>`}).join('')}</div>`}).join('')+'</details>'}
 const pending=qs=>qs.filter(q=>!S.seen[q.k]);
@@ -333,11 +361,14 @@ async function restore(j){const type=j.type||(j.lists&&j.prof?'full':null),d=j.d
 const asTxt=l=>l.qs.map(q=>`${q.id}) ${q.stem}\n${q.alts.map(a=>a[0]+') '+a[1]).join('\n')}`).join('\n\n')+'\n\nGABARITO\n\n'+l.qs.map(q=>`${q.id}. ${q.com}${q.g&&key(q.com)!==q.g?' Gabarito: '+q.g:''}`).join('\n\n');
 
 /* ---------- metas ---------- */
-function goal(s){const done=s.ids.filter(k=>s.done[k]).length,before=s.ids.filter(k=>s.done[k]&&s.done[k]<day()).length;
- const left=Math.max(1,s.days-Math.round((new Date(day())-new Date(s.start))/864e5));return{done,now:done-before,left,meta:Math.ceil((s.ids.length-before)/left)}}
-function daily(){const g=S.ses.map(goal).filter(x=>x.meta>0);
- if(g.length)return{meta:g.reduce((a,x)=>a+x.meta,0),done:g.reduce((a,x)=>a+Math.min(x.now,x.meta),0),ses:true};
- return{meta:S.goal,done:Object.values(S.seen).filter(d=>d===day()).length}}
+function goal(s){const done=s.ids.filter(k=>s.done[k]).length,before=s.ids.filter(k=>s.done[k]&&s.done[k]<day()).length,el=Math.round((new Date(day())-new Date(s.start))/864e5);
+ const left=Math.max(1,s.days-el),rest=s.ids.length-before,need=Math.ceil(rest/left),meta=s.max?Math.min(need,s.max):need;
+ return{done,now:done-before,left,el,meta,over:meta<need?Math.ceil(rest/meta):0}}
+/* tarefa diária: a cota de hoje de cada lista, sem repetir questões. O que sobrar de um dia é redividido nos seguintes. */
+function task(){const has=new Set(all().map(q=>q.k)),done=new Set,pend=new Set;
+ for(const x of S.ses){const g=goal(x);x.ids.filter(k=>x.done[k]===day()).slice(0,g.meta).forEach(k=>done.add(k));x.ids.filter(k=>has.has(k)&&!x.done[k]).slice(0,Math.max(0,g.meta-g.now)).forEach(k=>pend.add(k))}
+ done.forEach(k=>pend.delete(k));return{done:done.size,total:done.size+pend.size,pend:[...pend]}}
+function daily(){const t=task();return t.total?{meta:t.total,done:t.done,ses:true}:{meta:S.goal,done:Object.values(S.seen).filter(d=>d===day()).length}}
 function streak(){let d=new Date(),n=0;if(!S.days[day(d)]?.n)d.setDate(d.getDate()-1);while(S.days[day(d)]?.n){n++;d.setDate(d.getDate()-1)}return n}
 function celebrate(){const t=$('#toast');t.textContent=' Meta de hoje cumprida!';t.style.display='block';setTimeout(()=>t.style.display='none',4000);
  for(let i=0;i<60;i++){const c=document.createElement('i');c.className='cf';c.style.cssText=`left:${Math.random()*100}vw;background:${['var(--acc)','#ffb340','#5ac8fa','#ff6961'][i%4]};animation-delay:${Math.random()*.6}s`;document.body.append(c);setTimeout(()=>c.remove(),3200)}}
@@ -383,58 +414,39 @@ const tell=m=>popup(m),ask=m=>popup(m,{cancel:true});
 const full=q=>`<p class="q">${esc(q.stem)}\n\n${esc(q.alts.map(a=>a[0]+') '+a[1]).join('\n'))}</p><details><summary>Ver gabarito e comentário</summary><p class="q">Gabarito: ${q.g||'não identificado'}\n\n${esc(q.com)}</p></details>`;
 const entry=(q,info,extra='')=>`<details class="entry"><summary><span class="clip">${esc(q.stem)}</span><small>${info}</small></summary>${full(q)}${extra}</details>`;
 const doubt=q=>!q.fix&&(q.sure===false||q.topic==='Outros'||q.sub==='Geral');
-/* ilustrações próprias: [cor do círculo, desenho em 24x24]; class s = traço, o resto é preenchido */
-const ART={
-steth:['#1f6f8b','<path class="s" d="M6 3v6a4.5 4.5 0 009 0V3M10.500 13.500v2a5 5 0 0010 0v-2"/><circle cx="20.500" cy="11" r="2.600"/>'],
-scalpel:['#1f7a52','<path d="M21 3c-5 .5-9 4-11.500 8.500l3 3C17 12 20.500 8 21 3z"/><path d="M9 12.500l2.500 2.500L5 21.500a1.800 1.800 0 01-2.500-2.500z"/>'],
-baby:['#b7791f','<path d="M12 3a9 9 0 100 18 9 9 0 000-18zm-3.500 9a1.400 1.400 0 110-2.800 1.400 1.400 0 010 2.800zm7 0a1.400 1.400 0 110-2.800 1.400 1.400 0 010 2.800zM8.500 14.500h7a3.500 3.500 0 01-7 0z" fill-rule="evenodd"/><path class="s" d="M12 3c0-2 3-2 2.500 0"/>'],
-preg:['#a8457a','<circle cx="11" cy="4" r="2.700"/><path d="M8 9a2.500 2.500 0 015 0c3.500 1 5 3.500 4 6-1 2-3 2-4 1.500V22h-2.500v-4H10v4H7.500z"/>'],
-shield:['#3b5bb5','<path d="M12 2l8 3v6c0 5.500-3.500 9-8 11-4.500-2-8-5.500-8-11V5zm-1.200 13.800l5.700-5.700-1.700-1.700-4 4-1.800-1.800-1.700 1.700z" fill-rule="evenodd"/>'],
-eye:['#4d5bb0','<path d="M2 12c2.500-4.500 6-7 10-7s7.500 2.500 10 7c-2.500 4.500-6 7-10 7s-7.500-2.500-10-7zm10-4a4 4 0 100 8 4 4 0 000-8z" fill-rule="evenodd"/><circle cx="12" cy="12" r="2"/>'],
-flask:['#0f7f86','<path d="M8 2h8v2h-1v5l5.500 9.500A2.300 2.300 0 0118.500 22h-13a2.300 2.300 0 01-2-3.500L9 9V4H8zm2.800 9l-2.500 4.500h7.400L13.200 11V4h-2.400z" fill-rule="evenodd"/>'],
-folder:['#5d6473','<path d="M3 5h6l2 2.500h10V19H3z"/>'],
-heart:['#a93c4b','<path d="M12 21C5 16 2.500 12.500 2.500 8.500a5 5 0 019.500-2.300 5 5 0 019.500 2.300c0 4-2.500 7.500-9.500 12.500z"/>'],
-lungs:['#2f62a8','<path d="M10.800 2.500h2.400v8l3 2.500-1 1.300-3.200-2.500-3.200 2.500-1-1.300 3-2.500z"/><path d="M9 7c1 0 1.500 1 1.500 2v8c0 3-3.500 4.500-6 4-2-.5-2-3-1.500-6C3.800 10.500 6 7 9 7zm6 0c-1 0-1.500 1-1.500 2v8c0 3 3.500 4.500 6 4 2-.5 2-3 1.500-6C20.200 10.500 18 7 15 7z"/>'],
-brain:['#86469c','<path d="M11.300 3.500C9 2 6.500 3 6 5.500 3.500 6 2.500 8.500 3.500 10.500c-1.500 2-.5 4.500 1.500 5.500 0 3 3 4.500 6.300 3zM12.700 3.500C15 2 17.500 3 18 5.500c2.500.5 3.500 3 2.500 5 1.500 2 .5 4.500-1.500 5.500 0 3-3 4.500-6.300 3z"/><path d="M11 19h2v3h-2z"/>'],
-stomach:['#6d3f9e','<path d="M9 2h3v6c1.500-1 3.500-1.500 5-.5 3 1.500 3.500 6 1.500 9.500-2.500 4-8 5-11.500 3-1.500-1-2-2-2-2l2-2.500c2 1.500 4 1.500 5 0 .8-1.500-.5-2.500-2-3.500-1-1-1-2.500-1-4z"/>'],
-drop:['#a33a3a','<path d="M12 2c4 5.500 7 9.500 7 13a7 7 0 01-14 0c0-3.500 3-7.500 7-13z"/>'],
-virus:['#4c7a2c','<circle cx="12" cy="12" r="5.500"/><path class="s" d="M12 2v5M12 17v5M2 12h5M17 12h5M5 5l3.500 3.500M15.500 15.500L19 19M19 5l-3.500 3.500M8.500 15.500L5 19"/>'],
-kidney:['#8d4a34','<path d="M8 3c3.500 0 4 3.500 2.500 6-1 1.800-1 4.200 0 6 1.500 2.500 1 6-2.500 6-3.500 0-6-4-6-9s2.500-9 6-9zm8 0c-3.500 0-4 3.500-2.500 6 1 1.800 1 4.200 0 6-1.5 2.500-1 6 2.500 6 3.500 0 6-4 6-9s-2.500-9-6-9z"/>'],
-bone:['#7a6a4f','<path d="M15.500 2.500a3 3 0 013 3 3 3 0 11-2 5l-6 6a3 3 0 11-5 2 3 3 0 112-5l6-6a3 3 0 012-5z"/>'],
-ear:['#9a5b2e','<path class="s" d="M6 9a6 6 0 0112 0c0 4-4 4.500-4 8a3.500 3.500 0 01-6.500 1.800M9.500 9.500a2.500 2.500 0 015 0c0 2-3 2-2.500 4.500"/>'],
-mind:['#4f4aa6','<path d="M11 2a8.500 8.500 0 00-8.500 8.500c0 3 1.500 5 3.500 6.500v5h8v-3h3c1.500 0 2-1 2-2.500V14h2.500l-2.800-5C18 5 15 2 11 2z"/>'],
-patch:['#a0662f','<path d="M14.500 3a4.600 4.600 0 016.500 6.500L9.500 21A4.600 4.600 0 013 14.500zM10 10.500v3h3.500V10z" fill-rule="evenodd"/>'],
-drip:['#2b7a70','<path class="s" d="M14 4l6 6M17 7l-9 9-3-3 9-9M11 7l6 6M6.500 17.500L3 21M12 9l2 2"/>'],
-thyroid:['#2d6e8e','<path d="M3 5c4 0 6 3 7.500 6h3C15 8 17 5 21 5c1.500 6 0 14-4 14-2.500 0-3-3-5-3s-2.500 3-5 3C3 19 1.500 11 3 5z"/>'],
-ribbon:['#b0447f','<path class="s" d="M7 21l8-12c2-3 0-6.500-3-6.500S7 6 9 9l8 12"/>'],
-chart:['#3a66a8','<path d="M4 13h4v8H4zM10 4h4v17h-4zM16 9h4v12h-4z"/>'],
-check:['#1f8a4c','<path class="s" d="M5 12.500l4.500 4.500L19 7.500"/>'],
-flame:['#b8561c','<path d="M13 2c1 4 6 6.500 6 12a7 7 0 01-14 0c0-3 1.500-5 3-6 0 2 1 3 2 3 2-2 1-6 3-9z"/>'],
-repeat:['#6b52a8','<path class="s" d="M4 11a8 7 0 0114-4l2 2M20 13a8 7 0 01-14 4l-2-2M20 4v5h-5M4 20v-5h5"/>']};
-const art=(n,cls='')=>`<span class="ico ${cls}" style="--c:${ART[n][0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${ART[n][1]}</svg></span>`;
-const AREAS={'Clínica Médica':'steth','Cirurgia':'scalpel','Pediatria':'baby','Ginecologia e Obstetrícia':'preg','Preventiva':'shield','Especialidades':'eye','Ciências Básicas':'flask','Outros':'folder'};
-const TI=[['cardio|hipertens','heart'],['pneumo|trombo','lungs'],['neuro','brain'],['gastro|intestin|apendic|pâncreas|vesícula|hérnia','stomach'],['hemat','drop'],['infect|sepse|imuniza','virus'],['nefro|urolog|hidroeletr','kidney'],['ortop|reumat|trauma','bone'],['oftalm','eye'],['otorrino','ear'],['psiq','mind'],['derma|queimad|cicatriz','patch'],['diabet|tireoid|endocr','thyroid'],['anest|farmac','drip'],['mama','ribbon'],['neonat|puericul|infância','baby'],['parto|natal|obst','preg'],['epidem','chart']];
-const topicIcon=t=>TI.find(x=>new RegExp(x[0],'i').test(t))?.[1];
+const AREAS={'Clínica Médica': 1, 'Cirurgia': 1, 'Pediatria': 1, 'Ginecologia e Obstetrícia': 1, 'Preventiva': 1, 'Especialidades': 1, 'Ciências Básicas': 1, 'Outros': 1};
 let curArea;
+const GEAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.15 10.08L21.88 10.44L21.88 13.56L19.15 13.92L18.41 15.70L20.09 17.88L17.88 20.09L15.70 18.41L13.92 19.15L13.56 21.88L10.44 21.88L10.08 19.15L8.30 18.41L6.12 20.09L3.91 17.88L5.59 15.70L4.85 13.92L2.12 13.56L2.12 10.44L4.85 10.08L5.59 8.30L3.91 6.12L6.12 3.91L8.30 5.59L10.08 4.85L10.44 2.12L13.56 2.12L13.92 4.85L15.70 5.59L17.88 3.91L20.09 6.12L18.41 8.30Z"/><circle cx="12" cy="12" r="3"/></svg>';
+function listConfig(sid){return new Promise(res=>{const x=S.ses.find(y=>y.sid===sid),g=goal(x),d=$('#dlg');
+ d.innerHTML=`<h3>Ajustar lista</h3><p class="mut">${esc(x.name)}</p><div class="fields"><label>Concluir em (dias)<input id="cd" type="number" min="1" inputmode="numeric" value="${g.left}"></label><label>Máximo por dia<input id="cm" type="number" min="0" inputmode="numeric" value="${x.max||''}" placeholder="Sem limite"></label></div><p class="mut" id="cw"></p><div class="dfoot"><button class="del" value="del">Excluir</button><button value="">Cancelar</button><button class="p" value="ok">Salvar</button></div>`;
+ const days=()=>Math.max(1,Math.round(+$('#cd').value)||g.left),max=()=>Math.max(0,Math.round(+$('#cm').value)||0),
+ preview=()=>{const rest=x.ids.length-(g.done-g.now),need=Math.ceil(rest/days()),q=max()?Math.min(need,max()):need;$('#cw').textContent=`${q} questões por dia`+(q<need?`. Assim leva ${Math.ceil(rest/q)} dias, mais que o prazo.`:'.')};
+ preview();d.oninput=preview;d.onkeydown=e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();d.close('ok')}};
+ d.querySelectorAll('button').forEach(b=>b.onclick=()=>d.close(b.value));d.returnValue='';
+ d.onclose=async()=>{d.oninput=d.onkeydown=null;const v=d.returnValue;if(v==='ok'){x.days=g.el+days();x.max=max()}
+  else if(v==='del'&&await ask('Excluir esta lista?'))S.ses.splice(S.ses.indexOf(x),1);res()};
+ d.showModal()})}
 const V={
 more(){const item=(v,t,d)=>`<button class="mitem" data-a="go" data-v="${v}">${NAV.find(x=>x[0]===v)[1]}<span><b>${t}</b><small>${d}</small></span><i>›</i></button>`,plural=(n,um,muitos)=>n+' '+(n===1?um:muitos);
   return'<h2>Mais</h2>'+item('errors','Meus erros',plural(Object.keys(S.rev).length,'questão em revisão','questões em revisão'))+item('fav','Meus favoritos',plural(Object.keys(S.fav).length,'questão salva','questões salvas'))+`<button class="mitem" data-a="go" data-v="sync">${svg('<path d="M20 7h-9a6 6 0 00-6 6M4 17h9a6 6 0 006-6M17 4l3 3-3 3M7 20l-3-3 3-3"/>')}<span><b>Sincronização</b><small>${sy?(unsent()?'Há mudanças não enviadas':'Em dia neste aparelho'):'Não configurada'}</small></span><i>›</i></button>`+item('theme','Personalização','Tema, meta e backup')},
 home(){if(!S.lists.length)return`<header><h1>Bem-vindo ao MedQuest</h1><p class="mut">Importe um arquivo .txt para começar. Já tem backup ou sincronização? Acesse <b>Mais</b>.</p></header><button class="p" data-a="go" data-v="lists">Importar banco</button>`;
- const d=daily(),st=streak(),qs=all(),due=qs.filter(isDue).length,done=qs.filter(q=>q.k in S.hist),si=S.ses.findIndex(x=>x.ids.some(k=>!x.done[k])),
- go=si>=0?`data-a="run" data-v="${si}"`:'data-a="go" data-v="study"',old=!S.lastBackup||(new Date(day())-new Date(S.lastBackup))/864e5>=7;
- const areas=[...Object.keys(AREAS)].filter(a=>a!=='Outros'||qs.some(q=>areaOf(q.topic)===a)).map(a=>{const x=qs.filter(q=>areaOf(q.topic)===a),n=x.filter(q=>q.k in S.hist).length;
-  return`<button class="tile" data-a="area" data-v="${a}" ${x.length?'':'disabled'}>${art(AREAS[a])}<b>${a}</b><small>${x.length?`${n} de ${x.length}`:'sem questões'}</small>${bar(n,x.length||1)}</button>`}).join('');
+ const t=task(),st=streak(),qs=all(),due=qs.filter(isDue).length,done=qs.filter(q=>q.k in S.hist),old=!S.lastBackup||(new Date(day())-new Date(S.lastBackup))/864e5>=7;
+ const areas=Object.keys(AREAS).filter(a=>qs.some(q=>areaOf(q.topic)===a)).map(a=>{const n=qs.filter(q=>areaOf(q.topic)===a).length;return`<button data-a="area" data-v="${a}"><span>${a}</span><small>${n}</small><i aria-hidden="true">›</i></button>`}).join('');
+ const lists=S.ses.map((x,i)=>{const g=goal(x),f=g.done===x.ids.length;return`<div class="lrow"><button class="lmain" data-a="run" data-v="${i}"><b>${esc(x.name)}</b><small>${f?'Concluída':`Hoje ${Math.min(g.now,g.meta)}/${g.meta} · ${g.left} ${g.left===1?'dia':'dias'}${g.over?' · ⚠ passa do prazo':''}`}</small>${bar(g.done,x.ids.length)}</button><button class="gear" data-a="cfg" data-v="${x.sid}" aria-label="Ajustar lista">${GEAR}</button></div>`}).join('');
+ const card=!S.ses.length?`<p class="mut">Crie uma lista com prazo para receber sua tarefa de cada dia.</p><button class="p" data-a="go" data-v="study">Criar lista</button>`
+  :t.pend.length?`<div class="num">${t.done}<span>/${t.total} questões</span></div>${bar(t.done,t.total)}<button class="p" data-a="daily">${t.done?'Continuar':'Começar'}</button>`
+  :`<div class="num">${t.done}<span>/${t.total}</span></div><p class="mut">Nada pendente por hoje.</p>`;
  return`<header><h1>${greeting()}</h1><p class="mut">${new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}</p></header>
- <section class="hero2"><div><small>Meta de hoje</small><div class="num">${d.done}<span>/${d.meta}</span></div></div><button class="p" ${go}>${si>=0?'Continuar sessão':'Estudar agora'}</button>${bar(Math.min(d.done,d.meta),d.meta)}</section>
- <div class="kpis"><button data-a="reviewall" ${due?'':'disabled'}>${art('repeat')}<b>${due}</b><small>revisões hoje</small></button><button data-a="go" data-v="stats">${art('flame')}<b>${st}</b><small>${st===1?'dia seguido':'dias seguidos'}</small></button><button data-a="go" data-v="stats">${art('check')}<b>${done.length?pct(done.filter(q=>S.hist[q.k]).length,done.length)+'%':'-'}</b><small>acertos</small></button></div>
- <h4>Grandes áreas</h4><div class="tiles">${areas}</div>`+
- (S.ses.length?`<h4>Sessões</h4><section class="list">${S.ses.map((x,i)=>{const g=goal(x),f=g.done===x.ids.length;return`<div class="item"><div><b>${esc(x.name)}</b><small>${f?'Concluída':`Hoje ${Math.min(g.now,g.meta)}/${g.meta} · ${g.left} ${g.left===1?'dia':'dias'}`}</small>${bar(g.done,x.ids.length)}</div><button data-a="run" data-v="${i}">${f?'Revisar':'Abrir'}</button><button class="x" data-a="del" data-v="${i}" aria-label="Excluir sessão">✕</button></div>`}).join('')}</section>`:'')+
+ <section class="task"><small>Tarefa diária</small>${card}</section>
+ <p class="stats">${st} ${st===1?'dia seguido':'dias seguidos'}${done.length?` · ${pct(done.filter(q=>S.hist[q.k]).length,done.length)}% de acertos`:''}${due?` · <button class="link" data-a="reviewall">${due} para revisar</button>`:''}</p>`+
+ (S.ses.length?`<div class="hrow"><h4>Minhas listas</h4><button class="link" data-a="go" data-v="study">+ Nova</button></div><section class="list">${lists}</section>`:'')+
+ `<h4>Áreas</h4><div class="acards">${areas}</div>`+
  (needPerm?`<p class="note">Backup automático pausado. <button data-a="perm">Reativar</button></p>`:old&&!handle&&Object.keys(S.seen).length?`<p class="note">${S.lastBackup?'Último backup há mais de 7 dias.':'Você ainda não fez backup.'} <button data-a="exp" data-v="full">Salvar agora</button></p>`:'')},
 area(){const a=curArea,qs=all().filter(q=>areaOf(q.topic)===a);
- return`<header><h1 class="ah">${art(AREAS[a])} ${a}</h1></header><button class="p wide" data-a="studyarea" data-v="">Estudar toda a área (${qs.length})</button><div class="tiles">${topics(qs).map(t=>{const x=qs.filter(q=>q.topic===t),n=x.filter(q=>q.k in S.hist).length;return`<button class="tile" data-a="studyarea" data-v="${esc(t)}">${art(topicIcon(t)||AREAS[a])}<b>${esc(t)}</b><small>${n} de ${x.length}</small>${bar(n,x.length)}</button>`}).join('')}</div>`},
+ return`<header><h1>${a}</h1></header><button class="p wide" data-a="studyarea" data-v="">Estudar toda a área (${qs.length})</button><div class="tiles">${topics(qs).map(t=>{const x=qs.filter(q=>q.topic===t),n=x.filter(q=>q.k in S.hist).length;return`<button class="tile" data-a="studyarea" data-v="${esc(t)}"><b>${esc(t)}</b><small>${n} de ${x.length}</small>${bar(n,x.length)}</button>`}).join('')}</div>`},
 sync(){return`<header><h1>Sincronização</h1><p class="mut">Sincronize antes de começar a estudar e ao terminar.</p></header>${syncCard()}`},
 study(){if(!cur)return`<header><h1>Criar Sessão</h1></header><section><h3>Treino livre</h3><div class="row">${listSel()}</div><small>Tópicos (nenhum marcado = todos)</small>${chips(pool())}<button class="p" data-a="free">Começar (${byT(pool()).length})</button></section>`+
-  (S.lists.length?`<section><h3>Criar sessão com prazo</h3><div class="row"><input id="sn" placeholder="Nome da sessão"></div><div class="row"><input id="nq" type="number" min="1" value="${Math.min(100,byT(pool()).length)}" style="width:100px" aria-label="Questões"> questões em <input id="nd" type="number" min="1" value="10" style="width:80px" aria-label="Dias"> dias <button class="p" data-a="new">Criar</button></div><small>Usa o banco e os tópicos marcados acima.</small></section>`:'');
+  (S.lists.length?`<section><h3>Nova lista com prazo</h3><input id="sn" placeholder="Nome da lista" aria-label="Nome da lista"><div class="fields"><label>Questões<input id="nq" type="number" min="1" inputmode="numeric" value="${Math.min(100,byT(pool()).length)}"></label><label>Prazo (dias)<input id="nd" type="number" min="1" inputmode="numeric" value="10"></label></div><button class="p wide" data-a="new">Criar lista</button><small>Usa o banco e os tópicos marcados acima.</small></section>`:'');
  const q=cur.qs[cur.i];if(!q)return`<section><h2>Fim</h2><p>${cur.qs.filter(x=>cur.ans[x.k]&&cur.ans[x.k]===x.ref.g).length} acertos em ${cur.qs.length} questões.</p><div class="row"><button data-a="jump" data-v="${cur.qs.length-1}">Voltar às questões</button><button class="p" data-a="go" data-v="home">Início</button></div></section>`;
  const g=q.ref.g,m=sel(q),n=cur.qs.length,done=cur.qs.filter(sel).length;
  const state=x=>{const a=sel(x);return!a?['','não respondida']:!x.ref.g||a==='?'?['done','respondida']:a===x.ref.g?['ok','acertou']:['no','errou']};
@@ -456,8 +468,8 @@ lists(){return`<header><h1>Bancos</h1></header>${S.lists.length?`<section class=
 stats(){const p=period(off),now=day(),days=p.pts.flatMap(x=>x.days).filter(d=>d.key<=now),sum=(a,k)=>a.reduce((s,d)=>s+d[k],0),tot=sum(days,'n'),act=days.filter(d=>d.n).length,best=Math.max(0,...days.map(d=>d.n));
  const prev=period(off-1).pts.flatMap(x=>x.days),pv=sum(off?prev:prev.slice(0,days.length),'n'),diff=pv?Math.round((tot-pv)/pv*100):null;
  const done=all().filter(q=>q.k in S.hist);
- return`<header><h1>Estatísticas</h1></header><section><div class="seg">${[['s','Semana'],['m','Mês'],['a','Ano']].map(([k,l])=>`<button class="${per===k?'on':''}" data-a="per" data-v="${k}">${l}</button>`).join('')}</div><div class="per"><button data-a="off" data-v="-1" aria-label="Anterior">‹</button>${p.title}<button data-a="off" data-v="1" aria-label="Seguinte" ${off<0?'':'disabled'}>›</button></div><div class="big">${tot}</div><p class="mut" style="text-align:center;margin:0 0 8px">questões</p>${chart(p)}<div class="cards"><div><b>${diff===null?'-':(diff>0?'+':'')+diff+'%'}</b><small>vs anterior</small></div><div><b>${act?Math.round(tot/act):0}</b><small>média/dia</small></div><div><b>${sum(Object.values(S.days),'n')}</b><small>total geral</small></div></div><div class="cards"><div><b>${best}</b><small>melhor dia</small></div><div><b>${tot?pct(sum(days,'ok'),tot)+'%':'-'}</b><small>acertos</small></div><div><b>${streak()}</b><small>dias seguidos</small></div></div></section>${calendar()}<section><h3>Acerto por área</h3>${Object.keys(AREAS).map(ar=>{const x=done.filter(q=>areaOf(q.topic)===ar);if(!x.length)return'';const ok=l=>l.filter(q=>S.hist[q.k]).length,line=(n,l)=>`<div class="row" style="justify-content:space-between;margin-bottom:2px"><span>${n}</span><small>${ok(l)}/${l.length} · ${pct(ok(l),l.length)}%</small></div>${bar(ok(l),l.length)}`;
- return`<details class="ar"><summary>${line(art(AREAS[ar],'mini')+' '+ar,x)}</summary>${topics(x).map(t=>line(esc(t),x.filter(q=>q.topic===t))).join('')}</details>`}).join('')||'<span class="mut">Responda questões para ver.</span>'}</section>`}};
+ return`<header><h1>Estatísticas</h1></header><section><div class="seg">${[['s','Semana'],['m','Mês'],['a','Ano']].map(([k,l])=>`<button class="${per===k?'on':''}" data-a="per" data-v="${k}">${l}</button>`).join('')}</div><div class="per"><button data-a="off" data-v="-1" aria-label="Anterior">‹</button>${p.title}<button data-a="off" data-v="1" aria-label="Seguinte" ${off<0?'':'disabled'}>›</button></div><div class="big">${tot}</div><p class="mut" style="text-align:center;margin:0 0 8px">questões</p>${chart(p)}<div class="cards"><div><b>${diff===null?'-':(diff>0?'+':'')+diff+'%'}</b><small>vs anterior</small></div><div><b>${act?Math.round(tot/act):0}</b><small>média/dia</small></div><div><b>${sum(Object.values(S.days),'n')}</b><small>total geral</small></div></div><div class="cards"><div><b>${best}</b><small>melhor dia</small></div><div><b>${tot?pct(sum(days,'ok'),tot)+'%':'-'}</b><small>acertos</small></div><div><b>${streak()}</b><small>dias seguidos</small></div></div></section>${calendar()}<section><h3>Acerto por área</h3>${Object.keys(AREAS).map(ar=>{const x=done.filter(q=>areaOf(q.topic)===ar);if(!x.length)return'';const ok=l=>l.filter(q=>S.hist[q.k]).length,line=(n,l)=>`<div class="arh"><span>${n}</span><small>${ok(l)}/${l.length} · ${pct(ok(l),l.length)}%</small></div>${bar(ok(l),l.length)}`;
+ return`<details class="ar"><summary><div>${line(ar,x)}</div><i aria-hidden="true">›</i></summary><div class="artop">${topics(x).map(t=>`<div>${line(esc(t),x.filter(q=>q.topic===t))}</div>`).join('')}</div></details>`}).join('')||'<span class="mut">Responda questões para ver.</span>'}</section>`}};
 const NAV=[['home','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>','Início'],['study','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>','Criar Sessão'],['errors','<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg>','Meus erros'],['fav','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg>','Meus favoritos'],['lists','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/></svg>','Bancos'],['stats','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg>','Estatísticas'],['theme','<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 000-18z" fill="currentColor"/></svg>','Personalização']];
 /* no celular a barra tem cinco itens; o resto fica em "Mais" */
 const EXTRA=['errors','fav','theme','sync'],svg=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`,mq=matchMedia('(max-width:700px)');
@@ -480,11 +492,12 @@ const shuffle=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])
 function settle(k,ok){const c=cur.chute[k]||={on:false};c.ok=ok;c.normal=S.rev[k]?{...S.rev[k]}:null;applyGuess(k)}
 function applyGuess(k){const c=cur.chute[k];if(!c.ok)return;if(c.on)S.rev[k]={step:0,due:later(GAPS[0]),guess:true};else if(c.normal)S.rev[k]={...c.normal};else delete S.rev[k]}
 function score(q,ok){const t=today();t.n++;if(ok)t.ok++;S.hist[q.k]=ok;review(q.k,ok)}
-const A={area(a){A.go('area');curArea=a},studyarea(t){const x=all().filter(q=>areaOf(q.topic)===curArea&&(!t||q.topic===t)),p=pending(x);start(shuffle(p.length?p:x))},
+const A={async cfg(id){await listConfig(id)},daily(){const m=new Map(all().map(q=>[q.k,q]));start(task().pend.map(k=>m.get(k)));if(cur)cur.daily=true},
+ area(a){A.go('area');curArea=a},studyarea(t){const x=all().filter(q=>areaOf(q.topic)===curArea&&(!t||q.topic===t)),p=pending(x);start(shuffle(p.length?p:x))},
  back(){view=back.pop()||'home';cur=null;ai=null;clearF();scrollTo(0,0)},
  star(k){S.fav[k]?delete S.fav[k]:S.fav[k]=day()},studyfav(){start(byT(pool().filter(q=>S.fav[q.k])))},
  pal(v){S.pal=v},light(v){S.light=v==='1'},cal(v){calOff=Math.min(0,calOff+ +v)},
- go:v=>{if(v!==view&&!cur)back.push(view);view=v;cur=null;ai=null;off=0;clearF();scrollTo(0,0)},chip:v=>{if(!filt.delete(v))return filt.add(v);for(const k of filtS)if(k.startsWith(v+'|'))filtS.delete(k)},subchip:v=>filtS.delete(v)||filtS.add(v),
+ go:v=>{if(v!==view&&!cur)back.push(view);view=v;cur=null;ai=null;off=0;clearF();scrollTo(0,0)},chip:v=>{if(!filt.delete(v))filt.add(v);for(const k of filtS)if(k.startsWith(v+'|'))filtS.delete(k)},subchip:v=>filtS.delete(v)||filtS.add(v),
  new(){const n=+$('#nq').value,d=+$('#nd').value,ids=shuffle(pending(byT(pool()))).slice(0,n).map(q=>q.k);if(!(n>0&&d>0&&ids.length))return tell('Informe quantidade e prazo válidos (com questões ainda não respondidas).');S.ses.push({sid:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:$('#sn').value||'Sessão '+(S.ses.length+1),ids,days:d,start:day(),done:{}});clearF();view='home'},
  run(i){const s=S.ses[i],m=new Map(all().map(q=>[q.k,q]));start(s.ids.filter(k=>m.has(k)).map(k=>m.get(k)),s)},
  free(){start(shuffle(byT(pool())))},redo(){start(shuffle(byT(pool().filter(q=>S.rev[q.k]))))},review(){start(shuffle(byT(pool().filter(isDue))))},
@@ -493,7 +506,7 @@ const A={area(a){A.go('area');curArea=a},studyarea(t){const x=all().filter(q=>ar
  topic(v){const i=v.indexOf('|'),qs=all().filter(q=>q.l===v.slice(0,i)&&q.topic===v.slice(i+1)),p=pending(qs);start(p.length?p:qs)},
  open:id=>open.has(id)?open.delete(id):open.add(id),
  strike(l){const k=cur.qs[cur.i].k,c=cur.cut[k]||[];cur.cut[k]=c.includes(l)?c.filter(x=>x!==l):[...c,l]},
- ans(l){const q=cur.qs[cur.i];if(sel(q))return;if(cur.cut[q.k]?.includes(l))return A.strike(l);const b=daily();cur.ans[q.k]=l;S.seen[q.k]=day();if(cur.ses)cur.ses.done[q.k]=day();today();if(q.ref.g){score(q,l===q.ref.g);settle(q.k,l===q.ref.g)}else today().n++;
+ ans(l){const q=cur.qs[cur.i];if(sel(q))return;if(cur.cut[q.k]?.includes(l))return A.strike(l);const b=daily();cur.ans[q.k]=l;S.seen[q.k]=day();if(cur.ses||cur.daily)for(const x of S.ses)if(x.ids.includes(q.k)){x.done[q.k]=day();(x.ans||={})[q.k]=l}today();if(q.ref.g){score(q,l===q.ref.g);settle(q.k,l===q.ref.g)}else today().n++;
   const d=daily();if(d.meta&&d.done>=d.meta&&!today().goalMet){today().goalMet=true;celebrate()}},
  chute(){const q=cur.qs[cur.i],a=cur.ans[q.k];if(a&&q.ref.g&&cur.chute[q.k]?.ok===undefined)settle(q.k,a===q.ref.g);const c=cur.chute[q.k]||={on:false};c.on=!c.on;applyGuess(q.k)},next(){cur.i++;scrollTo(0,0)},jump(i){cur.i=+i;scrollTo(0,0)},gotopic(t){let i=cur.qs.findIndex(x=>x.topic===t&&!sel(x));if(i<0)i=cur.qs.findIndex(x=>x.topic===t);cur.i=i;scrollTo(0,0)},
  per(v){per=v;off=0},off(v){off=Math.min(0,off+ +v)},
@@ -597,8 +610,8 @@ function loadSync(){const g=db.transaction('k').objectStore('k').get('sync');g.o
 const unsent=()=>!sy.base||!same(shared(),sy.base);
 const syncButton=()=>`<button class="p" data-a="syncnow" ${syBusy?'disabled':''}>${syBusy?'Sincronizando…':'⟳ Sincronizar'}</button>`;
 function syncBar(){return sy?`<div class="row syncbar">${syncButton()}<small>${syErr?'⚠ '+esc(syMsg):unsent()?'● Há mudanças não enviadas':sy.at?'Última sincronização: '+sy.at:''}</small></div>`:'<div class="row syncbar"><button data-a="go" data-v="theme">⟳ Configurar sincronização</button></div>'}
-function syncCard(){return`<section><h3>Sincronização</h3><small>Versão de 22/12 · sincronização manual</small>`+(sy?`<p class="mut">Repositório <b>${esc(sy.repo)}</b><br>${syErr?'⚠ '+esc(syMsg):sy.at?'Última sincronização: '+sy.at:'Ainda não sincronizado.'}${unsent()?'<br>● Há mudanças não enviadas':''}</p><div class="row">${syncButton()}<button data-a="syncoff">Desconectar</button></div>`
- :`<p class="mut">Use o mesmo repositório privado do GitHub e um token em cada aparelho.</p><div class="row"><input id="syrepo" placeholder="usuario/medquest-dados" autocapitalize="off" autocomplete="off" aria-label="Repositório"><input id="sytoken" type="password" placeholder="Token (github_pat_…)" autocomplete="off" aria-label="Token"><button class="p" data-a="syncon">Conectar</button></div>`)+'</section>'}
+function syncCard(){return`<section>`+(sy?`<p class="mut">Repositório <b>${esc(sy.repo)}</b><br>${syErr?'⚠ '+esc(syMsg):sy.at?'Última sincronização: '+sy.at:'Ainda não sincronizado.'}${unsent()?'<br>● Há mudanças não enviadas':''}</p><div class="row">${syncButton()}<button data-a="syncoff">Desconectar</button></div>`
+ :`<p class="mut">Use o mesmo repositório privado do GitHub e um token em cada aparelho.</p><div class="stack"><input id="syrepo" placeholder="usuario/medquest-dados" autocapitalize="off" autocomplete="off" aria-label="Repositório"><input id="sytoken" type="password" placeholder="Token (github_pat_…)" autocomplete="off" aria-label="Token"><button class="p" data-a="syncon">Conectar</button></div>`)+'</section>'}
 async function syncConnect(){
   const repo=$('#syrepo').value.trim().replace(/^https:\/\/github\.com\//,'').replace(/\/$/,''),token=$('#sytoken').value.trim();
   if(!/^[\w.-]+\/[\w.-]+$/.test(repo)||!token)return tell('Informe o repositório no formato usuario/nome e o token.');
