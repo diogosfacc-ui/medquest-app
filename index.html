@@ -158,6 +158,11 @@ input[type=file]{width:100%}input[type=file]::file-selector-button{font:inherit;
 .acards button{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:none;border:0;border-radius:0;padding:13px 0}
 .acards button+button{border-top:1px solid var(--line)}.acards button span{flex:1}.acards button:hover span{color:var(--acc)}
 .acards small{color:var(--mut)}.acards i{font-style:normal;color:var(--mut);font-size:1.2rem}
+/* sem barras de rolagem: roda do mouse, toque ou arrastar */
+*{scrollbar-width:none}*::-webkit-scrollbar{display:none}.qmap,.subj,.qside{user-select:none;overscroll-behavior:contain}.dragging,.dragging button{cursor:grabbing}
+/* modo foco */
+.qtools{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.qz.solo{grid-template-columns:minmax(0,1fr);max-width:820px;margin:0 auto}.qz.solo .subj,.qz.solo .qside{display:none}
+#app .fields{gap:12px;margin:12px 0 0}.fields label{color:var(--mut);font-size:.85rem}.fields input{font-size:1rem}#sn+.fields+.p.wide{margin:18px 0 8px}
 </style></head><body><nav id="nav"></nav><main><div id="app">Carregando…</div></main><div id="toast" role="status"></div><dialog id="dlg"></dialog>
 <script id="parser">
 /* Cada linha: Área|Tópico:palavras-chave (sem acento, casam pelo início da palavra) */
@@ -452,8 +457,8 @@ study(){if(!cur)return`<header><h1>Criar Sessão</h1></header><section><h3>Trein
  const state=x=>{const a=sel(x);return!a?['','não respondida']:!x.ref.g||a==='?'?['done','respondida']:a===x.ref.g?['ok','acertou']:['no','errou']};
  const subjects=topics(cur.qs).map(t=>{const x=cur.qs.filter(y=>y.topic===t),left=x.filter(y=>!sel(y)).length;return`<button class="${t===q.topic?'on':''}" data-a="gotopic" data-v="${esc(t)}"><span>${esc(t)}</span><small title="${left} sem resposta">${left||'✓'}</small></button>`}).join('');
  const map=cur.qs.map((x,i)=>{const[c,label]=state(x);return`<button class="${c} ${i===cur.i?'cur':''}" data-a="jump" data-v="${i}" aria-label="Questão ${i+1}, ${label}" ${i===cur.i?'aria-current="step"':''}>${i+1}</button>`}).join('');
- return`<div class="qz"><aside class="subj"><h3>Assuntos</h3>${subjects}</aside><div class="qmain">
- <section><div class="qhead"><div><h2>Questão ${cur.i+1}</h2><small>${esc(q.topic)}${m?' › '+esc(q.sub||'Geral'):''} · código ${q.id}</small></div><button class="chip star ${S.fav[q.k]?'on':''}" data-a="star" data-v="${esc(q.k)}" aria-pressed="${!!S.fav[q.k]}">${S.fav[q.k]?'★ Favoritada':'☆ Favoritar'}</button></div><p class="q">${esc(q.stem)}</p></section>
+ return`<div class="qz ${S.solo?'solo':''}"><aside class="subj"><h3>Assuntos</h3>${subjects}</aside><div class="qmain">
+ <section><div class="qhead"><div><h2>Questão ${cur.i+1}</h2><small>${esc(q.topic)}${m?' › '+esc(q.sub||'Geral'):''} · código ${q.id}</small></div><div class="qtools"><button class="chip" data-a="solo" aria-pressed="${!!S.solo}" title="Mostrar ou ocultar os painéis laterais">${S.solo?'Mostrar painéis':'Foco'}</button><button class="chip star ${S.fav[q.k]?'on':''}" data-a="star" data-v="${esc(q.k)}" aria-pressed="${!!S.fav[q.k]}">${S.fav[q.k]?'★ Favoritada':'☆ Favoritar'}</button></div></div><p class="q">${esc(q.stem)}</p></section>
  <section class="alts">${q.alts.map(([l,t])=>{const x=cur.cut[q.k]?.includes(l);return`<div class="altw ${x?'cut':''}"><button class="alt ${m&&g===l?'ok':m===l&&g?'no':''} ${m===l?'sel':''}" data-a="ans" data-v="${l}" aria-pressed="${m===l}"><i>${l}</i><span>${esc(t)}</span></button>${m?'':`<button class="strike" data-a="strike" data-v="${l}" aria-pressed="${!!x}" aria-label="${x?'Restaurar':'Riscar'} alternativa ${l}" title="${x?'Restaurar':'Riscar'} alternativa">×</button>`}</div>`}).join('')}</section>
  <div class="qnav"><button class="prev" data-a="jump" data-v="${cur.i-1}" ${cur.i?'':'disabled'}>‹ Anterior</button>${m==='?'?'':`<button class="guess ${cur.chute[q.k]?.on?'on':''}" data-a="chute" aria-pressed="${!!cur.chute[q.k]?.on}" title="Acertos marcados como chute voltam para a revisão">${cur.chute[q.k]?.on?'✓ ':''}Chutei</button>`}<button class="p" data-a="next">${cur.i<n-1?'Seguinte':'Finalizar'} ›</button></div>
  ${(m?`<section><h3 style="color:var(--${!g||m==='?'?'mut':m===g?'ok':'no'})">${!g?'Gabarito não identificado. Leia a resolução e defina abaixo.':m==='?'?'Já respondida. Gabarito: '+g:m===g?'Você acertou':'Você errou. Gabarito: '+g}</h3><p class="q">${esc(q.com||'Sem comentário no arquivo.')}</p>${S.rev[q.k]?`<p class="mut">↻ Volta para revisão ${when(S.rev[q.k].due)}.</p>`:''}<div class="row">Tópico <input id="et" list="tl" value="${esc(q.topic)}"><datalist id="tl">${RULES.map(r=>`<option>${r.t}</option>`).join('')}</datalist> Subtópico <input id="es" list="sl" value="${esc(q.sub||'Geral')}"><datalist id="sl">${(SUBS[q.topic]||[]).map(x=>`<option>${esc(x.n)}</option>`).join('')}</datalist> Gabarito <select id="eg"><option value="">?</option>${q.alts.map(a=>`<option ${a[0]===g?'selected':''}>${a[0]}</option>`).join('')}</select></div></section>`:'')}</div><aside class="qside"><section><div class="qcount"><span>Questão ${cur.i+1}/${n}</span><small>${done} respondidas</small></div>${bar(done,n)}<div class="qmap">${map}</div></section></aside></div>`},
@@ -492,7 +497,8 @@ const shuffle=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])
 function settle(k,ok){const c=cur.chute[k]||={on:false};c.ok=ok;c.normal=S.rev[k]?{...S.rev[k]}:null;applyGuess(k)}
 function applyGuess(k){const c=cur.chute[k];if(!c.ok)return;if(c.on)S.rev[k]={step:0,due:later(GAPS[0]),guess:true};else if(c.normal)S.rev[k]={...c.normal};else delete S.rev[k]}
 function score(q,ok){const t=today();t.n++;if(ok)t.ok++;S.hist[q.k]=ok;review(q.k,ok)}
-const A={async cfg(id){await listConfig(id)},daily(){const m=new Map(all().map(q=>[q.k,q]));start(task().pend.map(k=>m.get(k)));if(cur)cur.daily=true},
+const A={solo(){S.solo=!S.solo},
+ async cfg(id){await listConfig(id)},daily(){const m=new Map(all().map(q=>[q.k,q]));start(task().pend.map(k=>m.get(k)));if(cur)cur.daily=true},
  area(a){A.go('area');curArea=a},studyarea(t){const x=all().filter(q=>areaOf(q.topic)===curArea&&(!t||q.topic===t)),p=pending(x);start(shuffle(p.length?p:x))},
  back(){view=back.pop()||'home';cur=null;ai=null;clearF();scrollTo(0,0)},
  star(k){S.fav[k]?delete S.fav[k]:S.fav[k]=day()},studyfav(){start(byT(pool().filter(q=>S.fav[q.k])))},
@@ -545,7 +551,7 @@ document.onchange=async e=>{const{id,value,files}=e.target;
 document.onkeydown=e=>{if($('#dlg').open)return;if(view!=='study'||!cur?.qs[cur.i]||e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;const l=e.key.toUpperCase();if(e.key==='ArrowLeft'&&cur.i)cur.i--;else if(e.key==='ArrowRight')A.next();else if(!sel(cur.qs[cur.i])&&cur.qs[cur.i].alts.some(a=>a[0]===l))A.ans(l);else return;save();draw()};
 /* ---------- sincronização por um repositório PRIVADO do GitHub ----------
    Junta três versões: a última sincronizada (base), a deste aparelho e a do repositório. */
-const LOCAL=['sel','lastBackup','pal','light'],FILE='medquest-sync.gz';
+const LOCAL=['sel','lastBackup','pal','light','solo'],FILE='medquest-sync.gz';
 let sy=null,syMsg='',syErr=false,syBusy=false;
 const clone=x=>JSON.parse(JSON.stringify(x));
 const stable=x=>JSON.stringify(x,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(n=>[n,v[n]])):v);
@@ -619,6 +625,13 @@ async function syncConnect(){
   try{const r=await gh('');if(!r.ok)fail(r);if(!(await r.json()).private){sy=null;return tell('Esse repositório é público. Use um repositório privado para os seus dados.')}}
   catch(e){sy=null;return tell(e instanceof TypeError?'Sem conexão com o GitHub.':e.message)}
   keep()}
+/* arrastar para rolar os painéis com o mouse (no toque já é nativo) */
+let drag=null,dragged=false;
+document.addEventListener('pointerdown',e=>{dragged=false;if(e.pointerType!=='mouse'||e.button)return;
+  const el=[e.target.closest('.qmap'),e.target.closest('.subj,.qside')].find(x=>x&&x.scrollHeight>x.clientHeight);if(el)drag={el,y:e.clientY,top:el.scrollTop}});
+document.addEventListener('pointermove',e=>{if(!drag)return;const d=e.clientY-drag.y;if(Math.abs(d)>5)dragged=true;if(dragged){drag.el.scrollTop=drag.top-d;drag.el.classList.add('dragging')}});
+for(const t of['pointerup','pointercancel'])document.addEventListener(t,()=>{drag?.el.classList.remove('dragging');drag=null});
+document.addEventListener('click',e=>{if(dragged){dragged=false;e.stopPropagation();e.preventDefault()}},true);
 /* deslizar troca de questão no celular */
 let tx=null;
 document.addEventListener('touchstart',e=>{tx=e.target.closest('.qmain')&&!e.target.closest('input,select,textarea')&&e.touches.length===1?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});

@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>MedQuest</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAIuElEQVR4nO2bbYycVRXHf+fcZ2a7nW3Zil1KhChCaF20texSqKi0aIz4QQnJ02ALX3wFRWM0aDSY6SYIMUb9QFRiMCalNmQnvkVJICFhqwXtdttGsIutBBMDCAWB7vvuPPceP8zM7rbd2dlnO9MpuP/NzT67c597Xua+nP+99whpYUhciPX46uMCW1K/3hj00fFKhxXiQkCwhoiIe2MX98auIY3XEWn1lJo18nkFoKcnAGw6tmOlDOl6i7g8TIU15n0LSGO8XhMmoEVdHr0EHGuR3NP71v/s9dJHCOQFKeldDfM6IO6NXWFbwQN0H7r1OpHwGTwfEZF3SItDpGYTZwGGGdiUJwR7SZQ+i/QXA+sffAwgttgVpGTDXKiqfcX47v4dayUj3xeTT0lWCeMJVvRmSOPGW1oYImYqGSfa6jBvYDwiQb61v2vXU7O/yFMxpwMqXuvuv+VmjbhfMu68ZHgygJiAIk3/2udGqTMEwcS1ZdV8GPMJXz141e5fVHPCaYZUjO/666fviHKZ+8J4QkgsESE6O1bUB2Z4UXFuRQY/WvzOwKY99841HHT2H3FvqcJVAzu2RbnMfX408ZaE8GYzHkAERwiWDE8lUS5zz5X7b/58QQr+1BVipgdYXqHHrjl0y6UeO4S3nCUBRPS01t9MMDMiDRJpInB1/5W7/zZ7OEwblwcQLCn6H2tLtCIkFt70xgOIiCWGRtoSiv4+DOk80jk9eQvMzPhdB7Zf65zu8xNJkLeC8bNgho9ykQuJ3XCga/cjFZtPMlLhNsk6EJk3eFgsnCgqiiJzF1GcaOOWGBEjhC8BdMalXiAYgmCbju1YGV4Lx8TpBZaEwCkT5BnJRTCM4WQUJw6VuU00MxLztEXLURSrZ5hhGE7EsKEo2OX7Nz/0Mvm8RnEh1gIF74d0vcvKBWEisXqOfQE8pQ71uYtuYnP7erKaBTvVOKFoCQMnjrD7Pw/jzePE1c8JgpgPweUyK60YuoGH452DEpVYHTi1tZJ12IQPAnUjPYIwGSa5+7I7uLFja836H2jfQGfbu/n60R/ipM7cSyRopOon/Drg4eN9naIVSuuLtkYE6hneqgjjYZL35C7hxo6teAt4C4QqxVsgMc9Hz7+GjSvXMRYm0IbMxbam9LtvVoCT+Cxk6ixISMzTkX0bBoiUJrv5ECxgGB2ZVXjzDZkQTchWnmfcq42jtMEslSGCEBrIs8RmbH1LrfWLwZIDmq1As7HkgGYr0GycEc9XBKqEtcB0bL+Y6F6Rae4w73pgdkYrxqIcIAgiMO4nSazqfiMqynAyyliYSC1jPEwylIwiCN6qc7NIHMu0BWBRYXNqBwiCJzDpp1iXu6QU5Fhgru1FFWHMT7BhxeXldxfWPsAVbZcx4sfIuVbCabwBwFBRXp16g8HR58hKtCjukNoBFQF3X/ZlPrl6S6pQdSF7qVIeUrdfHHP7xfGC9Hn01SfJP/tTPAFNGcunmgSdOIaTUbavuYEbO64HhEAgYPOWxXRNq9HmdNtmfPzt1/LZi25iJBlDUxKoVD2gRKkdH1z1/umY3dWPOJ4EWeDeu8cIFtjcvoEWzRLmmS/mQrpl0AwVQSnNzufC8YBAWZeZ4ZMG//dxwJIDmq1As7HkgGYr0Gykc4BIeVW38jJ4bqCy9NmcEeP8SOUAQSgGz/4Tf5+OAKttcJ5UFuGqUHZyrWLlkHjgxBEmwlTVM4dqSBUIBfOsiJbz4It/ZG3uXXzs/M2phKVBLaY5G396/SA/f/7XtEXVeEN1pIwEQVG8ee48+iN2r1zL6syqqvVVhHE/yXvbLuW2i7dh5WOo+WWU6vzyhd8xMDTIcrdsXqNeK57g8PA/UIRIorNDhpw4nDgODT2Dr0GHh5JRRvx42QG1GaGZISIMDA3y+1f6aI/a5qXDDsdyt2xat7RY1H5ARVDOtc5rUOUgNOdaU8tY7lppj9o4r4YDDFLH/7NxRjtCtQQbTJ8ELaZtP6s0CktxQLMVaDaWHNBsBZqNJQdMPwVr2PaOljnEQmHYos4SFty+zNg6swxGWmyEMCeO/xbfKB15myfUuh+AEaG8VjxRvifUAIQZWxX6Sg+Ol82sfM28TnIs0KotHBl5jkdffbJ8QUrnLZE49r1xmIPDz5TPBBoQAygvlx62EHVs6TCAUJR/inrETBdKQhaKjER899mf8K+JF9h83gZclbOEYIGBoUEeeP43jRkCZhqSAHC09I++mWty7/vz9lUtWY6KstqKVpu1pICUzw9G/Bgtkq26e2tmTIYpcq61vjfEYPqaHDDio7D2cNdDL5LPqyJY3Bu7pz+053WEx3VZxkyoznAWKVsR2qMVtGiWrGTmLC2apT2zov7GAwbBtUaG8MThrodezFte6ekJJ98UVe43H0p3xeqMCi+wGj+VOg2CaLD7AQYZFCgvg4VtBZ/P57W/e8/jNukfi9oyzqy+vaCZMMNHyyPnx5P+d/47+QP5vFbyBmZ6wE4ABKKv+WIYF4ek3l45F2GYOCGYJZaNvlLYVvDxFYPTPXzaAT3SE+LeWA9cvesISXJH1JZVc+IXtdN4rsAwE3y0MuvCZPjmwY27+mM7OXWmaspMd//2b7tc5h4/PIUFvEiDTkEbBDO8CBq1t0gyOvW9ge49d133+HXR3q17k9n1TluQK2klA5v23Osnil+UrE5EbRlnwYIZvpEz1BmjlDTlK2NeljlfHCl+Y6B7z11xb+z2bt1bO2mqgkpCwTUDO670Tn8gKteLQBhPCD6ERuUULBpmKk7VtZaiewvhCfNy54GuB/+SOm2ugtkvXv3UrZ8I3r5giX3YZXUVUSPpSnpYEvBTfkgi3Qf6wIGNu34LZ5A4OdNyKZmqcvOka3DHhdGEbgw+rCOEC03Izr57ezZRYnVaBHuJrB5VscP9G371/Em610idXTDi3tiVnHGOI5/X+iZPzyVg56Ac7+uUCpNsPrbQsWXQCjs7rZLkvVD8D9lUdSBaXl5oAAAAAElFTkSuQmCC">
+<style>
+:root{color-scheme:dark;--bg:#0b0b0e;--side:#121217;--card:#1b1b22;--in:#22222c;--line:#2f2f3a;--ink:#e9e9ee;--mut:#8b8b97;--acc:#34c759;--ok:#34c759;--no:#ff6961}
+:root.light{color-scheme:light;--bg:#f2f3f6;--side:#fff;--card:#fff;--in:#eceef2;--line:#d9dce3;--ink:#1b1c22;--mut:#646773;--ok:#188a3c;--no:#c8362e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif}
+nav{position:fixed;inset:0 auto 0 0;width:230px;display:flex;flex-direction:column;gap:6px;padding:20px 12px;background:var(--side);border-right:1px solid var(--line)}
+nav b{font-size:1.6rem;padding:0 12px 18px}nav b i{color:var(--acc);font-style:normal}
+nav button{display:flex;gap:12px;align-items:center;text-align:left;background:none;border-color:transparent;color:var(--mut);font-weight:600}
+nav button.on{background:var(--acc);color:#fff}
+main{margin-left:230px;padding:28px 20px 60px}#app{max-width:780px;margin:auto}
+@media(max-width:700px){nav{width:64px;padding:14px 6px}nav span,nav b span{display:none}nav b{padding:0 0 12px;text-align:center}nav button{justify-content:center;padding:10px 0}main{margin-left:64px;padding:18px 10px}}
+section{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin-bottom:14px}
+h2{margin:0 0 16px}h3{margin:0 0 10px;font-size:1.05rem}small,.mut{color:var(--mut)}
+button,input,select,textarea{font:inherit;color:inherit;background:var(--in);border:1px solid var(--line);border-radius:11px;padding:8px 14px;max-width:100%}
+button{cursor:pointer}button:disabled{opacity:.35;cursor:default}.p{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}.danger{color:var(--no);border-color:#5a2c2c}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}textarea{width:100%;min-height:110px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.chip{font-size:.85rem;padding:5px 11px}.chip.on{background:var(--acc);color:#fff}
+.bar{height:9px;background:var(--in);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);border-radius:9px}
+.hero{display:flex;flex-wrap:wrap;gap:24px;align-items:center}.hero>div{flex:1;min-width:220px}.ring{width:160px;height:160px}.ring text{fill:var(--ink);font-weight:700}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:520px;margin:auto;text-align:center}.cal>small{font-weight:600;padding:4px 0}
+.cal>div{aspect-ratio:1.15;display:flex;flex-direction:column;justify-content:center;border-radius:10px;background:var(--in);border:2px solid transparent;font-size:.9rem;line-height:1.25}
+.cal>div.out{opacity:.35}.cal>div.today{border-color:var(--acc)}.cal>div{position:relative}.cal .miss{background:color-mix(in srgb,var(--no) 20%,var(--in));border-color:color-mix(in srgb,var(--no) 55%,transparent)}
+.cal [data-tip]:hover::after,.cal [data-tip]:focus::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--ink);color:var(--bg);padding:4px 9px;border-radius:8px;font-size:.75rem;font-weight:600;z-index:5;pointer-events:none}
+.cal .l1{background:color-mix(in srgb,var(--acc) 30%,var(--in))}.cal .l2{background:color-mix(in srgb,var(--acc) 55%,var(--in))}.cal .l3{background:color-mix(in srgb,var(--acc) 85%,var(--in));color:#fff}
+@media(max-width:600px){section{padding:14px}.cal{gap:3px}}
+.calh{display:flex;gap:8px;align-items:center;max-width:520px;margin:0 auto 12px}.calh h3{margin:0 auto 0 0;text-transform:capitalize}.calh button{border-radius:50%;width:38px;height:38px;padding:0}
+.focus nav{display:none}.focus main{margin-left:0}.back{margin-bottom:14px}.chip.star.on{background:#ffc933;border-color:#8a5a00;color:#1b1c22;font-weight:700}
+.pals{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}.pals button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px}.pals i{width:38px;height:38px;border-radius:50%}.pals .on,.themes .on{border:2px solid var(--acc)}
+.done{border-color:var(--acc);background:linear-gradient(160deg,color-mix(in srgb,var(--acc) 22%,var(--card)),var(--card) 70%)}
+.topic{display:grid;grid-template-columns:22px 1fr 110px auto;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:9px 2px;font-size:.92rem}
+@media(max-width:600px){.topic{grid-template-columns:22px 1fr auto}.topic .bar{display:none}}
+summary{cursor:pointer;padding:4px 0}.q{white-space:pre-wrap}
+.alt{display:flex;gap:12px;width:100%;text-align:left;margin:8px 0;padding:11px 13px}.alt i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--card);text-align:center;font:700 13px/28px sans-serif}
+.alt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--card))}.alt.ok i{background:var(--ok);color:#fff}.alt.no{border-color:var(--no);background:color-mix(in srgb,var(--no) 16%,var(--card))}.alt.no i{background:var(--no);color:#fff}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--in);border:1px solid var(--line);border-radius:14px;padding:4px}.seg button{border:0;color:var(--mut);font-weight:600}.seg .on{background:var(--acc);color:#fff}
+.per{display:flex;justify-content:center;gap:40px;align-items:center;margin-top:16px;color:var(--mut);font-weight:600}.per button{background:none;border:0;font-size:1.3rem}
+.big{text-align:center;font-size:2.6rem;font-weight:700;margin:4px 0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.cards div{background:var(--in);border:1px solid var(--line);border-radius:14px;padding:12px 4px;text-align:center}.cards b{display:block;font-size:1.2rem}.cards small{font-size:.7rem;text-transform:uppercase}
+svg.chart{width:100%;display:block}svg.chart text{fill:var(--mut);font-size:11px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--acc);color:#fff;font-weight:700;padding:13px 22px;border-radius:14px;box-shadow:0 8px 30px #0008;display:none;z-index:9}
+.cf{position:fixed;top:-12px;width:8px;height:13px;animation:fall 2.4s ease-in forwards;z-index:8}@keyframes fall{to{transform:translateY(105vh) rotate(600deg)}}
+@media(prefers-reduced-motion:reduce){.cf{display:none}}
+
+/* acabamento minimalista */
+nav{width:200px;background:var(--bg);border-color:color-mix(in srgb,var(--line) 60%,transparent)}main{margin-left:200px;padding-top:40px}#app{max-width:640px}
+nav b{font-size:1.15rem}nav button{font-weight:500;font-size:.93rem}nav button.on{background:var(--in);color:var(--ink)}nav button.on svg{color:var(--acc)}
+nav svg{flex:none;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+section{border:0;border-radius:18px;padding:24px;margin-bottom:16px}
+header{margin-bottom:24px}h1{margin:0;font-size:1.35rem;line-height:1.35;letter-spacing:-.01em}header p{margin:2px 0 0}header p::first-letter{text-transform:uppercase}
+h4{margin:32px 4px 10px;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
+.goal{padding:18px 24px}.goal>div:not(.bar){display:flex;justify-content:space-between;align-items:center;gap:10px}.goal>.bar{margin:10px 0 8px}.goal button{background:none;border:0;padding:4px 0;color:var(--acc);font-weight:600}
+.done{background:color-mix(in srgb,var(--acc) 10%,var(--card))}.bar{height:5px}
+.list{padding:4px 20px}.item{display:flex;gap:10px;align-items:center;padding:16px 0}.item~.item,.tops+.item{border-top:1px solid var(--line)}.item>div,.item>.name{flex:1;min-width:0}
+.item small{display:block;margin:2px 0 8px}.item .name{background:none;border:0;padding:0;text-align:left}.item .x{background:none;border:0;color:var(--mut);padding:8px}
+.tops{padding-bottom:12px}.area{display:block;margin:10px 0 4px}
+.cal{gap:5px;max-width:380px}.cal>div{aspect-ratio:1;font-size:.8rem;border-width:1.5px}.calh{max-width:380px}.calh h3{font-size:1rem}.calh button{width:32px;height:32px;background:none}
+.note{text-align:center;color:var(--mut);font-size:.85rem}.note button{background:none;border:0;color:var(--acc);padding:4px}
+.back{background:none;border:0;color:var(--mut);padding:0}
+@media(max-width:700px){nav{width:58px}main{margin-left:58px;padding:24px 10px}section{padding:16px}.list{padding:2px 14px}}
+.focus main{margin-left:0}
+dialog{color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;width:min(380px,92vw)}dialog::backdrop{background:#0009}dialog p{margin:0 0 14px}dialog input{width:100%}dialog .row{justify-content:flex-end;margin-bottom:0}
+/* layout */
+#app{max-width:580px}main{padding-bottom:80px}section{padding:22px;margin-bottom:12px}header{margin-bottom:20px}
+.cal,.calh{max-width:none}.cal{gap:6px}.cal>div{aspect-ratio:1.45}.cal+p{font-size:.8rem}
+.goal .rev{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}.goal .rev button{padding-bottom:0}
+.filter{margin:4px 0 8px}.filter summary,.entry details summary{color:var(--mut);font-size:.9rem}.actions{margin:14px 0}
+.entry{padding:14px 0}.entry+.entry{border-top:1px solid var(--line)}.entry>summary{list-style:none}.entry>summary::-webkit-details-marker{display:none}
+.entry small{display:block;margin-top:4px;font-size:.78rem}.clip{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.entry[open] .clip{display:none}
+.empty{color:var(--mut);text-align:center}
+@media(max-width:700px){section{padding:16px}.list{padding:2px 14px}.cal{gap:3px}.cal>div{aspect-ratio:1}}
+
+/* tela de resolução */
+body.quiz main{padding-top:24px}body.quiz #app{max-width:1280px}
+.qz{display:grid;grid-template-columns:210px minmax(0,1fr) 290px;gap:20px;align-items:start}
+.subj,.qside{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}.subj h3{padding:0 12px}
+.subj button{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;background:none;border:0;color:var(--mut);font-size:.9rem;padding:9px 12px;margin-bottom:2px}
+.subj button.on{background:var(--acc);color:#fff;font-weight:600}.subj button.on small{color:#fff}
+.qhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.qhead h2{margin:0;font-size:1.25rem}.qmain .q{margin-bottom:0;line-height:1.65}
+.alts{padding:12px}.alts .alt{align-items:center;gap:18px;background:none;border-color:transparent;padding:10px 12px;margin:2px 0}.alts .alt:disabled{opacity:1}
+.alts .alt:hover{background:var(--in)}.alts .alt i{position:relative;width:40px;height:40px;line-height:40px;background:var(--bg);font-style:normal}
+.alts .alt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--card))}.alts .alt.no{border-color:var(--no);background:color-mix(in srgb,var(--no) 16%,var(--card))}
+.alts .alt.ok i{background:var(--ok)}.alts .alt.no i{background:var(--no)}.alts .alt.sel span{font-weight:700}
+.alts .alt.sel i::after{content:'✓';position:absolute;right:-4px;bottom:-4px;width:17px;height:17px;border-radius:5px;background:#fff;color:#1b1c22;font:700 12px/17px sans-serif}.alts .alt.sel.no i::after{content:'✕'}
+.qnav{display:flex;justify-content:center;gap:10px;margin:18px 0}.qnav button{min-width:140px;padding:13px 20px;font-weight:600}.qnav .prev{background:#ececf0;border-color:#c9ccd4;color:#1b1c22}
+.qside section{margin:0}.qcount{display:flex;justify-content:space-between;gap:8px;margin-bottom:10px}
+.qmap{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-height:min(52vh,460px);overflow:auto;margin-top:16px;padding:4px}
+.qmap button{aspect-ratio:1;padding:0;border-radius:50%;border:0;background:var(--bg);font-size:.82rem}
+.qmap .done{background:var(--mut);color:#fff}.qmap .ok{background:var(--ok);color:#fff}.qmap .no{background:var(--no);color:#fff}.qmap .cur{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ink);font-weight:700}
+@media(max-width:1150px){.qz{grid-template-columns:minmax(0,1fr) 270px}.subj{display:none}}
+@media(max-width:860px){.qz{grid-template-columns:minmax(0,1fr)}.qside{position:static;max-height:none}.qmap{grid-template-columns:repeat(auto-fill,minmax(40px,1fr));max-height:200px}.qnav button{flex:1;min-width:0}}
+/* botão voltar */
+.back{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 18px 6px 8px;color:var(--ink);font-size:.9rem;font-weight:600}
+.back span{display:grid;place-items:center;width:26px;height:26px;padding-bottom:3px;border-radius:50%;background:var(--acc);color:#fff;font-size:1.25rem;line-height:1}
+.back:hover{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--card))}
+.qnav .guess.on{background:#ffc933;border-color:#8a5a00;color:#1b1c22}
+@media(max-width:600px){.qnav button{padding:12px 6px}}
+/* riscar alternativa */
+.altw{position:relative}.alts .altw .alt{padding-right:56px}.alts .altw:hover .alt:not(.ok):not(.no){background:var(--in)}
+.strike{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:32px;height:32px;padding:0 0 3px;border-radius:50%;background:var(--bg);color:var(--mut);font-size:1.25rem;line-height:1;opacity:0}
+.altw:hover .strike,.strike:focus-visible,.altw.cut .strike{opacity:1}.strike:hover,.altw.cut .strike{color:var(--no);border-color:var(--no)}
+.altw.cut .alt span{text-decoration:line-through;text-decoration-thickness:2px;color:var(--mut)}.altw.cut .alt i{opacity:.4}
+@media(hover:none){.strike{opacity:1}}
+nav b{display:flex;align-items:center;gap:9px}nav svg.logo{width:30px;height:30px;stroke:none}
+@media(max-width:700px){nav b{justify-content:center}}
+/* celular */
+@media(max-width:700px){
+nav{inset:auto 8px calc(8px + env(safe-area-inset-bottom)) 8px;width:auto;height:auto;flex-direction:row;gap:4px;padding:6px;border:1px solid var(--line);border-radius:22px;background:var(--card);z-index:5}
+nav b{display:none}nav button{flex:1;min-width:0;flex-direction:column;justify-content:center;gap:4px;min-height:54px;padding:6px 0;margin:0;border-radius:16px}
+nav svg{width:23px;height:23px}
+nav button::after{font-size:.74rem;line-height:1.2}nav button[data-v=home]::after{content:'Início'}nav button[data-v=study]::after{content:'Sessão'}nav button[data-v=lists]::after{content:'Bancos'}nav button[data-v=stats]::after{content:'Progresso'}nav button[data-v=more]::after{content:'Mais'}
+nav button[data-v=errors],nav button[data-v=fav],nav button[data-v=theme]{display:none}
+nav button.on{background:color-mix(in srgb,var(--acc) 18%,var(--card));color:var(--acc)}
+main{margin-left:0;padding:calc(14px + env(safe-area-inset-top)) 10px calc(100px + env(safe-area-inset-bottom))}
+.focus main,body.quiz main{padding-top:calc(12px + env(safe-area-inset-top))}
+body{overscroll-behavior-y:contain}button{touch-action:manipulation}input,select,textarea{max-width:100%;min-height:44px}
+.qnav{position:fixed;inset:auto 0 0 0;margin:0;z-index:4;background:var(--side);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+.qz{padding-bottom:20px}.strike{width:40px;height:40px;right:8px}
+}
+.syncbar{justify-content:flex-end;align-items:center;margin-bottom:10px}
+.mitem{display:flex;align-items:center;gap:16px;width:100%;text-align:left;background:var(--card);border-radius:18px;padding:18px;margin-bottom:12px}
+.mitem svg{width:24px;height:24px;flex:none;fill:none;stroke:var(--acc);stroke-width:1.8}.mitem span{flex:1;display:flex;flex-direction:column;gap:3px}.mitem small{color:var(--mut)}.mitem i{font-style:normal;color:var(--mut);font-size:1.4rem}
+/* painel e áreas */
+h4{margin:24px 0 10px}header h1{margin-bottom:4px}
+.hero2{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}.hero2 .bar{grid-column:1/-1}.num{font-size:2.4rem;font-weight:700;line-height:1.1}.num span{font-size:1.1rem;color:var(--mut)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.kpis button{display:flex;flex-direction:column;align-items:center;background:var(--card);border-radius:16px;padding:14px 4px}.kpis b{font-size:1.4rem}.kpis small{color:var(--mut)}.kpis button:disabled{opacity:.55}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:14px}.tile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:var(--card);border-radius:18px;padding:14px}.tile:hover:not(:disabled){border-color:var(--acc)}.tile:disabled{opacity:.45}.tile .bar{width:100%;margin-top:auto}.tile small{color:var(--mut)}
+.ico{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;font-size:1.6rem;background:color-mix(in srgb,var(--acc) 16%,var(--card))}.wide{width:100%;margin-bottom:12px;padding:13px}
+.ar summary{list-style:none;cursor:pointer}.ar[open]{padding-bottom:10px}.ar>div{padding-left:4px}
+.ico{border-radius:50%;background:var(--c);width:48px;height:48px;flex:none}.ico svg{width:28px;height:28px;fill:#f4f7ff;stroke:none}.ico svg .s{fill:none;stroke:#f4f7ff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ico.mini{display:inline-grid;width:28px;height:28px;margin-right:6px;vertical-align:middle}.ico.mini svg{width:17px;height:17px}.ah{display:flex;align-items:center;gap:12px}.kpis button{gap:4px}.kpis .ico{width:36px;height:36px}.kpis .ico svg{width:21px;height:21px}
+/* início */
+.task{padding:22px}.task>small{text-transform:uppercase;letter-spacing:.08em;color:var(--mut);font-weight:700}.task .num{margin:8px 0 2px}.task .p{width:100%;margin-top:14px;padding:13px}
+.stats{text-align:center;color:var(--mut);font-size:.9rem}button.link{background:none;border:0;padding:0;color:var(--acc);font-weight:600;font-size:inherit}
+.hrow{display:flex;justify-content:space-between;align-items:center}
+.lrow{display:flex;align-items:center;gap:8px}.lrow+.lrow,.lcfg+.lrow{border-top:1px solid var(--line)}.lmain{flex:1;min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:5px;text-align:left;background:none;border:0;padding:12px 0}.lmain small{color:var(--mut)}
+.gear{width:40px;height:40px;flex:none;display:grid;place-items:center;padding:0;border-radius:50%;background:none;border:0;color:var(--mut)}.gear:hover,.gear[aria-expanded=true]{background:var(--in);color:var(--acc)}.gear svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+.lcfg{display:flex;flex-direction:column;gap:10px;align-items:flex-start;padding:4px 0 14px}.lcfg input{width:120px;margin:0 6px}
+.areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-bottom:16px}.areas button{display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;border-radius:16px;padding:12px 4px;font-size:.8rem;line-height:1.3}.areas button:hover{background:var(--card)}
+.lcfg button.link{color:var(--no)}
+#dlg h3{margin-top:0}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fields label{display:flex;flex-direction:column;justify-content:space-between;gap:6px;font-size:.85rem;color:var(--mut)}.fields input{width:100%;margin:0;box-sizing:border-box}
+.dfoot{display:flex;gap:8px;justify-content:flex-end}.dfoot .del{margin-right:auto;background:none;border:0;padding-left:0;color:var(--no)}
+.hrow h4{margin:24px 0 10px}.hrow button{margin-top:14px}
+#dlg .fields input{font-size:1rem;color:var(--ink);padding:10px 12px}#dlg #cw{margin-top:12px;font-size:.9rem}
+/* formulários */
+#app input:not([type=checkbox]):not([type=radio]),#app select{box-sizing:border-box;max-width:100%}
+#sn,.stack input,#app select[id=ls]{width:100%}.stack{display:flex;flex-direction:column;gap:10px}#sn{margin-bottom:10px}#app .fields{margin-bottom:4px}#app .fields input{width:100%}
+input[type=file]{width:100%}input[type=file]::file-selector-button{font:inherit;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin-right:12px;cursor:pointer}
+#cw{margin:10px 0 16px}#app section{margin-bottom:12px}
+.areas{grid-template-columns:repeat(auto-fill,minmax(100px,1fr));align-items:start}
+/* acerto por área */
+.ar+.ar{border-top:1px solid var(--line)}.ar summary{display:grid;grid-template-columns:minmax(0,1fr) 14px;gap:12px;align-items:center;padding:12px 0}.ar summary::-webkit-details-marker{display:none}
+.ar summary .ico{width:40px;height:40px;margin:0}.ar summary .ico svg{width:22px;height:22px}.arh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}.arh small{white-space:nowrap}.ar .bar{margin:0}
+.ar summary>i{font-style:normal;color:var(--mut);font-size:1.3rem;text-align:center;transition:transform .15s}.ar[open] summary>i{transform:rotate(90deg)}.ar>.artop{padding:0 26px 4px 14px}.ar .artop>div{padding:8px 0;font-size:.9rem}
+/* áreas: lista simples */
+.acards{background:var(--card);border-radius:18px;padding:2px 16px;margin-bottom:16px}
+.acards button{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:none;border:0;border-radius:0;padding:13px 0}
+.acards button+button{border-top:1px solid var(--line)}.acards button span{flex:1}.acards button:hover span{color:var(--acc)}
+.acards small{color:var(--mut)}.acards i{font-style:normal;color:var(--mut);font-size:1.2rem}
+/* sem barras de rolagem: roda do mouse, toque ou arrastar */
+*{scrollbar-width:none}*::-webkit-scrollbar{display:none}.qmap,.subj,.qside{user-select:none;overscroll-behavior:contain}.dragging,.dragging button{cursor:grabbing}
+/* modo foco */
+.qtools{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.qz.solo{grid-template-columns:minmax(0,1fr);max-width:820px;margin:0 auto}.qz.solo .subj,.qz.solo .qside{display:none}
+#app .fields{gap:12px;margin:12px 0 0}.fields label{color:var(--mut);font-size:.85rem}.fields input{font-size:1rem}#sn+.fields+.p.wide{margin:18px 0 8px}
+</style></head><body><nav id="nav"></nav><main><div id="app">Carregando…</div></main><div id="toast" role="status"></div><dialog id="dlg"></dialog>
+<script id="parser">
+/* Cada linha: Área|Tópico:palavras-chave (sem acento, casam pelo início da palavra) */
+const RULES=`Cirurgia|Hérnias de parede abdominal:hernia|herniorrafia|hernioplastia|lichtenstein|nyhus|hesselbach
+Cirurgia|Infecção de sítio cirúrgico:antibioticoprofilaxia|sitio cirurgico|potencialmente contaminad|infeccao da ferida
+Cirurgia|Cicatrização e feridas:cicatriza|sutura|queloide|deiscencia|mordedura|fios? cirurgic|fio de sutura
+Cirurgia|Pré-operatório:pre-operatori|risco cirurgico|asa i|jejum pre
+Cirurgia|Anestesia:anestesi|lidocaina|bupivacaina|raquianest|intubacao|hipertermia maligna|bloqueio neuromuscular|propofol
+Cirurgia|Complicações pós-operatórias:pos-operatorio|atelectasia|seroma|evisceracao|ileo paralitico
+Cirurgia|Resposta metabólica e nutrição:resposta metabolica|resposta endocrin|catabolis|nutricao parenteral|nutricao enteral|desnutricao hospitalar
+Cirurgia|Trauma:trauma|atls|politrauma|pneumotorax|toracotomia|drenagem de torax|glasgow|acidente automobilistic|acidente de transito|atropelamento|ferimento por arma|colisao|murmurio abolido|fast\b|efast
+Cirurgia|Queimaduras:queimad|parkland|escarotomia
+Cirurgia|Videolaparoscopia:videolaparoscop|laparoscop|pneumoperitonio
+Cirurgia|Apendicite e abdome agudo:apendic|abdome agudo|blumberg|fossa iliaca direita|mcburney|rovsing
+Cirurgia|Vesícula e vias biliares:colecist|coledoc|colelitiase|biliar|colangite|vesicula|murphy|hipocondrio direito|ictericia obstrutiva|cpre
+Cirurgia|Pâncreas:pancreat
+Cirurgia|Intestino, obstrução e fístulas:obstrucao intestinal|diverticul|isquemia mesenterica|fistula|volvo
+Cirurgia|Proctologia e câncer colorretal:hemorroid|fissura anal|perianal|pilonidal|colorretal|cancer de colon|colonoscopia
+Cirurgia|Urologia:prostat|ureter|testic|urolitiase|nefrolitiase|fimose|criptorquidia|hematuria|colica nefretica|calculo renal
+Cirurgia|Cirurgia vascular:aneurisma|oclusao arterial|varizes|claudicacao|doenca arterial periferica
+Cirurgia|Ortopedia:fratura|luxacao|ortoped|osteomielite|entorse|menisco
+Clínica Médica|Cardiologia:infarto|coronarian|arritmia|insuficiencia cardiaca|fibrilacao|eletrocardiograma|valvopatia|estenose aortica|endocardite|pericardite|angina|supradesnivel|angioplastia|dor toracica|dor precordial|troponina|sopro|miocard
+Clínica Médica|Hipertensão arterial:hipertensao arterial|anti-hipertensiv|pressao arterial elevada|crise hipertensiva
+Clínica Médica|Pneumologia:asma|dpoc|pneumonia|derrame pleural|espirometria|pneumopatia|bronquiectasia|sarcoidose|vef1|cvf\b|broncodilatador|sibilancia|enfisema|tabagista com dispneia
+Clínica Médica|Tromboembolismo e anticoagulação:tromboembol|trombose venosa|embolia pulmonar|tvp|anticoagul|heparina|varfarina
+Clínica Médica|Gastroenterologia:esofag|gastrite|dispepsia|refluxo|ulcera peptica|h\\. pylori|helicobacter|crohn|retocolite|doenca celiaca|diarreia cronica|pirose|regurgitacao|inibidor(es)? de bomba|endoscopia digestiva|hemorragia digestiva
+Clínica Médica|Hepatologia:cirrose|hipertensao portal|encefalopatia hepatica|ascite|hepatopatia|child-pugh|esteatose|flapping|lactulose|varizes esofagi|peritonite bacteriana
+Clínica Médica|Nefrologia:lesao renal|insuficiencia renal|doenca renal|dialise|glomerul|sindrome nefr|proteinuria
+Clínica Médica|Distúrbios hidroeletrolíticos e ácido-base:hidroeletrolit|hiponatremia|hipernatremia|hipercalemia|hipocalemia|hipercalcemia|acidose|alcalose|gasometria|potassio|sodio serico|onda t apiculada|bicarbonato serico
+Clínica Médica|Diabetes:diabet|insulina|cetoacidose|hemoglobina glicada|metformina
+Clínica Médica|Tireoide e endocrinologia:tireoid|hipotireoid|hipertireoid|doenca de graves|cushing|addison|paratireoid|hipofis|adrenal|bocio|exoftalmia|tsh\b|t4 livre|tireotoxicose|feocromocitoma|prolactin|acromegalia
+Clínica Médica|Hematologia:anemia|leucemia|linfoma|mieloma|plaqueto|coagulacao|hemofilia|transfus|falciforme|talassemia|ferritina|vcm\b|ferropriv|hemograma com blastos|neutropenia
+Clínica Médica|Reumatologia:lupus|artrite|artrose|osteoartrite|gota\\b|espondil|vasculite|fibromialgia|esclerodermia|osteoporose|podagra|pododactilo|acido urico|fator reumatoide|fan positivo|rigidez matinal
+Clínica Médica|Neurologia:avc|acidente vascular|epilep|convuls|cefaleia|enxaqueca|meningite|parkinson|demencia|alzheimer|esclerose multipla|guillain|hemiparesia|hemiplegia|afasia|deficit neurologico|tomografia de cranio
+Clínica Médica|Infectologia:hiv\\b|aids\\b|dengue|chikungunya|hepatite [abcde]\\b|hepatites virais|leishman|tuberculose|hanseniase|malaria|sifilis|leptospirose|doenca de chagas|antibioticoterapia|covid|retro-orbitaria|prova do laco|arbovirose|antirretroviral|baciloscopia
+Clínica Médica|Dermatologia:dermatite|dermatose|psoriase|melanoma|acne|eczema|micose|lesoes de pele|carcinoma basocelular
+Clínica Médica|Psiquiatria:depress|esquizo|ansiedade|bipolar|suicid|psicose|antipsicotic|antidepressiv|transtorno de
+Clínica Médica|Geriatria e cuidados paliativos:idoso fragil|geriatri|polifarmacia|cuidados paliativos|delirium
+Clínica Médica|Urgências, choque e sepse:choque|sepse|septic|parada cardiorrespiratoria|reanimacao cardiopulmonar|anafilaxia|intoxicac|acidente ofidico|animais peconhentos|serpente|antibotropic|anticrotalic|ofidi|escorpi|picad
+Clínica Médica|Oncologia:quimioterapia|radioterapia|metastase|neoplasia|oncolog|estadiamento
+Ginecologia e Obstetrícia|Pré-natal:pre-natal|gestante|idade gestacional|primigesta|multigesta|semanas de gestacao|gestacao
+Ginecologia e Obstetrícia|Parto e puerpério:trabalho de parto|parto|cesar|partograma|puerper|puerperio|hemorragia pos-parto|dilatacao cervical|expulsao da placenta|atonia uterina|ocitocina
+Ginecologia e Obstetrícia|Intercorrências obstétricas:gestante|gestacao|pre-eclampsia|eclampsia|placenta previa|descolamento prematuro|abortamento|gravidez ectopica|gestacional|amniorrexe|mola hidatiforme
+Ginecologia e Obstetrícia|Ginecologia:utero|ovario|endometr|mioma|menstrua|amenorreia|corrimento|vaginose|colpocitolog|colo do utero|sangramento uterino|vulvovagin|vulvar|candidiase|tricomoniase|dismenorreia
+Ginecologia e Obstetrícia|Reprodução e contracepção:contracep|anticoncep|infertilidade|climaterio|menopausa|dispositivo intrauterino
+Ginecologia e Obstetrícia|Mama:mama |mamas|mamari|mamografia|bi-rads|mastite
+Pediatria|Neonatologia:recem-nascido|neonat|apgar|prematur|ictericia neonatal
+Pediatria|Puericultura e desenvolvimento:puericultura|aleitamento|lactente|marcos do desenvolvimento|curva de crescimento|introducao alimentar|puberdade|outros alimentos|alimentacao complementar
+Pediatria|Doenças da infância:crianca|pediatr|bronquiolite|laringite|exantema|sarampo|varicela|kawasaki|otite|lingua em framboesa|escarlatina|coqueluche
+Pediatria|Imunização:vacina|imuniza|calendario vacinal|tetano|antitetanic|antirrabic|imunoglobulina
+Especialidades|Oftalmologia:glaucoma|catarata|retina|conjuntiv|acuidade visual|uveite|pressao intraocular|olho vermelho|midriase|fundo de olho
+Especialidades|Otorrinolaringologia:sinusite|amigdal|faringite|perda auditiva|vertigem|epistaxe|laringe
+Preventiva|Sistema Único de Saúde:sus |sistema unico de saude|conferencia de saude|conselho de saude|lei 8\\.?080|lei 8\\.?142
+Preventiva|Atenção primária e família:atencao primaria|atencao basica|saude da familia|medicina de familia|genograma|visita domiciliar
+Preventiva|Epidemiologia e bioestatística:epidemiolog|incidencia|prevalencia|sensibilidade e especificidade|valor preditivo|ensaio clinico|coorte|caso-controle|risco relativo|odds ratio|intervalo de confianca
+Preventiva|Vigilância em saúde:vigilancia|notificacao compulsoria|surto|declaracao de obito|mortalidade
+Preventiva|Ética e medicina legal:etica\\b|sigilo|consentimento|codigo de etica|atestado|pericia|necropsia|medico.{0,20}(revelar|quebra)|prontuario|autonomia do paciente
+Preventiva|Saúde do trabalhador:ocupacional|trabalhador|acidente de trabalho|pneumoconiose|silicose
+Ciências Básicas|Farmacologia:farmacocinet|farmacodinam|mecanismo de acao|agonista|antagonista|meia-vida
+Ciências Básicas|Fisiologia, anatomia e genética:anatomia|fisiologia|embriolog|histolog|cromossom|autossomic|inervacao`.split('\n').map(l=>{const c=l.indexOf(':'),[area,t]=l.slice(0,c).split('|');return{area,t,r:new RegExp('\\b('+l.slice(c+1)+')','g')}});
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ')+' ';
+/* Subtópicos, uma linha por tópico: Tópico>Subtópico:palavras-chave;Subtópico:palavras-chave */
+const SUBS=Object.fromEntries(String.raw`Hérnias de parede abdominal>Hérnia inguinal:inguinal|lichtenstein|hesselbach|nyhus;Hérnia femoral:femoral|crural;Hérnia umbilical e incisional:umbilical|incisional|epigastrica;Hérnia encarcerada ou estrangulada:encarcerad|estrangulad
+Infecção de sítio cirúrgico>Antibioticoprofilaxia:antibioticoprofilaxia|profilaxia antibiotic;Classificação das feridas cirúrgicas:potencialmente contaminad|ferida limpa|infectada;Diagnóstico e tratamento:secrecao purulenta|infeccao da ferida|drenagem
+Cicatrização e feridas>Fases e fatores da cicatrização:fases da cicatriza|colageno|fibroblast;Suturas e fios:sutura|fios? cirurgic|fio de sutura;Cicatriz hipertrófica e queloide:queloide|hipertrofica;Mordeduras e traumatismos:mordedura;Deiscência:deiscencia
+Pré-operatório>Risco cirúrgico e anestésico:asa\b|risco cirurgico|goldman|lee\b;Jejum:jejum;Manejo de medicamentos:suspender|suspensao|anticoagul|metformina;Exames pré-operatórios:exames pre|eletrocardiograma
+Anestesia>Drogas em anestesia geral:anestesia geral|propofol|etomidato|cetamina|sevoflurano|halogenad|inducao anestesica|fentanil|succinilcolina|rocuronio;Raquianestesia e peridural:raquianest|peridural|raqui\b|neuroeixo|cefaleia pos-pun;Sedação:sedacao|midazolam|flumazenil;Anestésicos locais:anestesic[oa]s? loca|lidocaina|bupivacaina|ropivacaina|vasoconstritor;Via aérea e intubação:intubacao|via aerea|mallampati|laringoscop;Bloqueio neuromuscular:bloqueio neuromuscular|bloqueador neuromuscular|sugamadex|neostigmina;Hipertermia maligna:hipertermia maligna|dantrolene
+Complicações pós-operatórias>Febre pós-operatória:febre;Complicações pulmonares:atelectasia|pneumonia;Complicações da ferida:seroma|hematoma|evisceracao|deiscencia;Íleo e complicações intestinais:ileo|fistula
+Resposta metabólica e nutrição>Resposta endócrino-metabólica ao trauma:resposta metabolica|resposta endocrin|cortisol|catabol;Terapia nutricional:nutricao|enteral|parenteral|desnutri;Síndrome de realimentação:realimentacao
+Trauma>Atendimento inicial (ATLS):atls|xabcde|avaliacao primaria|via aerea;Trauma torácico:torax|toracic|pneumotorax|hemotorax|tamponamento;Trauma abdominal:abdom|fast\b|baco|esplenic|figado;Trauma cranioencefálico:cranio|glasgow|epidural|subdural;Choque e reposição volêmica:choque|hemorrag|hemoderivad;Trauma de pelve e extremidades:pelv|fratura|compartimental
+Queimaduras>Reposição volêmica:parkland|hidratacao|volume|ringer;Profundidade e extensão:superficie corporal|regra dos nove|[123]. grau|espessura;Lesão inalatória e elétrica:inalator|eletric|carboxi
+Videolaparoscopia>Pneumoperitônio e fisiologia:pneumoperitonio|co2|dioxido de carbono;Acessos e complicações:trocarte|veress|lesao
+Apendicite e abdome agudo>Apendicite aguda:apendic|mcburney|blumberg;Abdome agudo perfurativo:perfura|pneumoperitonio;Abdome agudo obstrutivo:obstrut|obstrucao;Abdome agudo vascular:isquemia mesenterica|vascular;Abdome agudo inflamatório:inflamator|diverticulite
+Vesícula e vias biliares>Colelitíase e colecistite:colecistite|colelitiase|colecistectomia|murphy;Coledocolitíase e colangite:coledocolitiase|colangite|cpre|charcot;Neoplasias biliares:colangiocarcinoma|klatskin|cancer de vesicula
+Pâncreas>Pancreatite aguda:pancreatite aguda|ranson|amilase|lipase;Pancreatite crônica:pancreatite cronica;Tumores e cistos:adenocarcinoma|whipple|cancer de pancreas|pseudocisto|cisto
+Intestino, obstrução e fístulas>Obstrução intestinal:obstrucao|volvo|brida|aderencia;Doença diverticular:diverticul;Isquemia mesentérica:isquemia mesenterica;Fístulas:fistula
+Proctologia e câncer colorretal>Doença hemorroidária:hemorroid;Fissura, abscesso e fístula anal:fissura|abscesso|fistula anal|goodsall;Câncer colorretal e rastreamento:colorretal|cancer de colon|cancer de reto|colonoscopia|polipo
+Urologia>Litíase urinária:litiase|calculo|colica renal|nefrolitiase;Próstata:prostat|hpb|psa\b;Urgências escrotais:testicul|escrot|fimose|priapismo;Tumores urológicos:bexiga|carcinoma|tumor
+Cirurgia vascular>Doença arterial periférica:claudicacao|arterial periferica|indice tornozelo|oclusao arterial;Aneurismas e dissecção:aneurisma|disseccao;Doença venosa:varizes|insuficiencia venosa;Carótidas:carotid
+Ortopedia>Fraturas e luxações:fratura|luxacao;Ortopedia pediátrica:displasia|legg|epifisiolise|galeazzi;Coluna:lombar|hernia de disco|coluna|ciatalgia;Infecção osteoarticular:osteomielite|artrite septica
+Cardiologia>Síndrome coronariana:infarto|angina|coronarian|supradesnivel|troponina;Insuficiência cardíaca:insuficiencia cardiaca|fracao de ejecao;Arritmias:fibrilacao|flutter|taquicardia|bradicardia|bloqueio atrioventricular;Valvopatias:estenose|sopro|valva|mitral|aortic;Reanimação:parada cardi|rcp|reanimacao
+Hipertensão arterial>Diagnóstico e classificação:diagnostico|mapa\b|mrpa|estagio;Tratamento:tratamento|anti-hipertensiv|losartana|enalapril|anlodipino|tiazid;Crise hipertensiva:crise hipertensiva|emergencia hipertensiva|encefalopatia;Hipertensão secundária:secundaria|feocromocitoma|hiperaldosteronismo|renovascular
+Pneumologia>Asma:asma;DPOC:dpoc|enfisema|bronquite cronica;Pneumonia:pneumonia|curb;Derrame pleural e pneumotórax:derrame pleural|light\b|pneumotorax;Doenças intersticiais:intersticial|fibrose pulmonar|sarcoidose|silicose;Nódulo e câncer de pulmão:nodulo|cancer de pulmao
+Tromboembolismo e anticoagulação>Trombose venosa profunda:trombose venosa|tvp;Embolia pulmonar:embolia pulmonar|tromboembolismo pulmonar|tep\b;Anticoagulantes:varfarina|heparina|rivaroxabana|anticoagul;Trombofilias:trombofilia|antifosfolipide
+Gastroenterologia>Refluxo e esôfago:refluxo|drge|esofag|acalasia|barrett;Úlcera e H. pylori:ulcera|pylori|dispepsia|gastrite;Doença inflamatória intestinal:crohn|retocolite;Diarreia e má absorção:diarreia|celiaca|intestino irritavel;Hemorragia digestiva:hemorragia digestiva|melena|hematemese
+Hepatologia>Hepatites virais:hepatite|hbsag|anti-hbs|anti-hcv;Cirrose e complicações:cirrose|ascite|varizes|encefalopatia|peritonite bacteriana;Doença hepática metabólica e alcoólica:esteato|alcool|hemocromatose|wilson;Icterícia e colestase:ictericia|colestase
+Nefrologia>Lesão renal aguda:renal aguda|lra\b|necrose tubular;Doença renal crônica:renal cronica|drc\b|dialise;Glomerulopatias:glomerul|nefrotic|nefritic|proteinuria;Infecção urinária:infeccao urinaria|cistite|pielonefrite
+Distúrbios hidroeletrolíticos e ácido-base>Sódio:sodio|natremia;Potássio:potassio|calemia|caliemia;Cálcio, magnésio e fósforo:calcemia|calcio|magnes|fosfat;Gasometria e ácido-base:gasometria|acidose|alcalose|anion gap
+Diabetes>Diagnóstico e rastreamento:diagnostico|hemoglobina glicada|totg|rastreamento;Antidiabéticos e insulina:metformina|insulina|glp-1|sglt|sulfonilureia;Emergências hiperglicêmicas e hipoglicemia:cetoacidose|hiperosmolar|hipoglicemia;Complicações crônicas:retinopatia|nefropatia|neuropatia|pe diabetico
+Tireoide e endocrinologia>Hipotireoidismo:hipotireoid|hashimoto;Hipertireoidismo:hipertireoid|graves|tireotoxicose;Nódulo e câncer de tireoide:nodulo|bethesda|carcinoma;Adrenal e hipófise:adrenal|cushing|addison|hipofise|prolactin;Obesidade e metabolismo:obesidade|dislipidemia|sindrome metabolica
+Hematologia>Anemias:anemia|ferritina|falciforme|talassemia|hemolit;Hemostasia e plaquetas:plaquet|purpura|hemofilia|von willebrand|coagulacao;Neoplasias hematológicas:leucemia|linfoma|mieloma;Transfusão:transfus|hemocomponente
+Reumatologia>Lúpus:lupus;Artrite reumatoide:artrite reumatoide|fator reumatoide;Gota:gota\b|acido urico|podagra;Osteoartrite e osteoporose:osteoartrite|artrose|osteoporose;Espondiloartrites:espondil;Vasculites:vasculite|arterite;Fibromialgia:fibromialgia
+Neurologia>AVC:avc|acidente vascular|trombolise;Cefaleias:cefaleia|enxaqueca|migranea;Epilepsia:epilep|convuls|crise epileptica;Demências:demencia|alzheimer;Distúrbios do movimento:parkinson|tremor;Doenças neuromusculares e desmielinizantes:guillain|miastenia|esclerose multipla;Meningites:meningite
+Infectologia>HIV e aids:hiv|aids|antirretrovir;Tuberculose:tubercul|baciloscopia;Arboviroses:dengue|zika|chikungunya|febre amarela;ISTs:sifilis|gonorr|clamidia|herpes genital;Parasitoses e zoonoses:malaria|chagas|leishman|esquistossom|leptospir|parasit;Antimicrobianos:antibiotic|antimicrobian
+Dermatologia>Infecções de pele:impetigo|erisipela|celulite|micose|tinea|escabiose;Dermatoses inflamatórias:psoriase|dermatite|eczema|acne|urticaria;Tumores de pele:melanoma|carcinoma basocelular|espinocelular;Hanseníase:hansen
+Psiquiatria>Transtornos do humor:depress|bipolar|mania;Ansiedade e estresse:ansiedade|panico|pos-traumatico|obsessivo;Psicoses:esquizofrenia|psicose|antipsicotic;Álcool e outras substâncias:alcool|abstinencia|dependencia|cocaina|tabag;Personalidade, infância e outros:personalidade|tdah|autis
+Geriatria e cuidados paliativos>Cuidados paliativos:paliativ|terminal|morfina;Síndromes geriátricas:queda|delirium|fragilidade|polifarmacia|incontinencia
+Urgências, choque e sepse>Sepse:sepse|septic|qsofa;Choque:choque;Parada e reanimação:parada cardi|rcp|reanimacao;Intoxicações e acidentes:intoxicac|antidoto|envenenamento|ofidic|afogamento;Anafilaxia:anafila
+Oncologia>Rastreamento e prevenção:rastreamento|prevencao;Estadiamento e tratamento:estadiamento|tnm|quimioterapia|radioterapia;Emergências oncológicas:neutropenia febril|lise tumoral|compressao medular
+Pré-natal>Rotina e exames:primeira consulta|exames|sorolog|acido folico|consultas;Idade gestacional e vitalidade fetal:idade gestacional|data da ultima|ultrassonografia|cardiotocografia|vitalidade|doppler;Infecções na gestação:toxoplasm|sifilis|hiv|estreptococo|rubeola
+Parto e puerpério>Assistência e fases do parto:partograma|trabalho de parto|dilatacao|periodo expulsivo;Cesárea e fórcipe:cesar|forcipe;Puerpério e amamentação:puerper|amamenta|loquio;Hemorragia pós-parto:hemorragia pos-parto|atonia
+Intercorrências obstétricas>Síndromes hipertensivas:eclampsia|hellp|hipertensao gestacional|sulfato de magnesio;Diabetes gestacional:diabetes;Sangramentos da gestação:placenta previa|descolamento|abortamento|aborto|ectopica|mola;Prematuridade e rotura de membranas:prematur|rotura|corticoterapia|tocolise;Isoimunização e crescimento fetal:isoimuniza|anti-d|restricao de crescimento
+Ginecologia>Sangramento uterino anormal:sangramento uterino|menorragia|mioma|polipo|adenomiose;Vulvovaginites e DIP:vaginose|candidiase|tricomon|corrimento|inflamatoria pelvica;Colo do útero e HPV:colo do utero|hpv|papanicolau|citopatolog|colposcopia;Climatério:climaterio|menopausa;Endometriose e dor pélvica:endometriose|dor pelvica;Tumores de ovário e endométrio:ovario|endometrio;Uroginecologia:incontinencia|prolapso
+Reprodução e contracepção>Contracepção:contracep|anticoncep|diu\b|laqueadura;Infertilidade:infertil|ovulacao|espermograma;Amenorreia e SOP:amenorreia|ovarios policisticos|sop\b
+Mama>Rastreamento e imagem:mamografia|bi-rads|birads|rastreamento;Doenças benignas:fibroadenoma|mastite|cisto|mastalgia|derrame papilar;Câncer de mama:carcinoma|cancer de mama|linfonodo sentinela
+Neonatologia>Reanimação neonatal:reanimacao|apgar|sala de parto;Icterícia neonatal:ictericia|fototerapia|bilirrubina;Desconforto respiratório:desconforto|membrana hialina|taquipneia transitoria|mecon;Triagem neonatal:triagem|teste do pezinho|olhinho|coracaozinho;Infecções congênitas e sepse:congenita|sepse;Prematuridade:prematur|pre-termo
+Puericultura e desenvolvimento>Crescimento:crescimento|estatura|escore|percentil;Desenvolvimento neuropsicomotor:desenvolvimento|marcos|sustenta a cabeca;Aleitamento e alimentação:aleitamento|amamenta|alimentacao complementar;Suplementação:suplementa|vitamina d|sulfato ferroso
+Doenças da infância>Respiratórias:bronquiolite|laringite|pneumonia|asma|otite|coqueluche;Exantemáticas:exantema|sarampo|varicela|escarlatina|roseola|eritema infeccioso;Gastrointestinais e desidratação:diarreia|desidrata|reidrata;Kawasaki e vasculites:kawasaki|henoch;Febre e infecções graves:meningite|sepse|febre sem sinais
+Imunização>Calendário vacinal:calendario|dose|reforco|meses de vida;Contraindicações e eventos adversos:contraindica|evento adverso|reacao;Profilaxia pós-exposição:pos-exposicao|imunoglobulina|antirrabic|tetano
+Oftalmologia>Glaucoma:glaucoma;Catarata:catarata;Olho vermelho:conjuntivite|olho vermelho|ceratite|uveite;Retina:retin;Refração e estrabismo:miopia|hipermetropia|estrabismo|ambliopia
+Otorrinolaringologia>Otites e audição:otite|surdez|hipoacusia|perda auditiva;Rinossinusites e rinite:sinusite|rinite;Faringoamigdalites:amigdal|faring;Vertigem:vertigem|vppb|meniere;Epistaxe e laringe:epistaxe|disfonia|laringe
+Sistema Único de Saúde>Princípios e diretrizes:principio|universalidade|equidade|integralidade|diretriz;Legislação e controle social:8\.?080|8\.?142|conselho|conferencia|constituicao;Financiamento e gestão:financiamento|repasse|pactuacao|regionaliza
+Atenção primária e família>Estratégia Saúde da Família:estrategia saude da familia|esf\b|agente comunitario|territori;Abordagem familiar:genograma|ecomapa|ciclo de vida|apgar familiar;Método clínico centrado na pessoa:centrado na pessoa|soap|medicina de familia;Atributos da APS:atributo|longitudinalidade|coordenacao do cuidado
+Epidemiologia e bioestatística>Desenhos de estudo:coorte|caso-controle|ensaio clinico|transversal|ecologico;Testes diagnósticos:sensibilidade|especificidade|valor preditivo;Medidas de associação:risco relativo|odds ratio|razao de|nnt\b;Indicadores de saúde:incidencia|prevalencia|mortalidade|letalidade;Bioestatística:valor de p|intervalo de confianca|media|mediana|vies
+Vigilância em saúde>Notificação compulsória:notifica;Surtos e epidemias:surto|epidemia|endemia;Vigilância sanitária e ambiental:sanitaria|ambiental
+Ética e medicina legal>Sigilo e prontuário:sigilo|prontuario|quebra;Consentimento e autonomia:consentimento|autonomia|recusa;Atestado e declaração de óbito:atestado|declaracao de obito;Perícia e medicina legal:pericia|necropsia|lesao corporal;Código de ética:codigo de etica
+Saúde do trabalhador>Doenças ocupacionais:silicose|asbest|benzen|ler\b|dort|perda auditiva;Acidente de trabalho e CAT:acidente de trabalho|cat\b|material biologico
+Farmacologia>Farmacocinética e farmacodinâmica:farmacocinet|farmacodinam|meia-vida|biodisponibilidade;Reações e interações:interacao|reacao adversa|efeito colateral;Mecanismo de ação:mecanismo de acao|receptor
+Fisiologia, anatomia e genética>Anatomia:anatomia|inervacao|irrigacao|musculo;Fisiologia:fisiologia;Genética:cromossom|autossomic|heranca;Embriologia e histologia:embriolog|histolog`.split('\n').map(l=>{const c=l.indexOf('>');return[l.slice(0,c),l.slice(c+1).split(';').map(x=>{const i=x.indexOf(':');return{n:x.slice(0,i),r:new RegExp('\\b('+x.slice(i+1)+')','g')}})]}));
+function subOf({topic,stem,alts,com,g}){const a=norm(stem),right=norm(alts.filter(x=>x[0]===g).map(x=>x[1]).join(' ')),c=norm(com),n=(x,r)=>new Set(x.match(r)||[]).size;
+  let best='Geral',top=0;for(const x of SUBS[topic]||[]){const v=n(a,x.r)*3+n(right,x.r)*5+Math.min(n(c,x.r)*2,8);if(v>top){top=v;best=x.n}}return best}
+const areaOf=t=>RULES.find(x=>x.t===t)?.area||'Outros';
+/* termos genéricos pesam pouco; termos quase exclusivos de um assunto pesam mais */
+const WEAK=/^(trauma|choque|parto|crianca|pediatr|gestante|gestacao|vacina|imuniza|neoplasia|metastase|quimioterapia|radioterapia|oncolog|estadiamento|anestesi|sutura|biliar|ureter|hepatite|cesar|lactente|utero|ovario|transfus|coagulacao|potassio|sopro|sibilancia|hematuria|picad|transtorno de|mortalidade|anatomia|fisiologia|laparoscop)/;
+const STRONG=/^(blumberg|mcburney|murphy|lichtenstein|nyhus|hesselbach|parkland|partograma|apgar|kawasaki|bronquiolite|apendic|colecist|coledoc|pancreat|glaucoma|catarata|dpoc|cirrose|eclampsia|pre-eclampsia|cetoacidose|infarto|supradesnivel|dengue|tuberculose|silicose|lupus|gota|doenca de graves|flapping|podagra|sus |sistema unico|puericultura|pneumotorax|queimad|hernia)/;
+const weight=w=>STRONG.test(w)?2:WEAK.test(w)?.4:1;
+function analyze({stem,alts,com,g}){const right=norm(alts.filter(a=>a[0]===g).map(a=>a[1]).join(' ')),wrong=norm(alts.filter(a=>a[0]!==g).map(a=>a[1]).join(' ')),a=norm(stem),c=norm(com);
+ const preg=/\b(gestante|gravida|primigesta|multigesta|puerpera|semanas de gesta)/.test(a),kid=/\b(recem-nascido|lactente|crianca|menin[oa]|escolar|pre-escolar|\d+ (dias|meses) de vida|de ([1-9]|1[0-2]) (anos|meses))\b/.test(a);
+ const sc=RULES.map(({t,r,area})=>{const hits=x=>x.match(r)||[],sum=x=>[...new Set(hits(x))].reduce((n,w)=>n+weight(w),0);
+  let s=sum(a)*6+(hits(a).length-new Set(hits(a)).size)+sum(right)*5+Math.min(sum(wrong),2)+Math.min(sum(c)*2+(hits(c).length-new Set(hits(c)).size)*.5,12)+sum(c.slice(0,250))*2;
+  if(preg&&area==='Ginecologia e Obstetrícia')s*=1.5;if(kid&&area==='Pediatria')s*=1.5;return{t,s}}).sort((x,y)=>y.s-x.s);
+ const[x,y]=sc;return x.s<4?{topic:'Outros',sure:false}:{topic:x.t,sure:x.s>=10&&y.s<x.s*.75}}
+/* não sobrescreve tópicos definidos à mão ou pela IA */
+function classify(q){if(!q.fix)Object.assign(q,analyze(q));if(!q.fixSub)q.sub=subOf(q);return q}
+function key(c){const last=(r,s=c)=>{const m=[...s.matchAll(r)];return m.length?m[m.length-1][1].toUpperCase():null};
+ const L='(?:[Ll]etra|[Aa]lternativa|[Oo]pção|[Aa]ssertiva|[Ii]tem|LETRA)',X='[“"(]?([A-E])(?![\\p{L}])';
+ return last(new RegExp('(?:[Rr]espos?ta|[Rr]espsota|RESPOSTA|[Gg]abarito|GABARITO)(?:\\s+(?:[Oo]ficial|correta|certa|é|foi|da questão|da banca|a|letra|alternativa|opção|Letra|Alternativa))*\\s*[:\\-–,]?\\s*'+X,'gu'))
+ ||last(new RegExp(L+'\\s+'+X+'\\s*[:\\-–,]?\\s*(?:está\\s+|é a\\s+)?(?:correta|CORRETA)','gu'))
+ ||last(new RegExp('(?:[Cc]orreta|CORRETA)\\s+(?:é\\s+)?(?:a\\s+)?(?:'+L+'\\s+)?'+X,'gu'))
+ ||last(new RegExp(L+'\\s+'+X+'[^.]{0,30}\\.?\\s*$','gu'))}
+const clean=s=>s.replace(/\b(com|em|se|sem|podem|devem)\/(?=s)/g,'$1 ').replace(/([^.:;?!\n])\n(?!\s*[A-E]\))/g,'$1 ').trim();
+function parse(text){
+ text=text.replace(/\r|\f/g,'').replace(/^MEDDRIVE.*$/gm,'');
+ const head=(text.match(/^.*\n(.+)\n(?=\d{4,}\))/)||[])[1];if(head)text=text.split('\n').filter(l=>l.trim()!==head.trim()).join('\n');
+ text=text.replace(/^\s*GABARITO\s*$/gm,'').replace(/\n{2,}/g,'\n');
+ const Q={},C={},parts=text.split(/^(\d{4,})([).])[ \t]*/m),ids=new Set();
+ for(let i=1;i<parts.length;i+=3)if(parts[i+1]===')')ids.add(parts[i]);
+ let lastBox=null,lastId=null;
+ for(let i=1;i<parts.length;i+=3){const id=parts[i],sym=parts[i+1],body=parts[i+2].trim();
+  if(sym===')'){Q[id]=body;lastBox=Q;lastId=id}else if(ids.has(id)){C[id]=body;lastBox=C;lastId=id}else if(lastBox)lastBox[lastId]+='\n'+id+sym+' '+body}
+ return Object.entries(Q).map(([id,body])=>{const p=body.split(/^\s*([A-Ea-e])\)\s*/m),alts=[];
+  for(let i=1;i<p.length;i+=2)alts.push([p[i].toUpperCase(),clean(p[i+1])]);
+  const com=clean(C[id]||'');let g=key(com);if(!alts.some(a=>a[0]===g))g=null;
+  return classify({id,stem:clean(p[0]),alts,com,g})}).filter(q=>q.alts.length>1)}
+</script>
+<script>
+const fresh=()=>({v:2,lists:[],ses:[],hist:{},seen:{},days:{},goal:20,sel:'',lastBackup:'',fav:{},rev:{},pal:'verde',light:false});
+let S=fresh(),db,view='home',cur=null,filt=new Set(),filtS=new Set(),per='m',off=0,open=new Set(),handle=null,needPerm=false,timer,ai=null,calOff=0,back=[];
+const PALS={verde:['Verde','#34c759'],roxo:['Roxo','#8257e6'],azul:['Azul','#2f7cf6'],rosa:['Rosa','#e0518f'],laranja:['Laranja','#e57a12'],turquesa:['Turquesa','#0e9f9a']};
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const day=(d=new Date())=>d.toLocaleDateString('sv'),today=()=>S.days[day()]||={n:0,ok:0};
+const all=()=>S.lists.flatMap(l=>l.qs.map(q=>({...q,k:l.id+':'+q.id,l:l.id,ref:q})));
+const pool=()=>all().filter(q=>!S.sel||q.l===S.sel);
+const topics=qs=>[...new Set(qs.map(q=>q.topic))].sort((a,b)=>a.localeCompare(b));
+const clearF=()=>{filt.clear();filtS.clear()};
+const sk=q=>q.topic+'|'+(q.sub||'Geral');
+/* tópico marcado vale inteiro, a menos que haja subtópicos marcados dentro dele */
+const byT=qs=>{if(!filt.size&&!filtS.size)return qs;const narrowed=new Set([...filtS].map(k=>k.slice(0,k.lastIndexOf('|'))));return qs.filter(q=>filtS.has(sk(q))||filt.has(q.topic)&&!narrowed.has(q.topic))};
+function subChips(qs){if(!qs.length)return'';const ts=topics(qs);
+  return`<details class="filter" ${filtS.size?'open':''}><summary>Filtrar por subtópico${filtS.size?` (${filtS.size})`:''}</summary>`+ts.map(t=>{const x=qs.filter(q=>q.topic===t),names=[...new Set(x.map(q=>q.sub||'Geral'))].sort((a,b)=>a.localeCompare(b));
+  return`<small>${esc(t)}</small><div class="row">${names.map(n=>{const k=t+'|'+n;return`<button class="chip ${filtS.has(k)?'on':''}" data-a="subchip" data-v="${esc(k)}">${esc(n)} (${x.filter(q=>sk(q)===k).length})</button>`}).join('')}</div>`}).join('')+'</details>'}
+const pending=qs=>qs.filter(q=>!S.seen[q.k]);
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+const bar=(a,b)=>`<div class="bar"><i style="width:${pct(a,b)}%"></i></div>`;
+
+/* ---------- revisão espaçada: um erro volta em 1, 7 e 30 dias e sai após os três acertos ---------- */
+const GAPS=[1,7,30];
+const later=n=>{const d=new Date();d.setDate(d.getDate()+n);return day(d)};
+const revFromHist=hist=>Object.fromEntries(Object.keys(hist).filter(k=>hist[k]===false).map(k=>[k,{step:0,due:day()}]));
+const isDue=q=>S.rev[q.k]&&S.rev[q.k].due<=day();
+function review(k,ok){const r=S.rev[k];if(!ok)S.rev[k]={step:0,due:later(GAPS[0])};
+ else if(r&&r.due<=day()){if(++r.step>=GAPS.length)delete S.rev[k];else r.due=later(GAPS[r.step])}}
+const when=due=>{const n=Math.round((new Date(due)-new Date(day()))/864e5);return n<=0?'hoje':n===1?'amanhã':`em ${n} dias`};
+
+/* ---------- dados e backup ---------- */
+const store=()=>db.transaction('k','readwrite').objectStore('k');
+function save(){const r=store().put(S,'S');r.onerror=()=>tell('Falha ao salvar. Exporte um backup em Personalização.');clearTimeout(timer);timer=setTimeout(autoWrite,2500);}
+const pack=type=>({app:'medquest',type,data:type==='lists'?{lists:S.lists}:type==='stats'?{days:S.days,hist:S.hist,seen:S.seen,ses:S.ses,goal:S.goal,fav:S.fav,rev:S.rev}:S});
+function download(name,text,mime='application/json'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:mime}));a.download=name;a.click()}
+async function autoWrite(){if(!handle||needPerm||!S.lists.length)return;try{const w=await handle.createWritable();await w.write(JSON.stringify(pack('full')));await w.close();S.lastBackup=day();store().put(S,'S')}catch{needPerm=true;if(view!=='study')draw()}}
+const fillSubs=lists=>lists.forEach(l=>l.qs.forEach(q=>q.sub||=subOf(q)));
+function migrate(d){const s=Object.assign(fresh(),d);delete s.prof;if(!d.rev)s.rev=revFromHist(s.hist);
+ if(!d.v||d.v<2){for(const k in s.hist)s.seen[k]||=day();for(const x of s.ses)for(const k in x.done)s.seen[k]=x.done[k];
+  for(const l of s.lists)for(const q of l.qs)if(q.topic==='Outros')classify(q);s.v=2}
+ fillSubs(s.lists);fillSids(s);return s}
+async function restore(j){const type=j.type||(j.lists&&j.prof?'full':null),d=j.data||j;
+ if(type==='full'&&Array.isArray(d.lists)){if(S.lists.length&&!await ask('Substituir todos os dados atuais pelo backup?'+(sy?' A sincronização será desconectada.':'')))return false;syncOff();S=migrate(d)}
+ else if(type==='lists'&&Array.isArray(d.lists)){const have=new Set(S.lists.map(l=>l.id));S.lists.push(...d.lists.filter(l=>!have.has(l.id)));fillSubs(S.lists)}
+ else if(type==='stats'&&d.days){if(!await ask('Substituir as estatísticas atuais pelas do arquivo?'))return false;syncOff();Object.assign(S,d);fillSids(S);if(!d.rev)S.rev=revFromHist(S.hist)}
+ else throw 0;return true}
+const asTxt=l=>l.qs.map(q=>`${q.id}) ${q.stem}\n${q.alts.map(a=>a[0]+') '+a[1]).join('\n')}`).join('\n\n')+'\n\nGABARITO\n\n'+l.qs.map(q=>`${q.id}. ${q.com}${q.g&&key(q.com)!==q.g?' Gabarito: '+q.g:''}`).join('\n\n');
+
+/* ---------- metas ---------- */
+function goal(s){const done=s.ids.filter(k=>s.done[k]).length,before=s.ids.filter(k=>s.done[k]&&s.done[k]<day()).length,el=Math.round((new Date(day())-new Date(s.start))/864e5);
+ const left=Math.max(1,s.days-el),rest=s.ids.length-before,need=Math.ceil(rest/left),meta=s.max?Math.min(need,s.max):need;
+ return{done,now:done-before,left,el,meta,over:meta<need?Math.ceil(rest/meta):0}}
+/* tarefa diária: a cota de hoje de cada lista, sem repetir questões. O que sobrar de um dia é redividido nos seguintes. */
+function task(){const has=new Set(all().map(q=>q.k)),done=new Set,pend=new Set;
+ for(const x of S.ses){const g=goal(x);x.ids.filter(k=>x.done[k]===day()).slice(0,g.meta).forEach(k=>done.add(k));x.ids.filter(k=>has.has(k)&&!x.done[k]).slice(0,Math.max(0,g.meta-g.now)).forEach(k=>pend.add(k))}
+ done.forEach(k=>pend.delete(k));return{done:done.size,total:done.size+pend.size,pend:[...pend]}}
+function daily(){const t=task();return t.total?{meta:t.total,done:t.done,ses:true}:{meta:S.goal,done:Object.values(S.seen).filter(d=>d===day()).length}}
+function streak(){let d=new Date(),n=0;if(!S.days[day(d)]?.n)d.setDate(d.getDate()-1);while(S.days[day(d)]?.n){n++;d.setDate(d.getDate()-1)}return n}
+function celebrate(){const t=$('#toast');t.textContent=' Meta de hoje cumprida!';t.style.display='block';setTimeout(()=>t.style.display='none',4000);
+ for(let i=0;i<60;i++){const c=document.createElement('i');c.className='cf';c.style.cssText=`left:${Math.random()*100}vw;background:${['var(--acc)','#ffb340','#5ac8fa','#ff6961'][i%4]};animation-delay:${Math.random()*.6}s`;document.body.append(c);setTimeout(()=>c.remove(),3200)}}
+
+/* ---------- telas ---------- */
+const listSel=()=>`<select id="ls" aria-label="Banco de questões"><option value="">Todos os bancos</option>${S.lists.map(l=>`<option value="${esc(l.id)}" ${S.sel===l.id?'selected':''}>${esc(l.name)}</option>`).join('')}</select>`;
+const topicChips=qs=>!qs.length?'':`<details class="filter" ${filt.size?'open':''}><summary>Filtrar por tópico${filt.size?` (${filt.size})`:''}</summary>`+'<div class="row">'+topics(qs).map(t=>`<button class="chip ${filt.has(t)?'on':''}" data-a="chip" data-v="${esc(t)}">${esc(t)} (${qs.filter(q=>q.topic===t).length})</button>`).join('')+'</div></details>';
+const chips=qs=>topicChips(qs)+subChips(qs);
+function ring(a,b){const f=Math.min(1,b?a/b:0),c=2*Math.PI*68;return`<svg class="ring" viewBox="0 0 160 160" role="img" aria-label="${a} de ${b} questões"><circle cx="80" cy="80" r="68" fill="none" stroke="var(--in)" stroke-width="14"/><circle cx="80" cy="80" r="68" fill="none" stroke="var(--acc)" stroke-width="14" stroke-linecap="round" stroke-dasharray="${f*c} ${c}" transform="rotate(-90 80 80)" opacity="${f?1:0}"/><text x="80" y="84" text-anchor="middle" font-size="32">${f>=1?'✓':a}</text><text x="80" y="108" text-anchor="middle" font-size="13" style="fill:var(--mut)">${f>=1?a+(a===1?' feita':' feitas'):'de '+b}</text></svg>`}
+function calendar(){const n=new Date(),first=new Date(n.getFullYear(),n.getMonth()+calOff,1),month=first.getMonth(),d=new Date(first);d.setDate(1-first.getDay());
+ const cells=Math.ceil((first.getDay()+new Date(first.getFullYear(),month+1,0).getDate())/7)*7;let out='',studied=0,missed=0;const now=day(),since=Object.keys(S.days).filter(k=>S.days[k].n>0).sort()[0];
+ for(let i=0;i<cells;i++){const x=S.days[day(d)],q=x?.n||0,inside=d.getMonth()===month,k=day(d),miss=!q&&since&&k>since&&k<now,lvl=!q?0:q>=S.goal||x.goalMet?3:q>=S.goal/2?2:1;if(inside&&q)studied++;if(inside&&miss)missed++;
+  const tip=inside&&(q||miss||k===now)?`${q} ${q===1?'questão':'questões'}`:'';
+  out+=`<div class="${inside?(miss?'miss':'l'+lvl):'out'} ${k===now?'today':''}" ${tip?`data-tip="${tip}" tabindex="0" aria-label="${d.toLocaleDateString('pt-BR')}: ${tip}"`:''}>${d.getDate()}</div>`;d.setDate(d.getDate()+1)}
+ return`<section><div class="calh"><h3>${first.toLocaleDateString('pt-BR',{month:'long'})} ${first.getFullYear()}</h3><button data-a="cal" data-v="-1" aria-label="Mês anterior">‹</button><button data-a="cal" data-v="1" aria-label="Próximo mês" ${calOff<0?'':'disabled'}>›</button></div><div class="cal">${['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].map(x=>`<small>${x}</small>`).join('')}${out}</div><p class="mut" style="text-align:center;margin:12px 0 0">${studied} dia(s) estudado(s)${missed?` · <span style="color:var(--no)">${missed} dia(s) sem questões</span>`:''}</p></section>`}
+function listCard(l){const qs=all().filter(q=>q.l===l.id),left=pending(qs).length,done=qs.length-left,isOpen=open.has(l.id),ts=topics(qs),complete=ts.filter(t=>qs.filter(q=>q.topic===t).every(q=>S.seen[q.k])).length,areas=[...new Set(ts.map(areaOf))].sort();
+ return`<div class="item"><button class="name" data-a="open" data-v="${esc(l.id)}" aria-expanded="${isOpen}"><b>${esc(l.name)} <span class="mut">${isOpen?'▴':'▾'}</span></b><small>${left?`${left} questões faltando`:'Concluído ✓'} · ${complete}/${ts.length} tópicos</small>${bar(done,qs.length)}</button><button data-a="rest" data-v="${esc(l.id)}" ${left?'':'disabled'} aria-label="Estudar ${esc(l.name)}">▶</button></div>`+
+ (isOpen?`<div class="tops">${areas.map(a=>`<small class="area">${esc(a)}</small>`+ts.filter(t=>areaOf(t)===a).map(t=>{const x=qs.filter(q=>q.topic===t),n=x.length-pending(x).length;return`<button class="topic" data-a="topic" data-v="${esc(l.id+'|'+t)}"><span style="color:var(--acc)">${n===x.length?'✓':'○'}</span><span>${esc(t)}</span>${bar(n,x.length)}<small>${n}/${x.length}</small></button>`}).join('')).join('')}</div>`:'')}
+function period(o){const n=new Date(),y=n.getFullYear(),m=n.getMonth();let pts=[],title,labels;
+ const get=d=>S.days[day(d)]||{n:0,ok:0};
+ if(per==='a'){const yy=y+o;title=String(yy);for(let i=0;i<12;i++){const ds=[];for(let d=new Date(yy,i,1);d.getMonth()===i;d.setDate(d.getDate()+1))ds.push({...get(d),key:day(d)});pts.push({days:ds,label:'JFMAMJJASOND'[i]})}labels=pts.map((p,i)=>[i,p.label])}
+ else{let start,len;if(per==='s'){start=new Date(y,m,n.getDate()-(n.getDay()+6)%7+7*o);len=7;const e=new Date(start);e.setDate(e.getDate()+6);const f=d=>d.toLocaleDateString('pt-BR',{day:'numeric',month:'short'}).replace('.','');title=f(start)+' – '+f(e)}
+  else{start=new Date(y,m+o,1);len=new Date(y,m+o+1,0).getDate();title=start.toLocaleDateString('pt-BR',{month:'short'}).replace('.','').replace(/^./,c=>c.toUpperCase())+' '+start.getFullYear()}
+  for(let i=0;i<len;i++){const d=new Date(start);d.setDate(d.getDate()+i);pts.push({days:[{...get(d),key:day(d)}],label:per==='s'?['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'][i]:i+1})}
+  labels=pts.map((p,i)=>[i,p.label]).filter(([i])=>per==='s'||[0,4,9,14,19,24,len-1].includes(i))}
+ return{title,pts,labels}}
+function chart(p){const now=day(),vals=p.pts.filter(x=>x.days[0].key<=now).map(x=>x.days.reduce((a,d)=>a+d.n,0)),max=Math.max(5,...vals),W=460,H=180,X=i=>8+i*(W-16)/(p.pts.length-1),Y=v=>H-14-v/max*(H-28);
+ const pts=vals.map((v,i)=>[X(i),Y(v)]);let line='';
+ if(pts.length){const sl=pts.slice(1).map((q,i)=>(q[1]-pts[i][1])/(q[0]-pts[i][0]));const t=pts.map((_,i)=>{const a=sl[i-1],b=sl[i];return a===undefined?b||0:b===undefined?a:a*b<=0?0:2*a*b/(a+b)});
+  line='M'+pts[0]+pts.slice(1).map((q,i)=>{const o=pts[i],h=(q[0]-o[0])/3;return`C${o[0]+h},${o[1]+t[i]*h} ${q[0]-h},${q[1]-t[i+1]*h} ${q}`}).join('')}
+ return`<svg class="chart" viewBox="0 0 ${W} ${H+22}" role="img" aria-label="Questões feitas no período"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--acc)" stop-opacity=".35"/><stop offset="1" style="stop-color:var(--acc)" stop-opacity="0"/></linearGradient></defs>${pts.length>1?`<path d="${line}L${pts.at(-1)[0]},${H}L${pts[0][0]},${H}Z" fill="url(#g)"/>`:''}<path d="${line}" fill="none" style="stroke:var(--acc)" stroke-width="3" stroke-linecap="round"/>${pts.map((q,i)=>`<circle cx="${q[0]}" cy="${q[1]}" r="${pts.length===1?4:7}" style="fill:${pts.length===1?'var(--acc)':'transparent'}"><title>${p.pts[i].label}: ${vals[i]} questões</title></circle>`).join('')}<line x1="0" x2="${W}" y1="${H}" y2="${H}" stroke="var(--line)"/>${p.labels.map(([i,l])=>`<text x="${X(i)}" y="${H+17}" text-anchor="middle">${l}</text>`).join('')}</svg>`}
+/* uma frase por abertura do programa, adequada ao horário */
+const SEED=Math.random();
+function greeting(){const h=new Date().getHours(),turno=h>=5&&h<12?'m':h<18&&h>=12?'t':'n',
+ f={m:['Bom dia! Vamos estudar?','Bom dia! Comece leve, uma questão de cada vez.','Bom dia! Ótima hora para revisar.'],
+ t:['Boa tarde! Que tal avançar um pouco hoje?','Boa tarde! Hora de mais algumas questões?','Boa tarde! Um bloco rápido faz diferença.'],
+ n:['Boa noite! Mais um passo na sua preparação.','Boa noite! Vamos fechar o dia com algumas questões?','Boa noite! Um pouco hoje já conta.']}[turno]
+ .concat('Olá! Pronto para mais uma sessão?','Bem-vindo de volta! Vamos continuar de onde paramos?','Olá! Cada questão é um passo adiante.');
+ return f[Math.floor(SEED*f.length)]}
+function popup(msg,{cancel,input}={}){return new Promise(res=>{const d=$('#dlg');d.innerHTML=`<p>${esc(msg)}</p>${input?'<input aria-label="Confirmação">':''}<div class="row">${cancel?'<button value="">Cancelar</button>':''}<button class="p" value="ok">OK</button></div>`;
+ d.returnValue='';d.querySelectorAll('button').forEach(b=>b.onclick=()=>d.close(b.value));d.onclose=()=>res(d.returnValue?(input?d.querySelector('input').value:true):false);d.showModal()})}
+const tell=m=>popup(m),ask=m=>popup(m,{cancel:true});
+const full=q=>`<p class="q">${esc(q.stem)}\n\n${esc(q.alts.map(a=>a[0]+') '+a[1]).join('\n'))}</p><details><summary>Ver gabarito e comentário</summary><p class="q">Gabarito: ${q.g||'não identificado'}\n\n${esc(q.com)}</p></details>`;
+const entry=(q,info,extra='')=>`<details class="entry"><summary><span class="clip">${esc(q.stem)}</span><small>${info}</small></summary>${full(q)}${extra}</details>`;
+const doubt=q=>!q.fix&&(q.sure===false||q.topic==='Outros'||q.sub==='Geral');
+const AREAS={'Clínica Médica': 1, 'Cirurgia': 1, 'Pediatria': 1, 'Ginecologia e Obstetrícia': 1, 'Preventiva': 1, 'Especialidades': 1, 'Ciências Básicas': 1, 'Outros': 1};
+let curArea;
+const GEAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.15 10.08L21.88 10.44L21.88 13.56L19.15 13.92L18.41 15.70L20.09 17.88L17.88 20.09L15.70 18.41L13.92 19.15L13.56 21.88L10.44 21.88L10.08 19.15L8.30 18.41L6.12 20.09L3.91 17.88L5.59 15.70L4.85 13.92L2.12 13.56L2.12 10.44L4.85 10.08L5.59 8.30L3.91 6.12L6.12 3.91L8.30 5.59L10.08 4.85L10.44 2.12L13.56 2.12L13.92 4.85L15.70 5.59L17.88 3.91L20.09 6.12L18.41 8.30Z"/><circle cx="12" cy="12" r="3"/></svg>';
+function listConfig(sid){return new Promise(res=>{const x=S.ses.find(y=>y.sid===sid),g=goal(x),d=$('#dlg');
+ d.innerHTML=`<h3>Ajustar lista</h3><p class="mut">${esc(x.name)}</p><div class="fields"><label>Concluir em (dias)<input id="cd" type="number" min="1" inputmode="numeric" value="${g.left}"></label><label>Máximo por dia<input id="cm" type="number" min="0" inputmode="numeric" value="${x.max||''}" placeholder="Sem limite"></label></div><p class="mut" id="cw"></p><div class="dfoot"><button class="del" value="del">Excluir</button><button value="">Cancelar</button><button class="p" value="ok">Salvar</button></div>`;
+ const days=()=>Math.max(1,Math.round(+$('#cd').value)||g.left),max=()=>Math.max(0,Math.round(+$('#cm').value)||0),
+ preview=()=>{const rest=x.ids.length-(g.done-g.now),need=Math.ceil(rest/days()),q=max()?Math.min(need,max()):need;$('#cw').textContent=`${q} questões por dia`+(q<need?`. Assim leva ${Math.ceil(rest/q)} dias, mais que o prazo.`:'.')};
+ preview();d.oninput=preview;d.onkeydown=e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();d.close('ok')}};
+ d.querySelectorAll('button').forEach(b=>b.onclick=()=>d.close(b.value));d.returnValue='';
+ d.onclose=async()=>{d.oninput=d.onkeydown=null;const v=d.returnValue;if(v==='ok'){x.days=g.el+days();x.max=max()}
+  else if(v==='del'&&await ask('Excluir esta lista?'))S.ses.splice(S.ses.indexOf(x),1);res()};
+ d.showModal()})}
+const V={
+more(){const item=(v,t,d)=>`<button class="mitem" data-a="go" data-v="${v}">${NAV.find(x=>x[0]===v)[1]}<span><b>${t}</b><small>${d}</small></span><i>›</i></button>`,plural=(n,um,muitos)=>n+' '+(n===1?um:muitos);
+  return'<h2>Mais</h2>'+item('errors','Meus erros',plural(Object.keys(S.rev).length,'questão em revisão','questões em revisão'))+item('fav','Meus favoritos',plural(Object.keys(S.fav).length,'questão salva','questões salvas'))+`<button class="mitem" data-a="go" data-v="sync">${svg('<path d="M20 7h-9a6 6 0 00-6 6M4 17h9a6 6 0 006-6M17 4l3 3-3 3M7 20l-3-3 3-3"/>')}<span><b>Sincronização</b><small>${sy?(unsent()?'Há mudanças não enviadas':'Em dia neste aparelho'):'Não configurada'}</small></span><i>›</i></button>`+item('theme','Personalização','Tema, meta e backup')},
+home(){if(!S.lists.length)return`<header><h1>Bem-vindo ao MedQuest</h1><p class="mut">Importe um arquivo .txt para começar. Já tem backup ou sincronização? Acesse <b>Mais</b>.</p></header><button class="p" data-a="go" data-v="lists">Importar banco</button>`;
+ const t=task(),st=streak(),qs=all(),due=qs.filter(isDue).length,done=qs.filter(q=>q.k in S.hist),old=!S.lastBackup||(new Date(day())-new Date(S.lastBackup))/864e5>=7;
+ const areas=Object.keys(AREAS).filter(a=>qs.some(q=>areaOf(q.topic)===a)).map(a=>{const n=qs.filter(q=>areaOf(q.topic)===a).length;return`<button data-a="area" data-v="${a}"><span>${a}</span><small>${n}</small><i aria-hidden="true">›</i></button>`}).join('');
+ const lists=S.ses.map((x,i)=>{const g=goal(x),f=g.done===x.ids.length;return`<div class="lrow"><button class="lmain" data-a="run" data-v="${i}"><b>${esc(x.name)}</b><small>${f?'Concluída':`Hoje ${Math.min(g.now,g.meta)}/${g.meta} · ${g.left} ${g.left===1?'dia':'dias'}${g.over?' · ⚠ passa do prazo':''}`}</small>${bar(g.done,x.ids.length)}</button><button class="gear" data-a="cfg" data-v="${x.sid}" aria-label="Ajustar lista">${GEAR}</button></div>`}).join('');
+ const card=!S.ses.length?`<p class="mut">Crie uma lista com prazo para receber sua tarefa de cada dia.</p><button class="p" data-a="go" data-v="study">Criar lista</button>`
+  :t.pend.length?`<div class="num">${t.done}<span>/${t.total} questões</span></div>${bar(t.done,t.total)}<button class="p" data-a="daily">${t.done?'Continuar':'Começar'}</button>`
+  :`<div class="num">${t.done}<span>/${t.total}</span></div><p class="mut">Nada pendente por hoje.</p>`;
+ return`<header><h1>${greeting()}</h1><p class="mut">${new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}</p></header>
+ <section class="task"><small>Tarefa diária</small>${card}</section>
+ <p class="stats">${st} ${st===1?'dia seguido':'dias seguidos'}${done.length?` · ${pct(done.filter(q=>S.hist[q.k]).length,done.length)}% de acertos`:''}${due?` · <button class="link" data-a="reviewall">${due} para revisar</button>`:''}</p>`+
+ (S.ses.length?`<div class="hrow"><h4>Minhas listas</h4><button class="link" data-a="go" data-v="study">+ Nova</button></div><section class="list">${lists}</section>`:'')+
+ `<h4>Áreas</h4><div class="acards">${areas}</div>`+
+ (needPerm?`<p class="note">Backup automático pausado. <button data-a="perm">Reativar</button></p>`:old&&!handle&&Object.keys(S.seen).length?`<p class="note">${S.lastBackup?'Último backup há mais de 7 dias.':'Você ainda não fez backup.'} <button data-a="exp" data-v="full">Salvar agora</button></p>`:'')},
+area(){const a=curArea,qs=all().filter(q=>areaOf(q.topic)===a);
+ return`<header><h1>${a}</h1></header><button class="p wide" data-a="studyarea" data-v="">Estudar toda a área (${qs.length})</button><div class="tiles">${topics(qs).map(t=>{const x=qs.filter(q=>q.topic===t),n=x.filter(q=>q.k in S.hist).length;return`<button class="tile" data-a="studyarea" data-v="${esc(t)}"><b>${esc(t)}</b><small>${n} de ${x.length}</small>${bar(n,x.length)}</button>`}).join('')}</div>`},
+sync(){return`<header><h1>Sincronização</h1><p class="mut">Sincronize antes de começar a estudar e ao terminar.</p></header>${syncCard()}`},
+study(){if(!cur)return`<header><h1>Criar Sessão</h1></header><section><h3>Treino livre</h3><div class="row">${listSel()}</div><small>Tópicos (nenhum marcado = todos)</small>${chips(pool())}<button class="p" data-a="free">Começar (${byT(pool()).length})</button></section>`+
+  (S.lists.length?`<section><h3>Nova lista com prazo</h3><input id="sn" placeholder="Nome da lista" aria-label="Nome da lista"><div class="fields"><label>Questões<input id="nq" type="number" min="1" inputmode="numeric" value="${Math.min(100,byT(pool()).length)}"></label><label>Prazo (dias)<input id="nd" type="number" min="1" inputmode="numeric" value="10"></label></div><button class="p wide" data-a="new">Criar lista</button><small>Usa o banco e os tópicos marcados acima.</small></section>`:'');
+ const q=cur.qs[cur.i];if(!q)return`<section><h2>Fim</h2><p>${cur.qs.filter(x=>cur.ans[x.k]&&cur.ans[x.k]===x.ref.g).length} acertos em ${cur.qs.length} questões.</p><div class="row"><button data-a="jump" data-v="${cur.qs.length-1}">Voltar às questões</button><button class="p" data-a="go" data-v="home">Início</button></div></section>`;
+ const g=q.ref.g,m=sel(q),n=cur.qs.length,done=cur.qs.filter(sel).length;
+ const state=x=>{const a=sel(x);return!a?['','não respondida']:!x.ref.g||a==='?'?['done','respondida']:a===x.ref.g?['ok','acertou']:['no','errou']};
+ const subjects=topics(cur.qs).map(t=>{const x=cur.qs.filter(y=>y.topic===t),left=x.filter(y=>!sel(y)).length;return`<button class="${t===q.topic?'on':''}" data-a="gotopic" data-v="${esc(t)}"><span>${esc(t)}</span><small title="${left} sem resposta">${left||'✓'}</small></button>`}).join('');
+ const map=cur.qs.map((x,i)=>{const[c,label]=state(x);return`<button class="${c} ${i===cur.i?'cur':''}" data-a="jump" data-v="${i}" aria-label="Questão ${i+1}, ${label}" ${i===cur.i?'aria-current="step"':''}>${i+1}</button>`}).join('');
+ return`<div class="qz ${S.solo?'solo':''}"><aside class="subj"><h3>Assuntos</h3>${subjects}</aside><div class="qmain">
+ <section><div class="qhead"><div><h2>Questão ${cur.i+1}</h2><small>${esc(q.topic)}${m?' › '+esc(q.sub||'Geral'):''} · código ${q.id}</small></div><div class="qtools"><button class="chip" data-a="solo" aria-pressed="${!!S.solo}" title="Mostrar ou ocultar os painéis laterais">${S.solo?'Mostrar painéis':'Foco'}</button><button class="chip star ${S.fav[q.k]?'on':''}" data-a="star" data-v="${esc(q.k)}" aria-pressed="${!!S.fav[q.k]}">${S.fav[q.k]?'★ Favoritada':'☆ Favoritar'}</button></div></div><p class="q">${esc(q.stem)}</p></section>
+ <section class="alts">${q.alts.map(([l,t])=>{const x=cur.cut[q.k]?.includes(l);return`<div class="altw ${x?'cut':''}"><button class="alt ${m&&g===l?'ok':m===l&&g?'no':''} ${m===l?'sel':''}" data-a="ans" data-v="${l}" aria-pressed="${m===l}"><i>${l}</i><span>${esc(t)}</span></button>${m?'':`<button class="strike" data-a="strike" data-v="${l}" aria-pressed="${!!x}" aria-label="${x?'Restaurar':'Riscar'} alternativa ${l}" title="${x?'Restaurar':'Riscar'} alternativa">×</button>`}</div>`}).join('')}</section>
+ <div class="qnav"><button class="prev" data-a="jump" data-v="${cur.i-1}" ${cur.i?'':'disabled'}>‹ Anterior</button>${m==='?'?'':`<button class="guess ${cur.chute[q.k]?.on?'on':''}" data-a="chute" aria-pressed="${!!cur.chute[q.k]?.on}" title="Acertos marcados como chute voltam para a revisão">${cur.chute[q.k]?.on?'✓ ':''}Chutei</button>`}<button class="p" data-a="next">${cur.i<n-1?'Seguinte':'Finalizar'} ›</button></div>
+ ${(m?`<section><h3 style="color:var(--${!g||m==='?'?'mut':m===g?'ok':'no'})">${!g?'Gabarito não identificado. Leia a resolução e defina abaixo.':m==='?'?'Já respondida. Gabarito: '+g:m===g?'Você acertou':'Você errou. Gabarito: '+g}</h3><p class="q">${esc(q.com||'Sem comentário no arquivo.')}</p>${S.rev[q.k]?`<p class="mut">↻ Volta para revisão ${when(S.rev[q.k].due)}.</p>`:''}<div class="row">Tópico <input id="et" list="tl" value="${esc(q.topic)}"><datalist id="tl">${RULES.map(r=>`<option>${r.t}</option>`).join('')}</datalist> Subtópico <input id="es" list="sl" value="${esc(q.sub||'Geral')}"><datalist id="sl">${(SUBS[q.topic]||[]).map(x=>`<option>${esc(x.n)}</option>`).join('')}</datalist> Gabarito <select id="eg"><option value="">?</option>${q.alts.map(a=>`<option ${a[0]===g?'selected':''}>${a[0]}</option>`).join('')}</select></div></section>`:'')}</div><aside class="qside"><section><div class="qcount"><span>Questão ${cur.i+1}/${n}</span><small>${done} respondidas</small></div>${bar(done,n)}<div class="qmap">${map}</div></section></aside></div>`},
+errors(){const w=pool().filter(q=>S.rev[q.k]),f=byT(w).sort((a,b)=>S.rev[a.k].due.localeCompare(S.rev[b.k].due)),due=f.filter(isDue);return`<header><h1>Meus erros</h1></header><div class="row">${listSel()}</div>${chips(w)}`+(f.length?`<div class="row actions"><button class="p" data-a="review" ${due.length?'':'disabled'}>Revisar ${due.length} de hoje</button><button data-a="redo">Treinar todos (${f.length})</button></div><section class="list">${f.map(q=>entry(q,`${esc(q.topic)} ${S.rev[q.k].guess?' · chute':''} · revisão ${S.rev[q.k].step+1} de 3 · ${when(S.rev[q.k].due)}`)).join('')}</section>`:'<section class="empty">Nenhum erro pendente.</section>')},
+fav(){const w=pool().filter(q=>S.fav[q.k]),f=byT(w);return`<header><h1>Meus favoritos</h1></header><div class="row">${listSel()}</div>${chips(w)}`+(f.length?`<div class="row actions"><button class="p" data-a="studyfav">Estudar ${f.length} ${f.length===1?'favorita':'favoritas'}</button></div><section class="list">${f.map(q=>entry(q,esc(q.topic),`<p><button class="chip star on" data-a="star" data-v="${esc(q.k)}">★ Remover dos favoritos</button></p>`)).join('')}</section>`:'<section class="empty">Durante uma sessão, toque em "☆ Favoritar" para guardar uma questão.</section>')},
+theme(){return`<header><h1>Personalização</h1></header><section><h3>Meta diária</h3><div class="row"><input id="gl" type="number" min="1" value="${S.goal}" style="width:90px" aria-label="Meta diária"> questões</div>${S.ses.length?'<small>Com sessões em andamento, a meta do dia segue o prazo delas.</small>':''}</section><section><h3>Tema</h3><div class="row themes">${[[0,'Escuro'],[1,'Claro']].map(([v,l])=>`<button class="${+S.light===v?'on':''}" data-a="light" data-v="${v}" aria-pressed="${+S.light===v}">${l}</button>`).join('')}</div></section><section><h3>Paleta de cores</h3><div class="pals">${Object.entries(PALS).map(([k,[n,c]])=>`<button class="${S.pal===k?'on':''}" data-a="pal" data-v="${k}" aria-pressed="${S.pal===k}"><i style="background:${c}"></i>${n}</button>`).join('')}</div></section>
+ <section><h3>Seus dados</h3><p class="mut">Último backup: ${S.lastBackup?S.lastBackup.split('-').reverse().join('/'):'nunca'}</p><div class="row"><button class="p" data-a="exp" data-v="full">Backup completo</button><button data-a="exp" data-v="lists">Só bancos</button><button data-a="exp" data-v="stats">Só estatísticas</button><button data-a="csv">Planilha (.csv)</button></div>
+ ${window.showSaveFilePicker?`<div class="row">${handle?`<span>✓ Backup automático em <b>${esc(handle.name)}</b></span>${needPerm?'<button class="p" data-a="perm">Reativar</button>':''}<button data-a="unlink">Desligar</button>`:'<button data-a="link">Ativar backup automático</button>'}</div>`:'<small>O backup automático funciona no Chrome e no Edge de computador.</small>'}
+ <div class="row">Restaurar arquivo <input type="file" id="bk" accept=".json"></div><hr style="border-color:var(--line)"><button class="danger" data-a="wipe">Excluir todos os dados</button></section>`},
+lists(){return`<header><h1>Bancos</h1></header>${S.lists.length?`<section class="list">${S.lists.map(listCard).join('')}</section>`:''}<section><h3>Importar .txt</h3><p class="mut">Questões no formato <b>123456)</b> e comentários no formato <b>123456.</b></p><input type="file" id="f" accept=".txt" multiple></section>`+S.lists.map((l,i)=>`<section><h3>${esc(l.name)}</h3><p class="mut">${l.qs.length} questões · ${topics(l.qs).length} tópicos · ${l.qs.filter(q=>q.topic==='Outros').length} em "Outros" · ${l.qs.filter(q=>!q.g).length} sem gabarito</p><details><summary class="mut">Opções</summary><div class="row"><button data-a="ai" data-v="${i}">Conferir ${l.qs.filter(doubt).length} duvidosas com IA</button><button data-a="ai" data-v="${i}|all">Revisar todas com IA</button><button data-a="recl" data-v="${i}">Reclassificar automático</button><button data-a="txt" data-v="${i}">Exportar .txt</button><button class="danger" data-a="dl" data-v="${i}">Excluir</button></div></details>`+
+ (ai?.i===i?`<p>1. Copie o pedido e cole em uma IA. Este lote tem ${ai.ids.length} questões (${ai.from+1} a ${ai.from+ai.ids.length} de ${ai.total}).</p><textarea id="prompt" readonly>${esc(ai.text)}</textarea><button data-a="copy">Copiar pedido</button><p>2. Cole aqui a resposta da IA.</p><textarea id="reply"></textarea><button class="p" data-a="apply">Aplicar classificação</button>`:'')+'</section>').join('')},
+stats(){const p=period(off),now=day(),days=p.pts.flatMap(x=>x.days).filter(d=>d.key<=now),sum=(a,k)=>a.reduce((s,d)=>s+d[k],0),tot=sum(days,'n'),act=days.filter(d=>d.n).length,best=Math.max(0,...days.map(d=>d.n));
+ const prev=period(off-1).pts.flatMap(x=>x.days),pv=sum(off?prev:prev.slice(0,days.length),'n'),diff=pv?Math.round((tot-pv)/pv*100):null;
+ const done=all().filter(q=>q.k in S.hist);
+ return`<header><h1>Estatísticas</h1></header><section><div class="seg">${[['s','Semana'],['m','Mês'],['a','Ano']].map(([k,l])=>`<button class="${per===k?'on':''}" data-a="per" data-v="${k}">${l}</button>`).join('')}</div><div class="per"><button data-a="off" data-v="-1" aria-label="Anterior">‹</button>${p.title}<button data-a="off" data-v="1" aria-label="Seguinte" ${off<0?'':'disabled'}>›</button></div><div class="big">${tot}</div><p class="mut" style="text-align:center;margin:0 0 8px">questões</p>${chart(p)}<div class="cards"><div><b>${diff===null?'-':(diff>0?'+':'')+diff+'%'}</b><small>vs anterior</small></div><div><b>${act?Math.round(tot/act):0}</b><small>média/dia</small></div><div><b>${sum(Object.values(S.days),'n')}</b><small>total geral</small></div></div><div class="cards"><div><b>${best}</b><small>melhor dia</small></div><div><b>${tot?pct(sum(days,'ok'),tot)+'%':'-'}</b><small>acertos</small></div><div><b>${streak()}</b><small>dias seguidos</small></div></div></section>${calendar()}<section><h3>Acerto por área</h3>${Object.keys(AREAS).map(ar=>{const x=done.filter(q=>areaOf(q.topic)===ar);if(!x.length)return'';const ok=l=>l.filter(q=>S.hist[q.k]).length,line=(n,l)=>`<div class="arh"><span>${n}</span><small>${ok(l)}/${l.length} · ${pct(ok(l),l.length)}%</small></div>${bar(ok(l),l.length)}`;
+ return`<details class="ar"><summary><div>${line(ar,x)}</div><i aria-hidden="true">›</i></summary><div class="artop">${topics(x).map(t=>`<div>${line(esc(t),x.filter(q=>q.topic===t))}</div>`).join('')}</div></details>`}).join('')||'<span class="mut">Responda questões para ver.</span>'}</section>`}};
+const NAV=[['home','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>','Início'],['study','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>','Criar Sessão'],['errors','<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg>','Meus erros'],['fav','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg>','Meus favoritos'],['lists','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/></svg>','Bancos'],['stats','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg>','Estatísticas'],['theme','<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 000-18z" fill="currentColor"/></svg>','Personalização']];
+/* no celular a barra tem cinco itens; o resto fica em "Mais" */
+const EXTRA=['errors','fav','theme','sync'],svg=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`,mq=matchMedia('(max-width:700px)');
+const MOBI={study:svg('<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z"/>'),lists:svg('<path d="M3 9l9-5 9 5zM6 10v8M10 10v8M14 10v8M18 10v8M3 21h18"/>')};
+mq.addEventListener('change',()=>draw());
+/* mesmo desenho do medquest.ico, na cor da paleta */
+const logo=c=>`<svg xmlns="http://www.w3.org/2000/svg" class="logo" viewBox="0 0 256 256" aria-hidden="true"><rect x="10" y="10" width="236" height="236" rx="55" style="fill:${c}"/><path style="fill:#fff" d="M115 53h26a12 12 0 0 1 12 12v38h38a12 12 0 0 1 12 12v26a12 12 0 0 1-12 12h-38v38a12 12 0 0 1-12 12h-26a12 12 0 0 1-12-12v-38H65a12 12 0 0 1-12-12v-26a12 12 0 0 1 12-12h38V65a12 12 0 0 1 12-12z"/></svg>`;
+function draw(){const r=document.documentElement;r.classList.toggle('light',S.light);r.style.setProperty('--acc',(PALS[S.pal]||PALS.verde)[1]);document.body.classList.toggle('focus',view==='study'&&!!cur);
+ const acc=(PALS[S.pal]||PALS.verde)[1],ic=$('link[rel="icon"]');ic.type='image/svg+xml';ic.href='data:image/svg+xml,'+encodeURIComponent(logo(acc));
+ $('#nav').innerHTML='<b>'+logo('var(--acc)')+'<span>MedQuest</span></b>'+NAV.filter(x=>!EXTRA.includes(x[0])).map(([k,i,v])=>`<button class="${view===k?'on':''}" data-a="go" data-v="${k}" title="${v}">${MOBI[k]||i}<span>${v}</span></button>`).join('')+
+  `<button class="more ${view==='more'||EXTRA.includes(view)?'on':''}" data-a="go" data-v="more">${svg('<path d="M4 6h16M4 12h16M4 18h16"/>')}<span>Mais</span></button>`;
+ $('#app').innerHTML=(view!=='home'||cur?'<button class="back" data-a="back"><span aria-hidden="true">‹</span>Voltar</button>':'')+V[view]();document.body.classList.toggle('quiz',!!$('.qz'));
+ const m=$('.qmap'),c=m?.querySelector('.cur');if(c)m.scrollTop=c.offsetTop-m.clientHeight/2}
+
+/* ---------- ações ---------- */
+const start=(qs,ses)=>{if(!qs.length)return tell('Não há questões pendentes nesse filtro.');const ans=ses?(ses.ans||={}):{},f=ses?qs.findIndex(q=>!ses.done[q.k]):0;back.push(view);cur={qs,i:f<0?0:f,ses,ans,chute:ses?(ses.chute||={}):{},cut:ses?(ses.cut||={}):{}};view='study';scrollTo(0,0)};
+const sel=q=>cur.ans[q.k]||(cur.ses?.done[q.k]?'?':null);
+const shuffle=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+/* acerto no chute não é domínio: volta amanhã; desmarcar restaura o agendamento normal */
+function settle(k,ok){const c=cur.chute[k]||={on:false};c.ok=ok;c.normal=S.rev[k]?{...S.rev[k]}:null;applyGuess(k)}
+function applyGuess(k){const c=cur.chute[k];if(!c.ok)return;if(c.on)S.rev[k]={step:0,due:later(GAPS[0]),guess:true};else if(c.normal)S.rev[k]={...c.normal};else delete S.rev[k]}
+function score(q,ok){const t=today();t.n++;if(ok)t.ok++;S.hist[q.k]=ok;review(q.k,ok)}
+const A={solo(){S.solo=!S.solo},
+ async cfg(id){await listConfig(id)},daily(){const m=new Map(all().map(q=>[q.k,q]));start(task().pend.map(k=>m.get(k)));if(cur)cur.daily=true},
+ area(a){A.go('area');curArea=a},studyarea(t){const x=all().filter(q=>areaOf(q.topic)===curArea&&(!t||q.topic===t)),p=pending(x);start(shuffle(p.length?p:x))},
+ back(){view=back.pop()||'home';cur=null;ai=null;clearF();scrollTo(0,0)},
+ star(k){S.fav[k]?delete S.fav[k]:S.fav[k]=day()},studyfav(){start(byT(pool().filter(q=>S.fav[q.k])))},
+ pal(v){S.pal=v},light(v){S.light=v==='1'},cal(v){calOff=Math.min(0,calOff+ +v)},
+ go:v=>{if(v!==view&&!cur)back.push(view);view=v;cur=null;ai=null;off=0;clearF();scrollTo(0,0)},chip:v=>{if(!filt.delete(v))filt.add(v);for(const k of filtS)if(k.startsWith(v+'|'))filtS.delete(k)},subchip:v=>filtS.delete(v)||filtS.add(v),
+ new(){const n=+$('#nq').value,d=+$('#nd').value,ids=shuffle(pending(byT(pool()))).slice(0,n).map(q=>q.k);if(!(n>0&&d>0&&ids.length))return tell('Informe quantidade e prazo válidos (com questões ainda não respondidas).');S.ses.push({sid:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:$('#sn').value||'Sessão '+(S.ses.length+1),ids,days:d,start:day(),done:{}});clearF();view='home'},
+ run(i){const s=S.ses[i],m=new Map(all().map(q=>[q.k,q]));start(s.ids.filter(k=>m.has(k)).map(k=>m.get(k)),s)},
+ free(){start(shuffle(byT(pool())))},redo(){start(shuffle(byT(pool().filter(q=>S.rev[q.k]))))},review(){start(shuffle(byT(pool().filter(isDue))))},
+ reviewall(){start(shuffle(all().filter(isDue)))},
+ rest(id){start(pending(all().filter(q=>q.l===id)))},
+ topic(v){const i=v.indexOf('|'),qs=all().filter(q=>q.l===v.slice(0,i)&&q.topic===v.slice(i+1)),p=pending(qs);start(p.length?p:qs)},
+ open:id=>open.has(id)?open.delete(id):open.add(id),
+ strike(l){const k=cur.qs[cur.i].k,c=cur.cut[k]||[];cur.cut[k]=c.includes(l)?c.filter(x=>x!==l):[...c,l]},
+ ans(l){const q=cur.qs[cur.i];if(sel(q))return;if(cur.cut[q.k]?.includes(l))return A.strike(l);const b=daily();cur.ans[q.k]=l;S.seen[q.k]=day();if(cur.ses||cur.daily)for(const x of S.ses)if(x.ids.includes(q.k)){x.done[q.k]=day();(x.ans||={})[q.k]=l}today();if(q.ref.g){score(q,l===q.ref.g);settle(q.k,l===q.ref.g)}else today().n++;
+  const d=daily();if(d.meta&&d.done>=d.meta&&!today().goalMet){today().goalMet=true;celebrate()}},
+ chute(){const q=cur.qs[cur.i],a=cur.ans[q.k];if(a&&q.ref.g&&cur.chute[q.k]?.ok===undefined)settle(q.k,a===q.ref.g);const c=cur.chute[q.k]||={on:false};c.on=!c.on;applyGuess(q.k)},next(){cur.i++;scrollTo(0,0)},jump(i){cur.i=+i;scrollTo(0,0)},gotopic(t){let i=cur.qs.findIndex(x=>x.topic===t&&!sel(x));if(i<0)i=cur.qs.findIndex(x=>x.topic===t);cur.i=i;scrollTo(0,0)},
+ per(v){per=v;off=0},off(v){off=Math.min(0,off+ +v)},
+ async del(i){if(await ask('Excluir esta sessão?'))S.ses.splice(i,1)},
+ async dl(i){if(!await ask('Excluir este banco de questões?'))return;const id=S.lists[i].id+':';S.lists.splice(i,1);S.ses.forEach(s=>s.ids=s.ids.filter(k=>!k.startsWith(id)));S.ses=S.ses.filter(s=>s.ids.length);for(const o of[S.seen,S.hist,S.fav,S.rev])for(const k in o)if(k.startsWith(id))delete o[k];S.sel='';ai=null},
+ async recl(i){if(!await ask('Reclassificar este banco de questões? Tópicos definidos à mão ou pela IA a partir de agora são mantidos.'))return;S.lists[i].qs.forEach(classify)},
+ ai(v){const[i,mode='doubt',from=0]=String(v).split('|'),qs=S.lists[i].qs,d=qs.filter(doubt),t=mode==='all'?qs:d,part=t.slice(+from,+from+40),cut=(x,n)=>x.replace(/\s+/g,' ').slice(0,n);
+  if(!t.length)return tell('Não há questões duvidosas. Use "Revisar todas com IA" se quiser conferir o banco inteiro.');
+  ai={i:+i,mode,from:+from,total:t.length,ids:part.map(q=>q.id),text:`Você é um professor de medicina organizando um banco de questões. Para cada questão, escolha o tópico que ela realmente avalia (o que o aluno precisa saber para acertar), e não apenas uma palavra citada no enunciado ou em alternativas erradas. Use exatamente um destes nomes: ${RULES.map(r=>r.t).join('; ')}. Só crie um nome curto se nenhum servir. Dê também o subtópico: o assunto específico avaliado. Prefira um destes, por tópico: ${Object.entries(SUBS).map(([t,x])=>t+' ['+x.map(y=>y.n).join(', ')+']').join('; ')}. Só crie outro se nenhum servir. Responda com uma linha por questão, no formato código: tópico > subtópico, sem mais nada.\n\n`+part.map(q=>`${q.id}: ${cut(q.stem,600)}\nResposta correta: ${cut(q.alts.find(a=>a[0]===q.g)?.[1]||'não informada',200)}\nComentário: ${cut(q.com,200)}`).join('\n\n')}},
+ copy(){const t=$('#prompt');t.select();navigator.clipboard?navigator.clipboard.writeText(t.value):document.execCommand('copy')},
+ async apply(){const m=new Map(S.lists[ai.i].qs.map(q=>[q.id,q])),names=new Map(RULES.map(r=>[norm(r.t),r.t]));let n=0;
+  for(const[,id,raw]of $('#reply').value.matchAll(/^\W*(\d{4,})\**\s*[:|\-–]\s*(.+?)\s*$/gm)){const q=m.get(id),t=raw.replace(/^[*\s]+|[*.;\s]+$/g,'');if(q&&t&&ai.ids.includes(id)){const[tp,sb]=t.split(/\s*[>›]\s*/);q.topic=names.get(norm(tp))||tp;q.fix=q.sure=true;q.fixSub=!!sb;q.sub=sb?(SUBS[q.topic]?.find(x=>norm(x.n)===norm(sb))?.n||sb):subOf(q);n++}}
+  if(!n)return tell('Não reconheci nenhuma linha no formato código: tópico > subtópico.');
+  const left=ai.total-ai.from-ai.ids.length,next=ai.mode==='all'?ai.from+ai.ids.length:0,i=ai.i,mode=ai.mode;await tell(`${n} de ${ai.ids.length} questões atualizadas.`+(left>0?` Faltam ${left}: o próximo lote já está pronto.`:''));ai=null;if(left>0)A.ai(`${i}|${mode}|${next}`)},
+ txt(i){const l=S.lists[i];download(l.name+'.txt',asTxt(l),'text/plain')},
+ exp(type){download(`medquest-${{full:'backup',lists:'bancos',stats:'estatisticas'}[type]}-${day()}.json`,JSON.stringify(pack(type)));if(type==='full')S.lastBackup=day()},
+ csv(){download('medquest-estatisticas-'+day()+'.csv','\ufeffdata;questões;acertos\n'+Object.keys(S.days).sort().map(k=>[k,S.days[k].n,S.days[k].ok].join(';')).join('\n'),'text/csv')},
+ async link(){if(!S.lists.length)return tell('Importe um banco de questões ou restaure um backup antes, para não sobrescrever um arquivo bom com dados vazios.');try{handle=await showSaveFilePicker({suggestedName:'medquest-backup-automatico.json',types:[{accept:{'application/json':['.json']}}]})}catch{return}needPerm=false;store().put(handle,'h');await autoWrite();draw()},
+ async perm(){needPerm=await handle.requestPermission({mode:'readwrite'})!=='granted';await autoWrite();draw()},
+ async syncon(){await syncConnect()},async syncnow(){await syncNow()},syncoff(){syncOff()},
+ unlink(){handle=null;needPerm=false;store().delete('h')},
+ async wipe(){const r=await popup('Isso apaga bancos de questões, favoritos, sessões e estatísticas deste navegador e desconecta a sincronização (o que está no GitHub não é apagado). Para confirmar, digite EXCLUIR',{cancel:true,input:true});if(!r||r.trim().toUpperCase()!=='EXCLUIR')return;A.unlink();syncOff();S=fresh();cur=ai=null;open.clear();clearF();back=[];view='home'}};
+document.onclick=async e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;e.preventDefault();await A[b.dataset.a](b.dataset.v);save();draw()};
+document.onchange=async e=>{const{id,value,files}=e.target;
+ if(id==='f'){for(const f of files){const buf=await f.arrayBuffer();let t;try{t=new TextDecoder('utf-8',{fatal:true}).decode(buf)}catch{t=new TextDecoder('windows-1252').decode(buf)}
+   const qs=parse(t),name=f.name.replace(/\.txt$/i,'');if(!qs.length){await tell(f.name+': nenhuma questão reconhecida.');continue}
+   if(S.lists.some(l=>l.name===name)&&!await ask(`Já existe o banco "${name}". Importar de novo?`))continue;
+   S.lists.push({id:Date.now().toString(36)+S.lists.length,name,qs});await tell(`${f.name}: ${qs.length} questões importadas, ${qs.filter(q=>q.topic==='Outros').length} sem tópico reconhecido.`)}}
+ else if(id==='bk'){try{if(!await restore(JSON.parse(await files[0].text())))return;await tell('Dados restaurados.')}catch{return tell('Arquivo de backup inválido.')}}
+ else if(id==='ls'){S.sel=value;clearF()}
+ else if(id==='gl')S.goal=Math.max(1,Math.round(+value)||20);
+ else if(id==='et'){const q=cur.qs[cur.i];q.topic=q.ref.topic=value.trim()||'Outros';q.ref.fix=q.ref.sure=true;q.ref.fixSub=false;q.sub=q.ref.sub=subOf(q.ref)}
+  else if(id==='es'){const q=cur.qs[cur.i];q.sub=q.ref.sub=value.trim()||'Geral';q.ref.fixSub=true}
+ else if(id==='eg'){const q=cur.qs[cur.i],had=q.ref.g,a=cur.ans[q.k];q.g=q.ref.g=value||null;if(!had&&value&&a){today().n--;score(q,a===value);settle(q.k,a===value)}}
+ else return;save();draw()};
+document.onkeydown=e=>{if($('#dlg').open)return;if(view!=='study'||!cur?.qs[cur.i]||e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;const l=e.key.toUpperCase();if(e.key==='ArrowLeft'&&cur.i)cur.i--;else if(e.key==='ArrowRight')A.next();else if(!sel(cur.qs[cur.i])&&cur.qs[cur.i].alts.some(a=>a[0]===l))A.ans(l);else return;save();draw()};
+/* ---------- sincronização por um repositório PRIVADO do GitHub ----------
+   Junta três versões: a última sincronizada (base), a deste aparelho e a do repositório. */
+const LOCAL=['sel','lastBackup','pal','light','solo'],FILE='medquest-sync.gz';
+let sy=null,syMsg='',syErr=false,syBusy=false;
+const clone=x=>JSON.parse(JSON.stringify(x));
+const stable=x=>JSON.stringify(x,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(n=>[n,v[n]])):v);
+const same=(a,b)=>a===b||(a!==undefined&&b!==undefined&&stable(a)===stable(b));
+const shared=()=>{const o=clone(S);for(const k of LOCAL)delete o[k];return o};
+const fillSids=d=>(d.ses||[]).forEach(x=>x.sid||=[x.name,x.start,x.days,x.ids.length,x.ids[0]].join('|'));
+function keyed(arr,f){const n=new Map;return new Map((arr||[]).map(x=>{const k=f(x),i=n.get(k)||0;n.set(k,i+1);return[k+'#'+i,x]}))}
+function merge(b,l,r,path,has){
+  /* contadores do dia: soma o que cada lado acrescentou desde a base */
+  if(path[0]==='days'&&path.length===3&&l!==undefined&&r!==undefined)return has?l+r-(b||0):Math.max(l,r);
+  if(same(l,r))return l;
+  if(b!==undefined){if(same(l,b))return r;if(same(r,b))return l}
+  if(l===undefined)return r;if(r===undefined)return l;
+
+  const p=path.join('.'),f=p==='lists'||/^lists\.[^.]+\.qs$/.test(p)?x=>x.id:p==='ses'?x=>x.sid:null;
+  if(f){const B=keyed(b,f),L=keyed(l,f),R=keyed(r,f),out=[];
+    for(const k of new Set([...R.keys(),...L.keys()])){const v=merge(B.get(k),L.get(k),R.get(k),[...path,k.replace(/\./g,"_")],has);if(v!==undefined)out.push(v)}return out}
+  if(path[0]!=='rev'&&l&&r&&typeof l==='object'&&typeof r==='object'&&!Array.isArray(l)&&!Array.isArray(r)||path[0]==='rev'&&path.length===1){const o={};
+    for(const k of new Set([...Object.keys(r),...Object.keys(l)])){const v=merge(b?.[k],l[k],r[k],[...path,k],has);if(v!==undefined)o[k]=v}return o}
+  return has?l:r}
+/* troca os dados sem quebrar a questão que está aberta */
+function apply(data){S=Object.assign(fresh(),data,Object.fromEntries(LOCAL.map(k=>[k,S[k]])));fillSubs(S.lists);
+  if(S.sel&&!S.lists.some(l=>l.id===S.sel))S.sel='';
+  if(cur){const m=new Map(all().map(q=>[q.k,q]));cur.qs=cur.qs.map(q=>m.get(q.k)).filter(Boolean);cur.i=Math.min(cur.i,cur.qs.length);
+    if(cur.ses){const s=S.ses.find(x=>x.sid===cur.ses.sid);if(s){cur.ses=s;cur.ans=s.ans||={};cur.chute=s.chute||={};cur.cut=s.cut||={}}else cur.ses=null}}}
+async function gh(path,opt={},accept='application/vnd.github+json'){
+  return fetch('https://api.github.com/repos/'+sy.repo+path,{...opt,cache:'no-store',headers:{Authorization:'Bearer '+sy.token,Accept:accept}})}
+const fail=r=>{throw Error(r.status===401?'Token inválido ou vencido.':r.status===403?'O GitHub recusou o acesso. Confira a permissão Contents do token.':r.status===404?'Repositório não encontrado para esse token.':'O GitHub respondeu com o erro '+r.status+'.')};
+const gz=async(data,way)=>new Response(new Blob([data]).stream().pipeThrough(new way('gzip')));
+const b64=u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)};
+const keep=()=>{const t=db.transaction('k','readwrite').objectStore('k');t.put(S,'S');if(sy)t.put(sy,'sync')};
+function syDraw(){const a=document.activeElement;if(!$('#dlg').open&&!/INPUT|SELECT|TEXTAREA/.test(a?.tagName))draw()}
+async function syncNow(){
+  if(!sy||syBusy)return;const conf=sy;syBusy=true;syDraw();
+  try{for(let turn=0;;turn++){
+    const meta=await gh('/contents/'+FILE,{},'application/vnd.github.object+json');
+    if(!meta.ok&&meta.status!==404)fail(meta);
+    const sha=meta.ok?(await meta.json()).sha:null;
+    if(sy!==conf)return;
+    if(!(sha&&sha===sy.sha&&same(shared(),sy.base))){
+      let remote=null;
+      if(sha){const r=await gh('/git/blobs/'+sha,{},'application/vnd.github.raw+json');if(!r.ok)fail(r);
+        remote=JSON.parse(await(await gz(await r.arrayBuffer(),DecompressionStream)).text()).data;fillSids(remote)}
+      if(sy!==conf)return;
+      if($('#dlg').open||ai)throw Error('Feche a janela aberta e sincronize de novo.');
+      if(remote){apply(merge(sy.base||undefined,shared(),clone(remote),[],!!sy.base));sy.base=remote;sy.sha=sha;keep();syDraw()}
+      const mine=shared();
+      if(!remote||!same(mine,remote)){
+        const body=b64(new Uint8Array(await(await gz(JSON.stringify({app:'medquest',data:mine}),CompressionStream)).arrayBuffer()));
+        const r=await gh('/contents/'+FILE,{method:'PUT',body:JSON.stringify({message:'Sincronização MedQuest',content:body,...(sha&&{sha})})});
+        if((r.status===409||r.status===422)&&turn<3)continue;
+        if(!r.ok)fail(r);
+        if(sy!==conf)return;
+        sy.sha=(await r.json()).content.sha;sy.base=mine;keep()}
+    }
+    break}
+    sy.at=new Date().toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});syErr=false;syMsg='';keep()
+  }catch(e){syErr=true;syMsg=e instanceof TypeError?'Sem conexão. As mudanças continuam neste aparelho; sincronize quando a internet voltar.':e.message}
+  finally{syBusy=false;if(view==='sync'||view==='more')syDraw()}}
+function syncOff(){sy=null;syErr=false;syMsg='';store().delete('sync')}
+function loadSync(){const g=db.transaction('k').objectStore('k').get('sync');g.onsuccess=()=>{if(g.result){sy=g.result;draw()}};navigator.storage?.persist?.()}
+const unsent=()=>!sy.base||!same(shared(),sy.base);
+const syncButton=()=>`<button class="p" data-a="syncnow" ${syBusy?'disabled':''}>${syBusy?'Sincronizando…':'⟳ Sincronizar'}</button>`;
+function syncBar(){return sy?`<div class="row syncbar">${syncButton()}<small>${syErr?'⚠ '+esc(syMsg):unsent()?'● Há mudanças não enviadas':sy.at?'Última sincronização: '+sy.at:''}</small></div>`:'<div class="row syncbar"><button data-a="go" data-v="theme">⟳ Configurar sincronização</button></div>'}
+function syncCard(){return`<section>`+(sy?`<p class="mut">Repositório <b>${esc(sy.repo)}</b><br>${syErr?'⚠ '+esc(syMsg):sy.at?'Última sincronização: '+sy.at:'Ainda não sincronizado.'}${unsent()?'<br>● Há mudanças não enviadas':''}</p><div class="row">${syncButton()}<button data-a="syncoff">Desconectar</button></div>`
+ :`<p class="mut">Use o mesmo repositório privado do GitHub e um token em cada aparelho.</p><div class="stack"><input id="syrepo" placeholder="usuario/medquest-dados" autocapitalize="off" autocomplete="off" aria-label="Repositório"><input id="sytoken" type="password" placeholder="Token (github_pat_…)" autocomplete="off" aria-label="Token"><button class="p" data-a="syncon">Conectar</button></div>`)+'</section>'}
+async function syncConnect(){
+  const repo=$('#syrepo').value.trim().replace(/^https:\/\/github\.com\//,'').replace(/\/$/,''),token=$('#sytoken').value.trim();
+  if(!/^[\w.-]+\/[\w.-]+$/.test(repo)||!token)return tell('Informe o repositório no formato usuario/nome e o token.');
+  sy={repo,token,base:null,sha:null};
+  try{const r=await gh('');if(!r.ok)fail(r);if(!(await r.json()).private){sy=null;return tell('Esse repositório é público. Use um repositório privado para os seus dados.')}}
+  catch(e){sy=null;return tell(e instanceof TypeError?'Sem conexão com o GitHub.':e.message)}
+  keep()}
+/* arrastar para rolar os painéis com o mouse (no toque já é nativo) */
+let drag=null,dragged=false;
+document.addEventListener('pointerdown',e=>{dragged=false;if(e.pointerType!=='mouse'||e.button)return;
+  const el=[e.target.closest('.qmap'),e.target.closest('.subj,.qside')].find(x=>x&&x.scrollHeight>x.clientHeight);if(el)drag={el,y:e.clientY,top:el.scrollTop}});
+document.addEventListener('pointermove',e=>{if(!drag)return;const d=e.clientY-drag.y;if(Math.abs(d)>5)dragged=true;if(dragged){drag.el.scrollTop=drag.top-d;drag.el.classList.add('dragging')}});
+for(const t of['pointerup','pointercancel'])document.addEventListener(t,()=>{drag?.el.classList.remove('dragging');drag=null});
+document.addEventListener('click',e=>{if(dragged){dragged=false;e.stopPropagation();e.preventDefault()}},true);
+/* deslizar troca de questão no celular */
+let tx=null;
+document.addEventListener('touchstart',e=>{tx=e.target.closest('.qmain')&&!e.target.closest('input,select,textarea')&&e.touches.length===1?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
+document.addEventListener('touchend',e=>{if(!tx||view!=='study'||$('#dlg').open)return;const dx=e.changedTouches[0].clientX-tx[0],dy=e.changedTouches[0].clientY-tx[1];tx=null;
+  if(Math.abs(dx)<80||Math.abs(dx)<2*Math.abs(dy))return;if(dx<0)A.next();else if(cur.i)cur.i--;else return;scrollTo(0,0);save();draw()},{passive:true});
+if(location.protocol==='https:'&&'serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+/* o nome do banco continua 'plantao' para aproveitar os dados da versão anterior */
+const o=indexedDB.open('plantao',1);o.onupgradeneeded=()=>o.result.createObjectStore('k');o.onerror=()=>$('#app').textContent='O navegador bloqueou o armazenamento local. Use Chrome ou Edge fora da janela anônima.';
+o.onsuccess=()=>{db=o.result;const st=db.transaction('k').objectStore('k'),g=st.get('S'),h=st.get('h');h.onsuccess=async()=>{if(g.result)S=migrate(g.result);loadSync();if(h.result){handle=h.result;try{needPerm=await handle.queryPermission({mode:'readwrite'})!=='granted'}catch{needPerm=true}}draw()}};
+</script></body></html>
