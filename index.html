@@ -630,7 +630,7 @@ const A={solo(){S.solo=!S.solo},
  csv(){download('medquest-estatisticas-'+day()+'.csv','\ufeffdata;questões;acertos\n'+Object.keys(S.days).sort().map(k=>[k,S.days[k].n,S.days[k].ok].join(';')).join('\n'),'text/csv')},
  async link(){if(!S.lists.length)return tell('Importe um banco de questões ou restaure um backup antes, para não sobrescrever um arquivo bom com dados vazios.');try{handle=await showSaveFilePicker({suggestedName:'medquest-backup-automatico.json',types:[{accept:{'application/json':['.json']}}]})}catch{return}needPerm=false;store().put(handle,'h');await autoWrite();draw()},
  async perm(){needPerm=await handle.requestPermission({mode:'readwrite'})!=='granted';await autoWrite();draw()},
- async syncon(){await syncConnect()},async syncnow(){await syncNow()},syncoff(){syncOff()},
+ async syncup(){await syncForce(true)},async syncdown(){await syncForce(false)},async syncon(){await syncConnect()},async syncnow(){await syncNow()},syncoff(){syncOff()},
  unlink(){handle=null;needPerm=false;store().delete('h')},
  async wipe(){const r=await popup('Isso apaga bancos de questões, favoritos, sessões e estatísticas deste navegador e desconecta a sincronização (o que está no GitHub não é apagado). Para confirmar, digite EXCLUIR',{cancel:true,input:true});if(!r||r.trim().toUpperCase()!=='EXCLUIR')return;A.unlink();syncOff();S=fresh();cur=ai=null;open.clear();clearF();back=[];view='home'}};
 document.onclick=async e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;e.preventDefault();await A[b.dataset.a](b.dataset.v);save();draw()};
@@ -640,7 +640,8 @@ document.onchange=async e=>{if(/^w[qdn]$/.test(e.target.id))return;const{id,valu
    else try{t=new TextDecoder('utf-8',{fatal:true}).decode(buf)}catch{t=new TextDecoder('windows-1252').decode(buf)}
    const qs=parse(t),name=f.name.replace(/\.(txt|pdf)$/i,'');if(!qs.length){await tell(f.name+': nenhuma questão reconhecida.'+(pdf?.empty.length?' Há páginas sem texto; o PDF pode ser escaneado.':''));continue}
    if(pdf){const c=fn=>qs.filter(fn).length,msg=`${f.name}: ${pdf.total} páginas, ${qs.length} questões. Sem gabarito: ${c(q=>!q.g)}. Sem comentário: ${c(q=>!q.com)}.`+(pdf.empty.length?` ATENÇÃO: páginas sem texto (não lidas): ${pdf.empty.join(', ')}.`:'')+' Importar?';if(!await ask(msg))continue}
-   if(S.lists.some(l=>l.name===name)&&!await ask(`Já existe o banco "${name}". Importar de novo?`))continue;
+   const old=S.lists.find(l=>sameBank(l,{qs}));
+   if(old){if(!await ask(`Essas questões já estão no banco "${old.name}". Atualizar esse banco? O progresso é mantido.`))continue;old.qs=joinBank(old,{qs}).qs;await tell(`Banco "${old.name}" atualizado.`);continue}
    S.lists.push({id:Date.now().toString(36)+S.lists.length,name,qs});await tell(`${f.name}: ${qs.length} questões importadas, ${qs.filter(q=>q.topic==='Outros').length} sem tópico reconhecido.`)}}
  else if(id==='bk'){try{if(!await restore(JSON.parse(await files[0].text())))return;await tell('Dados restaurados.')}catch{return tell('Arquivo de backup inválido.')}}
  else if(id==='ls'){S.sel=value;clearF()}
@@ -671,7 +672,8 @@ function merge(b,l,r,path,has){
   if(f){const B=keyed(b,f),L=keyed(l,f),R=keyed(r,f),out=[];
     for(const k of new Set([...R.keys(),...L.keys()])){const v=merge(B.get(k),L.get(k),R.get(k),[...path,k.replace(/\./g,"_")],has);if(v!==undefined)out.push(v)}return out}
   if(path[0]!=='rev'&&l&&r&&typeof l==='object'&&typeof r==='object'&&!Array.isArray(l)&&!Array.isArray(r)||path[0]==='rev'&&path.length===1){const o={};
-    for(const k of new Set([...Object.keys(r),...Object.keys(l)])){const v=merge(b?.[k],l[k],r[k],[...path,k],has);if(v!==undefined)o[k]=v}return o}
+    for(const k of new Set([...Object.keys(r),...Object.keys(l)])){const v=merge(b?.[k],l[k],r[k],[...path,k],has);if(v!==undefined)o[k]=v}
+    if(path[2]==='qs'&&path.length===4&&!has){const f=l.fix&&!r.fix?l:r.fix&&!l.fix?r:null;if(f)for(const k of FIX)if(k in f)o[k]=f[k]}return o}
   return has?l:r}
 /* troca os dados sem quebrar a questão que está aberta */
 function apply(data){S=Object.assign(fresh(),data,Object.fromEntries(LOCAL.map(k=>[k,S[k]])));fillSubs(S.lists);
@@ -685,6 +687,37 @@ const gz=async(data,way)=>new Response(new Blob([data]).stream().pipeThrough(new
 const b64=u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)};
 const keep=()=>{const t=db.transaction('k','readwrite').objectStore('k');t.put(S,'S');if(sy)t.put(sy,'sync')};
 function syDraw(){const a=document.activeElement;if(!$('#dlg').open&&!/INPUT|SELECT|TEXTAREA/.test(a?.tagName))draw()}
+/* o mesmo banco importado em dois aparelhos ganha códigos diferentes: reconhece pelas questões e une */
+const sameBank=(a,b)=>{const x=new Set(a.qs.map(q=>q.id)),y=new Set(b.qs.map(q=>q.id));let n=0;for(const i of x)if(y.has(i))n++;return n>=.9*Math.max(x.size,y.size)};
+const FIX=['topic','sub','fix','sure','fixSub'];
+function joinQ(a,b){const o={...a,...b,g:b.g||a.g};if(a.fix&&!b.fix)for(const k of FIX)if(k in a)o[k]=a[k];return o}
+function joinBank(a,b){const m=new Map(a.qs.map(q=>[q.id,q]));for(const q of b.qs)m.set(q.id,m.has(q.id)?joinQ(m.get(q.id),q):q);return{...a,qs:[...m.values()]}}
+/* recebe as cópias (nuvem primeiro, para o código dela prevalecer) e reescreve todas as referências */
+function unify(...sides){const reps=[],map=new Map;
+  for(const d of sides)for(const l of d?.lists||[]){if(map.has(l.id))continue;const r=reps.find(x=>x.id===l.id||sameBank(x,l));if(r)map.set(l.id,r.id);else{reps.push(l);map.set(l.id,l.id)}}
+  const str=t=>{if(map.has(t))return map.get(t);const i=t.indexOf(':'),to=i>0&&map.get(t.slice(0,i));return to?to+t.slice(i):t};
+  const walk=x=>typeof x==='string'?str(x):Array.isArray(x)?[...new Set(x.map(walk))]:x&&typeof x==='object'?Object.fromEntries(Object.entries(x).map(([k,v])=>[str(k),walk(v)])):x;
+  return sides.map(d=>{if(!d)return d;const out={},banks=new Map;
+    for(const[k,v]of Object.entries(d))if(k!=='lists')out[k]=walk(v);
+    for(const l of d.lists||[]){const id=map.get(l.id),c={...l,id};banks.set(id,banks.has(id)?joinBank(banks.get(id),c):c)}
+    out.lists=[...banks.values()];return out})}
+/* como no Anki: enviar (a nuvem fica igual a este aparelho) ou baixar (este aparelho fica igual à nuvem) */
+async function syncForce(up){
+  if(!sy||syBusy)return;
+  if(!await ask(up?'Enviar para a nuvem? O que está na nuvem será SUBSTITUÍDO pelo que há neste aparelho.':'Baixar da nuvem? Os dados deste aparelho serão SUBSTITUÍDOS pelos da nuvem. O que não foi enviado se perde.'))return;
+  const conf=sy;syBusy=true;syDraw();
+  try{const meta=await gh('/contents/'+FILE,{},'application/vnd.github.object+json');
+    if(!meta.ok&&meta.status!==404)fail(meta);const sha=meta.ok?(await meta.json()).sha:null;
+    if(up){const mine=shared(),body=b64(new Uint8Array(await(await gz(JSON.stringify({app:'medquest',data:mine}),CompressionStream)).arrayBuffer()));
+      const r=await gh('/contents/'+FILE,{method:'PUT',body:JSON.stringify({message:'Envio completo MedQuest',content:body,...(sha&&{sha})})});if(!r.ok)fail(r);
+      if(sy!==conf)return;sy.sha=(await r.json()).content.sha;sy.base=mine}
+    else{if(!sha)throw Error('A nuvem ainda está vazia. Use "Enviar" em um aparelho primeiro.');
+      const r=await gh('/git/blobs/'+sha,{},'application/vnd.github.raw+json');if(!r.ok)fail(r);
+      const remote=JSON.parse(await(await gz(await r.arrayBuffer(),DecompressionStream)).text()).data;fillSids(remote);
+      if(sy!==conf)return;cur=null;ai=null;apply(clone(remote));sy.base=remote;sy.sha=sha}
+    sy.at=new Date().toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});syErr=false;syMsg='';keep()
+  }catch(e){syErr=true;syMsg=e instanceof TypeError?'Sem conexão. Nada foi alterado.':e.message}
+  finally{syBusy=false;syDraw()}}
 async function syncNow(){
   if(!sy||syBusy)return;const conf=sy;syBusy=true;syDraw();
   try{for(let turn=0;;turn++){
@@ -698,7 +731,7 @@ async function syncNow(){
         remote=JSON.parse(await(await gz(await r.arrayBuffer(),DecompressionStream)).text()).data;fillSids(remote)}
       if(sy!==conf)return;
       if($('#dlg').open||ai)throw Error('Feche a janela aberta e sincronize de novo.');
-      if(remote){apply(merge(sy.base||undefined,shared(),clone(remote),[],!!sy.base));sy.base=remote;sy.sha=sha;keep();syDraw()}
+      if(remote){const[r2,l2,b2]=unify(clone(remote),shared(),sy.base&&clone(sy.base));apply(merge(b2||undefined,l2,r2,[],!!b2));sy.base=clone(r2);sy.sha=sha;keep();syDraw()}
       const mine=shared();
       if(!remote||!same(mine,remote)){
         const body=b64(new Uint8Array(await(await gz(JSON.stringify({app:'medquest',data:mine}),CompressionStream)).arrayBuffer()));
@@ -717,7 +750,7 @@ function loadSync(){const g=db.transaction('k').objectStore('k').get('sync');g.o
 const unsent=()=>!sy.base||!same(shared(),sy.base);
 const syncButton=()=>`<button class="p" data-a="syncnow" ${syBusy?'disabled':''}>${syBusy?'Sincronizando…':'⟳ Sincronizar'}</button>`;
 function syncBar(){return sy?`<div class="row syncbar">${syncButton()}<small>${syErr?'⚠ '+esc(syMsg):unsent()?'● Há mudanças não enviadas':sy.at?'Última sincronização: '+sy.at:''}</small></div>`:'<div class="row syncbar"><button data-a="go" data-v="theme">⟳ Configurar sincronização</button></div>'}
-function syncCard(){return`<section>`+(sy?`<p class="mut">Repositório <b>${esc(sy.repo)}</b><br>${syErr?'⚠ '+esc(syMsg):sy.at?'Última sincronização: '+sy.at:'Ainda não sincronizado.'}${unsent()?'<br>● Há mudanças não enviadas':''}</p><div class="row">${syncButton()}<button data-a="syncoff">Desconectar</button></div>`
+function syncCard(){return`<section>`+(sy?`<p class="mut">Repositório <b>${esc(sy.repo)}</b><br>${syErr?'⚠ '+esc(syMsg):sy.at?'Última sincronização: '+sy.at:'Ainda não sincronizado.'}${unsent()?'<br>● Há mudanças não enviadas':''}</p><div class="row">${syncButton()}</div><p class="mut">Junta o que mudou neste aparelho e na nuvem. É o botão do dia a dia.</p><div class="row"><button data-a="syncup" ${syBusy?'disabled':''}>↑ Enviar para a nuvem</button><button data-a="syncdown" ${syBusy?'disabled':''}>↓ Baixar da nuvem</button></div><p class="mut">Substituem um lado pelo outro: bancos, correções, sessões e progresso.</p><button class="link" data-a="syncoff">Desconectar</button>`
  :`<p class="mut">Use o mesmo repositório privado do GitHub e um token em cada aparelho.</p><div class="stack"><input id="syrepo" placeholder="usuario/medquest-dados" autocapitalize="off" autocomplete="off" aria-label="Repositório"><input id="sytoken" type="password" placeholder="Token (github_pat_…)" autocomplete="off" aria-label="Token"><button class="p" data-a="syncon">Conectar</button></div>`)+'</section>'}
 async function syncConnect(){
   const repo=$('#syrepo').value.trim().replace(/^https:\/\/github\.com\//,'').replace(/\/$/,''),token=$('#sytoken').value.trim();
