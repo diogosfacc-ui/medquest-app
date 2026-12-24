@@ -135,7 +135,7 @@ h4{margin:24px 0 10px}header h1{margin-bottom:4px}
 .stats{text-align:center;color:var(--mut);font-size:.9rem}button.link{background:none;border:0;padding:0;color:var(--acc);font-weight:600;font-size:inherit}
 .hrow{display:flex;justify-content:space-between;align-items:center}
 .lrow{display:flex;align-items:center;gap:8px}.lrow+.lrow,.lcfg+.lrow{border-top:1px solid var(--line)}.lmain{flex:1;min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:5px;text-align:left;background:none;border:0;padding:12px 0}.lmain small{color:var(--mut)}
-.gear{width:40px;height:40px;flex:none;display:grid;place-items:center;padding:0;border-radius:50%;background:none;border:0;color:var(--mut)}.gear:hover,.gear[aria-expanded=true]{background:var(--in);color:var(--acc)}.gear svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+.gear{width:36px;height:36px;flex:none;display:grid;place-items:center;padding:0;border-radius:50%;background:none;border:0;color:var(--mut)}.gear:hover,.gear[aria-expanded=true]{background:var(--in);color:var(--acc)}.thead{display:flex;justify-content:space-between;align-items:center}.task>.thead small{text-transform:uppercase;letter-spacing:.08em;color:var(--mut);font-weight:700}.gear svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
 .lcfg{display:flex;flex-direction:column;gap:10px;align-items:flex-start;padding:4px 0 14px}.lcfg input{width:120px;margin:0 6px}
 .areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-bottom:16px}.areas button{display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;border-radius:16px;padding:12px 4px;font-size:.8rem;line-height:1.3}.areas button:hover{background:var(--card)}
 .lcfg button.link{color:var(--no)}
@@ -491,6 +491,15 @@ function greeting(){const h=new Date().getHours(),turno=h>=5&&h<12?'m':h<18&&h>=
  return f[Math.floor(SEED*f.length)]}
 function popup(msg,{cancel,input}={}){return new Promise(res=>{const d=$('#dlg');d.innerHTML=`<p>${esc(msg)}</p>${input?'<input aria-label="Confirmação">':''}<div class="row">${cancel?'<button value="">Cancelar</button>':''}<button class="p" value="ok">OK</button></div>`;
  d.returnValue='';d.querySelectorAll('button').forEach(b=>b.onclick=()=>d.close(b.value));d.onclose=()=>res(d.returnValue?(input?d.querySelector('input').value:true):false);d.showModal()})}
+const COPY='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 00-2-2H6a2 2 0 00-2 2v9a2 2 0 002 2h2"/></svg>';
+const copyBtn=(v,label)=>`<button class="gear" data-a="copylist" data-v="${v}" aria-label="${label}" title="${label}">${COPY}</button>`;
+/* ids das questões de hoje: feitas e pendentes */
+function taskIds(){const t=task(),done=S.ses.flatMap(x=>x.ids.filter(k=>x.done[k]===day()).slice(0,goal(x).meta));return[...new Set([...done,...t.pend])]}
+async function copyText(text){try{await navigator.clipboard.writeText(text);return true}catch(e){const a=document.createElement('textarea');a.value=text;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();return ok}}
+async function copyList(v){const m=new Map(all().map(q=>[q.k,q])),ids=v==='daily'?taskIds():S.ses.find(x=>String(x.sid)===v)?.ids||[],qs=ids.map(k=>m.get(k)).filter(Boolean);
+ if(!qs.length)return tell('Não há questões para copiar.');
+ if(!await copyText(asTxt({qs})))return tell('Não foi possível copiar. Verifique a permissão da área de transferência.');
+ const t=$('#toast');t.textContent=qs.length===1?'1 questão copiada':qs.length+' questões copiadas';t.style.display='block';clearTimeout(copyList.t);copyList.t=setTimeout(()=>t.style.display='none',2500)}
 const tell=m=>popup(m),ask=m=>popup(m,{cancel:true});
 const full=q=>`<p class="q">${esc(q.stem)}\n\n${esc(q.alts.map(a=>a[0]+') '+a[1]).join('\n'))}</p><details><summary>Ver gabarito e comentário</summary><p class="q">Gabarito: ${q.g||'não identificado'}\n\n${esc(q.com)}</p></details>`;
 const entry=(q,info,extra='')=>`<details class="entry"><summary><span class="clip">${esc(q.stem)}</span><small>${info}</small></summary>${full(q)}${extra}</details>`;
@@ -531,12 +540,12 @@ more(){const item=(v,t,d)=>`<button class="mitem" data-a="go" data-v="${v}">${NA
 home(){if(!S.lists.length)return`<header><h1>Bem-vindo ao MedQuest</h1><p class="mut">Importe um arquivo PDF ou .txt para começar. Já tem backup ou sincronização? Acesse <b>Mais</b>.</p></header><button class="p" data-a="go" data-v="lists">Importar banco</button>`;
  const t=task(),st=streak(),qs=all(),due=qs.filter(isDue).length,done=qs.filter(q=>q.k in S.hist),old=!S.lastBackup||(new Date(day())-new Date(S.lastBackup))/864e5>=7;
  const areas=Object.keys(AREAS).filter(a=>qs.some(q=>areaOf(q.topic)===a)).map(a=>{const n=qs.filter(q=>areaOf(q.topic)===a).length;return`<button data-a="area" data-v="${a}"><span>${a}</span><small>${n}</small><i aria-hidden="true">›</i></button>`}).join('');
- const lists=S.ses.map((x,i)=>{const g=goal(x),f=g.done===x.ids.length;return`<div class="lrow"><button class="lmain" data-a="run" data-v="${i}"><b>${esc(x.name)}</b><small>${f?'Concluída':`Hoje ${Math.min(g.now,g.meta)}/${g.meta} · ${g.left} ${g.left===1?'dia':'dias'}${g.over?' · ⚠ passa do prazo':''}`}</small>${bar(g.done,x.ids.length)}</button><button class="gear" data-a="cfg" data-v="${x.sid}" aria-label="Ajustar lista">${GEAR}</button></div>`}).join('');
+ const lists=S.ses.map((x,i)=>{const g=goal(x),f=g.done===x.ids.length;return`<div class="lrow"><button class="lmain" data-a="run" data-v="${i}"><b>${esc(x.name)}</b><small>${f?'Concluída':`Hoje ${Math.min(g.now,g.meta)}/${g.meta} · ${g.left} ${g.left===1?'dia':'dias'}${g.over?' · ⚠ passa do prazo':''}`}</small>${bar(g.done,x.ids.length)}</button>${copyBtn(x.sid,'Copiar lista')}<button class="gear" data-a="cfg" data-v="${x.sid}" aria-label="Ajustar lista">${GEAR}</button></div>`}).join('');
  const card=!S.ses.length?`<p class="mut">Crie uma lista com prazo para receber sua tarefa de cada dia.</p><button class="p" data-a="go" data-v="study">Criar lista</button>`
   :t.pend.length?`<p class="tcount">${t.done} de ${t.total} questões</p>${bar(t.done,t.total)}<button class="p" data-a="daily">${t.done?'Continuar':'Começar'}</button>`
   :`<p class="tcount">${t.done} de ${t.total} questões</p><p class="mut">Nada pendente por hoje.</p>`;
  return`<header><h1>${greeting()}</h1><p class="mut">${new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}</p></header>
- ${resume()}<section class="task"><small>Tarefa diária</small>${card}</section>
+ ${resume()}<section class="task"><div class="thead"><small>Tarefa diária</small>${t.total?copyBtn('daily','Copiar tarefa diária'):''}</div>${card}</section>
  <p class="stats">${st} ${st===1?'dia seguido':'dias seguidos'}${done.length?` · ${pct(done.filter(q=>S.hist[q.k]).length,done.length)}% de acertos`:''}${due?` · <button class="link" data-a="reviewall">${due} para revisar</button>`:''}</p>`+
  (S.ses.length?`<div class="hrow"><h4>Minhas listas</h4><button class="link" data-a="go" data-v="study">+ Nova</button></div><section class="list">${lists}</section>`:'')+
  `<h4>Áreas</h4><div class="acards">${areas}</div>`+
@@ -592,7 +601,7 @@ function settle(k,ok){const c=cur.chute[k]||={on:false};c.ok=ok;c.normal=S.rev[k
 function applyGuess(k){const c=cur.chute[k];if(!c.ok)return;if(c.on)S.rev[k]={step:0,due:later(GAPS[0]),guess:true};else if(c.normal)S.rev[k]={...c.normal};else delete S.rev[k]}
 function score(q,ok){const t=today();t.n++;if(ok)t.ok++;S.hist[q.k]=ok;review(q.k,ok)}
 const A={solo(){S.solo=!S.solo},
- async cfg(id){await listConfig(id)},daily(){const m=new Map(all().map(q=>[q.k,q]));start(task().pend.map(k=>m.get(k)));if(cur)cur.daily=true},
+ async cfg(id){await listConfig(id)},async copylist(v){await copyList(v)},daily(){const m=new Map(all().map(q=>[q.k,q]));start(task().pend.map(k=>m.get(k)));if(cur)cur.daily=true},
  area(a){A.go('area');curArea=a},studyarea(t){const x=all().filter(q=>areaOf(q.topic)===curArea&&(!t||q.topic===t)),p=pending(x);start(shuffle(p.length?p:x))},
  back(){view=back.pop()||'home';cur=null;ai=null;clearF();scrollTo(0,0)},
  star(k){S.fav[k]?delete S.fav[k]:S.fav[k]=day()},studyfav(){start(byT(pool().filter(q=>S.fav[q.k])))},
