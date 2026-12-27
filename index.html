@@ -172,7 +172,7 @@ input[type=file]{width:100%}input[type=file]::file-selector-button{font:inherit;
 .task .tcount{font-size:1.1rem;font-weight:600;margin:10px 0 8px}
 @media(max-width:700px){nav button::after{font-size:12px!important}}
 /* MedCards */
-.card{text-align:center;overflow-wrap:anywhere}.pill{display:inline-block;padding:4px 14px;margin:3px 4px;border-radius:20px;font-size:.8rem;font-weight:600;letter-spacing:.3px;line-height:1.5;color:#fff}
+.card{text-align:center;overflow-wrap:anywhere}.card .back{text-align:left;line-height:1.6}.card .back p{margin:10px 0 0}.pill{display:inline-block;padding:4px 14px;margin:3px 4px;border-radius:20px;font-size:.8rem;font-weight:600;letter-spacing:.3px;line-height:1.5;color:#fff}
 .card hr{border:0;border-top:1px solid var(--line);margin:16px 0}.card ul,.card ol{display:inline-block;text-align:left;margin:6px 0;padding-left:22px}
 .card table{width:100%;border-collapse:collapse;font-size:85%;margin:6px 0}.card th,.card td{border:1px solid var(--mut);padding:5px;text-align:center;vertical-align:middle}
 .cz{color:#4f9cff;font-weight:700}.flash{min-height:260px;font-size:1.1rem}
@@ -1373,7 +1373,7 @@ document.addEventListener('touchend',e=>{if(!tx||view!=='study'||$('#dlg').open)
   if(Math.abs(dx)<80||Math.abs(dx)<2*Math.abs(dy))return;if(dx<0)A.next();else if(cur.i)cur.i--;else return;scrollTo(0,0);save();draw()},{passive:true});
 if(location.protocol==='https:'&&'serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
 /* ---------- MedCards: flashcards no formato do Anki (basic e cloze) ---------- */
-const MC_LEVELS={lean:['Enxuto','1 a 2',1,2],mid:['Equilibrado','2 a 4 (recomendado)',2,4],full:['Completo','4 a 6',4,6]};
+const MC_LEVELS={lean:['Enxuto','2 a 3',2,3],mid:['Equilibrado','3 a 5 (recomendado)',3,5],full:['Completo','5 a 7',5,7]};
 const MC_SRC={all:['Todas as questões','Respondidas ou não'],today:['Respondidas hoje','Só o que você resolveu hoje'],done:['Todas as respondidas','Todo o seu histórico'],wrong:['Apenas as que errei','Erros ainda não superados'],fav:['Favoritas','Marcadas com ★']};
 let mcw={open:false,src:'all',only:false,skip:true,level:'mid',n:20,name:''},
  mcs=null,mcMan=null,mcDeck='';
@@ -1431,7 +1431,7 @@ const pills=n=>pill(n.theme,'66,133,244')+(n.type==='vf'?pill('Verdadeiro ou Fal
 const cloze=(html,ord,show)=>html.replace(/\{\{c(\d+)::([\s\S]*?)(?:::([\s\S]*?))?\}\}/g,(m,n,a,h)=>+n!==ord?a:show?`<span class="cz">${a}</span>`:`<span class="cz">[${h||'...'}]</span>`);
 function face(n,ord,show){let f=clean_(n.front);if(n.type==='cloze')f=cloze(f,ord,show);else if(n.type==='vf')f='<b>Verdadeiro ou Falso: </b>'+f;
  let b=clean_(n.back);if(n.type==='vf')b=`<b style="color:rgb(${n.truth?'120,160,90':'191,97,106'})">${n.truth?'Verdadeiro':'Falso'}!</b> `+b;
- return`<div class="card">${pills(n)}<hr>${f}${show&&b?`<hr class="ans">${b}`:''}</div>`}
+ return`<div class="card">${pills(n)}<hr>${f}${show&&b?`<hr class="ans"><div class="back">${b}</div>`:''}</div>`}
 
 /* ----- escolha das questões ----- */
 const mcHas=()=>new Set(S.decks.flatMap(d=>d.notes.map(n=>n.q)));
@@ -1443,27 +1443,62 @@ function mcSummary(){const n=mcPicked().length,[, ,a,b]=MC_LEVELS[mcw.level];ret
 
 /* ----- pedido à IA e leitura da resposta ----- */
 function mcPrompt(qs){const[,, a,b]=MC_LEVELS[mcw.gen?.level||mcw.level],cut=(x,n)=>String(x||'').replace(/\s+/g,' ').slice(0,n);
- return`Você é um professor de medicina que monta baralhos Anki para provas de residência no Brasil. Para CADA questão abaixo, crie de ${a} a ${b} flashcards que ENSINEM o conceito, não que repitam a questão.
+ return`Você é um professor de medicina experiente, que prepara alunos para provas de residência no Brasil. Vai transformar questões comentadas em flashcards Anki.
 
-O objetivo é extrair o que há de importante para a prova, usando o enunciado e principalmente o comentário.
+META: um aluno que estude só os seus cards deve entender o assunto de cada questão a ponto de explicá-lo a um colega e de acertar, meses depois, uma questão DIFERENTE sobre o mesmo tema. Card que só faz repetir um nome, um número ou o gabarito não cumpre a meta. A questão é o ponto de partida; o assunto é o alvo.
 
-- Fique à vontade para cobrar o que for útil: conceito, achado típico, critério, número, conduta, exceção, armadilha ou comparação. Não force um formato nem uma sequência.
-- Cada card deve fazer sentido sozinho: nunca cite "a questão", "o caso acima" ou letras de alternativas. Não repita informação.
-- Verso direto, com <b> no que decide. Acrescente uma explicação curta quando ela ajudar a entender ou lembrar; se a resposta já basta, deixe só a resposta.
-- Listas com <ul><li> e tabelas com <table> só quando facilitarem.
-- Não invente dados. Se o comentário contrariar o consenso atual, siga o consenso e avise no verso.
-- Tipos: "basic" na maioria, "cloze" e "vf" quando fizer sentido. Em "cloze", a frente tem lacunas {{c1::termo}} e o verso fica "". Em "vf", a frente é só a afirmação, "verdadeiro" é true ou false e o verso explica.
-- HTML simples, sem atributos e sem markdown. Português.
+ETAPA 1 — MAPEIE antes de escrever. Para cada questão, identifique:
+(a) o conceito central que ela testa;
+(b) o mecanismo (fisiopatologia, anatomia, farmacologia ou lógica da conduta) que torna a resposta correta;
+(c) por que cada alternativa errada é errada, e em que cenário ela seria a certa;
+(d) os diagnósticos, condutas ou estruturas que se confundem com a resposta, e o dado que os separa;
+(e) como a banca poderia cobrar o mesmo tema de outro modo.
+Registre isso em "mapa", uma linha densa por questão. Os cards devem cobrir o mapa.
 
-Responda SOMENTE com JSON, neste formato:
-{"cards":[{"questao":1,"tipo":"basic","subtopico":"Hérnia Inguinal","frente":"...","verso":"..."},{"questao":1,"tipo":"cloze","subtopico":"...","frente":"A fáscia de {{c1::Scarpa}}...","verso":""},{"questao":2,"tipo":"vf","subtopico":"...","frente":"...","verdadeiro":false,"verso":"..."}]}
+ETAPA 2 — ESCREVA de ${a} a ${b} cards por questão, cada um sobre um ponto diferente. Entre eles, obrigatoriamente:
+- um de MECANISMO (por quê? como isso leva àquilo?);
+- um de APLICAÇÃO: minicaso novo, com os dados necessários para decidir, ou "o que muda se...";
+- um de DISCRIMINAÇÃO: o que separa a resposta do seu principal concorrente.
+Os demais: critérios, classificações, números, exceções e armadilhas que de fato caem. Se o número pedido não bastar para o que é essencial, ultrapasse; se o tema for estreito, aprofunde o mecanismo em vez de criar trivialidades.
+
+FRENTE
+- Uma pergunta precisa, que exija recordar ou raciocinar e tenha uma resposta defensável.
+- Autossuficiente: nunca cite "a questão", "o caso acima" ou letras de alternativas.
+- Não entregue a resposta no enunciado. Evite "O que é X?", perguntas de sim/não e "cite todas as características de X".
+- Lista longa vira vários cards, ou um card que pede o critério que organiza a lista.
+
+VERSO — é onde o aluno aprende. Estrutura:
+1. A resposta em <b>negrito</b>, na primeira linha: curta, é o que o aluno precisa ter lembrado.
+2. <p><b>Por quê:</b> a cadeia causal completa, passo a passo, sem saltos.</p>
+3. Um ou dois blocos, conforme o que ensinar mais: <p><b>Não confunda:</b> ...</p>, <p><b>Na prova:</b> a pista ou a pegadinha típica</p>, <p><b>Se mudasse:</b> ...</p>
+Em geral, 60 a 150 palavras. Cada frase deve acrescentar informação: nada de reafirmar a resposta, elogiar o tema ou escrever "é importante lembrar". Explicações como "pois é o padrão-ouro" ou "por ser mais comum" não explicam: diga o que o torna padrão-ouro ou mais comum.
+
+EXEMPLO
+Ruim — frente: "Qual hérnia é lateral aos vasos epigástricos?" verso: "Indireta."
+Bom — frente: "Homem de 22 anos tem abaulamento inguinal que desce até o escroto. Na cirurgia, o saco sai lateralmente aos vasos epigástricos inferiores. Que hérnia é e qual a origem do defeito?"
+verso: "<b>Inguinal indireta, por persistência do conduto peritoniovaginal.</b><p><b>Por quê:</b> o testículo desce pelo canal inguinal levando um prolongamento do peritônio, que normalmente se oblitera. Se permanece pérvio, há um trajeto pronto para o conteúdo abdominal entrar pelo anel inguinal profundo, que é lateral aos vasos epigástricos, e seguir o funículo até o escroto.</p><p><b>Não confunda:</b> a direta é medial aos vasos, no triângulo de Hesselbach, por fraqueza adquirida da fáscia transversal; tende a surgir em homens mais velhos e raramente chega ao escroto.</p>"
+
+FIDELIDADE
+- Parta do enunciado e do comentário; complete com conhecimento médico consolidado quando o comentário for raso ou ausente.
+- Não invente números, doses, critérios ou diretrizes. Sem certeza de um dado, deixe-o fora.
+- Se o comentário ou o gabarito contrariar o consenso atual, ensine o consenso e avise no verso.
+
+FORMATO
+- "basic" é o padrão. "cloze" só para termos, valores ou sequências em frase que dê contexto; a frente tem lacunas {{c1::termo}} e o "verso" traz a explicação (não o deixe vazio). "vf" no máximo um por questão, só para pegadinha real; a frente é a afirmação, "verdadeiro" é true ou false e o verso explica.
+- Use <ul><li> ou <table> quando compararem melhor que o texto. HTML simples, sem atributos e sem markdown. Português.
+
+REVISÃO FINAL: antes de responder, reescreva todo card que (1) se resolva por decoreba de uma palavra sem ensinar nada no verso, (2) tenha explicação que só repete a resposta, (3) só faça sentido para quem leu a questão ou (4) duplique outro. Não encurte os últimos cards: a última questão merece o mesmo cuidado da primeira. Se não couber tudo em uma resposta, entregue menos questões completas, sem empobrecer nenhuma, mantendo o JSON válido.
+
+Responda SOMENTE com um bloco de código JSON, neste formato:
+{"mapa":["Q1: ...","Q2: ..."],"cards":[{"questao":1,"tipo":"basic","subtopico":"Hérnia Inguinal","frente":"...","verso":"..."},{"questao":1,"tipo":"cloze","subtopico":"...","frente":"A fáscia de {{c1::Scarpa}}...","verso":"..."},{"questao":2,"tipo":"vf","subtopico":"...","frente":"...","verdadeiro":false,"verso":"..."}]}
+Nas strings, use aspas simples no lugar de aspas duplas.
 
 QUESTÕES
 
 `+qs.map((q,i)=>`### Questão ${i+1}
 Tópico: ${q.topic} > ${q.sub||'Geral'}
-${cut(q.stem,2500)}
-${q.alts.map(x=>x[0]+') '+cut(x[1],400)).join('\n')}
+${cut(q.stem,5000)}
+${q.alts.map(x=>x[0]+') '+cut(x[1],800)).join('\n')}
 Gabarito: ${q.g||'não informado'}
 Comentário: ${cut(q.com,8000)||'sem comentário'}`).join('\n\n')}
 function mcRead(text,qs){const i=text.indexOf('{'),j=text.lastIndexOf('}');let data;
@@ -1528,8 +1563,8 @@ V.review=()=>{if(!mcs)return'<section class="empty">Nenhuma revisão aberta.</se
 /* ----- ações ----- */
 Object.assign(A,{
  mcset(x){const[k,v]=x.split(':');if(k==='open')mcw.open=true;else if(k==='only'||k==='skip')mcw[k]=!mcw[k];else if(k==='pick'){mcw.pick=v==='1';if(!mcw.pick)clearF()}else if(k==='n')mcw.n=+v;else mcw[k]=v},
- mcgen(){const qs=mcPicked();if(!qs.length)return;const part=qs.slice(0,10);mcMan={ids:part.map(q=>q.k),rest:qs.slice(10).map(q=>q.k),text:mcPrompt(part)}},
- mcresume(id){const d=S.decks.find(x=>x.id===id),m=new Map(all().map(q=>[q.k,q])),part=d.todo.map(k=>m.get(k)).filter(Boolean).slice(0,10);if(!part.length){d.todo=[];return}mcw.level=d.level;mcMan={deck:id,ids:part.map(q=>q.k),text:mcPrompt(part)}},
+ mcgen(){const qs=mcPicked();if(!qs.length)return;const part=qs.slice(0,5);mcMan={ids:part.map(q=>q.k),rest:qs.slice(5).map(q=>q.k),text:mcPrompt(part)}},
+ mcresume(id){const d=S.decks.find(x=>x.id===id),m=new Map(all().map(q=>[q.k,q])),part=d.todo.map(k=>m.get(k)).filter(Boolean).slice(0,5);if(!part.length){d.todo=[];return}mcw.level=d.level;mcMan={deck:id,ids:part.map(q=>q.k),text:mcPrompt(part)}},
  mccopy(){copyText($('#mcp').value).then(ok=>tell(ok?'Pedido copiado.':'Não foi possível copiar. Selecione o texto e copie.'))},
  mccancel(){mcMan=null},
  async mcapply(){const m=new Map(all().map(q=>[q.k,q])),qs=mcMan.ids.map(k=>m.get(k));let cards;
