@@ -1881,7 +1881,7 @@ async function fill(){if(filling)return;filling=true;const g=gen;
  try{while(g===gen&&pool.length&&queue.length<=idx+AHEAD){
   const i=Math.random()*pool.length|0,it=pool[i];pool[i]=pool[pool.length-1];pool.pop();
   if(it.dbx){const id='dbx-'+it.hash;if(seen.has(id)||queue.some(e=>e.id===id))continue;
-   try{const link=await tempLink(it);if(g!==gen)return;queue.push({it,id,quick:id,link,at:Date.now()});render()}catch{bad++}continue}
+   try{const link=await tempLink(it);if(g!==gen)return;queue.push({it,id,quick:id,link,at:Date.now()});if(fotos[it.chave])carregaFoto(fotos[it.chave]);render()}catch{bad++}continue}
   try{const file=it.f||await it.h.getFile(),quick=it.path+'|'+file.size+'|'+file.lastModified;
    if(g!==gen)return;if(seenQuick.has(quick))continue;
    const id=await fingerprint(file);if(g!==gen)return;
@@ -1907,22 +1907,23 @@ function connect(){if(!DBX_REFRESH)return render();
 let fotos={};
 /* foto de perfil da pasta; o link temporário do Dropbox vale 4 h */
 function foto(it){const el=q_('.rv-info span'),f=fotos[it.chave],letra=(it.pasta||'medreels')[0].toUpperCase();
- const key=it.chave+'|'+(f?.path||'')+'|'+(f?.url||'');if(el.dataset.k===key)return;el.dataset.k=key;el.textContent=letra;
+ const key=it.chave+'|'+(f?.path||'');if(el.dataset.k===key)return;el.dataset.k=key;el.textContent=letra;
  if(!f)return;
- if(f.url&&Date.now()-f.at<12e6){const img=new Image();img.alt='';img.onload=()=>{if(el.dataset.k===key)el.replaceChildren(img)};img.src=f.url;return}
- f.pedido??=tempLink({dbx:f.path}).then(u=>{f.url=u;f.at=Date.now()}).catch(()=>{}).finally(()=>f.pedido=null);
- f.pedido.then(()=>{if(f.url&&queue[idx]?.it===it)foto(it)})}
+ carregaFoto(f).then(()=>{if(el.dataset.k===key&&f.img)el.replaceChildren(f.img)})}
+function carregaFoto(f){if(f.img&&Date.now()-f.at<12e6)return Promise.resolve();
+ return f.pedido??=tempLink({dbx:f.path}).then(u=>new Promise(r=>{const i=new Image();i.alt='';i.onload=()=>{f.img=i;f.at=Date.now();r()};i.onerror=r;i.src=u})).catch(()=>{}).finally(()=>f.pedido=null)}
 async function dbxScan(){falha='';clear();const g=gen;dir=null;locked=false;dirName='Dropbox'+dbx.folder;scanning=true;render();
  try{fotos={};
-  /* entra em cada pasta, uma a uma, guardando os vídeos e o perfil.png de cada uma */
+  /* lê até 6 pastas ao mesmo tempo e já começa a tocar enquanto o resto carrega */
   const pastas=[{path:dbx.folder,nome:''}];
-  while(pastas.length){const p=pastas.shift();let r=await api('list_folder',{path:p.path});
+  const ler=async p=>{let r=await api('list_folder',{path:p.path});
    for(;;){if(g!==gen)return;
     for(const f of r.entries){
      if(f['.tag']==='folder')pastas.push({path:f.path_lower,nome:f.name});
      else if(f.name.toLowerCase()==='perfil.png')fotos[p.path]={path:f.id};
      else if(VIDEO.test(f.name)){pool.push({dbx:f.id,hash:f.content_hash,name:f.name,path:f.path_display.slice(1),pasta:p.nome,chave:p.path});total++}}
-    if(!r.has_more)break;r=await api('list_folder/continue',{cursor:r.cursor})}}}
+    if(!r.has_more)break;r=await api('list_folder/continue',{cursor:r.cursor})}};
+  while(pastas.length){await Promise.all(pastas.splice(0,6).map(ler));if(g!==gen)return;fill()}}
  catch(e){if(g!==gen)return;scanning=false;return render(falha=e.message==='pasta'?'Pasta não encontrada no Dropbox. Confira o nome.':'Não foi possível acessar o Dropbox. Detalhe: '+e.message)}
  scanning=false;await fill();render()}
 function dbxOff(){if(dbx){dbx.on=false;put(dbx,'reelsDbx')}}
