@@ -1828,7 +1828,7 @@ root.innerHTML=`<div class="rv-frame"><div class="rv-stage" aria-label="Vídeo. 
 <div class="rv-msg" hidden></div>
 <div class="rv-top"><b>Reels</b><button data-r="mute"></button></div>
 <div class="rv-sheet" hidden><header><b>Comentários</b><button data-r="close" aria-label="Fechar">✕</button></header><div class="rv-list"></div><div class="rv-write"><input maxlength="500" placeholder="Adicione um comentário…" aria-label="Comentário"><button class="p" data-r="post">Publicar</button></div></div></div>
-<div class="rv-side"><button data-r="like" aria-label="Curtir">${ic(ICON.heart)}<small></small></button><button data-r="comment" aria-label="Comentar">${ic(ICON.comment)}<small></small></button><button data-r="save" aria-label="Salvar">${ic(ICON.save)}</button><div class="rv-more"><button data-r="menu" aria-label="Mais opções">${ic(ICON.more)}</button><div class="rv-menu" hidden><button data-r="reset">Zerar vistos</button></div></div></div>
+<div class="rv-side"><button data-r="like" aria-label="Curtir">${ic(ICON.heart)}<small></small></button><button data-r="comment" aria-label="Comentar">${ic(ICON.comment)}<small></small></button><button data-r="save" aria-label="Salvar">${ic(ICON.save)}</button><div class="rv-more"><button data-r="menu" aria-label="Mais opções">${ic(ICON.more)}</button><div class="rv-menu" hidden><button data-r="reset">Zerar vistos</button><button data-r="fotos">Diagnóstico das fotos</button></div></div></div>
 <div class="rv-arrows"><button data-r="prev" aria-label="Vídeo anterior">${ic(ICON.up)}</button><button data-r="next" aria-label="Próximo vídeo">${ic(ICON.down)}</button></div>
 <input type="file" id="reels-in" webkitdirectory multiple hidden>`;
 document.body.append(root);
@@ -1905,36 +1905,53 @@ const redirect=()=>location.origin+location.pathname;
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 async function oauth(params){const r=await fetch('https://api.dropboxapi.com/oauth2/token',{method:'POST',body:new URLSearchParams(params)});if(!r.ok){const t=await r.text();throw new Error('login '+r.status+': '+t.slice(0,200))}return r.json()}
 async function api(route,body){if(Date.now()>tokenUntil){const t=await oauth({grant_type:'refresh_token',refresh_token:dbx.refresh,client_id:dbx.key});token=t.access_token;tokenUntil=Date.now()+(t.expires_in-60)*1000}
- const r=await fetch('https://api.dropboxapi.com/2/files/'+route,{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok){const t=await r.text();throw new Error(r.status===409?'pasta':route+' '+r.status+': '+t.slice(0,200))}return r.json()}
+ let r;for(let n=1;;n++){r=await fetch('https://api.dropboxapi.com/2/files/'+route,{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(body)});if(n>4||r.status!==429&&r.status<500)break;await new Promise(ok=>setTimeout(ok,1000*(+r.headers.get('Retry-After')||n)))}
+ if(!r.ok){const t=await r.text();throw new Error(r.status===409?'pasta':route+' '+r.status+': '+t.slice(0,200))}return r.json()}
 const tempLink=async it=>(await api('get_temporary_link',{path:it.dbx})).link;
 /* o acesso vem só do token acima: o visitante nunca é enviado ao Dropbox */
 function connect(){if(!DBX_REFRESH)return render();
  dbx={key:'miya1dl18bfo2uv',folder:'',refresh:DBX_REFRESH,on:true};token='';tokenUntil=0;return dbxScan()}
 
 let fotos={};
-/* nomes aceitos para a foto de perfil, em ordem de preferência */
-const FOTOS=['profile.png','profile.jpg','perfil.png'];
+/* foto de perfil: profile ou perfil, em png, jpg, jpeg, jfif, webp ou gif (tolera "profile (1).jpg" e "profile.jpg.jpg") */
+const FOTO=/^\s*(profile|perfil)(\s*\(\d+\))?(\.(png|jpe?g|jfif|webp|gif))*\s*$/i;
+const IMAGEM=/\.(png|jpe?g|jfif|webp|gif|heic|heif|avif|bmp|tiff?)$/i;
+const nota=n=>(/^\s*perfil/i.test(n)?10:0)+(/^profile\.png$/i.test(n)?0:/^profile\.jpg$/i.test(n)?1:2);
+let relatorio={};
 /* foto de perfil da pasta; o link temporário do Dropbox vale 4 h */
 function foto(it){const el=q_('.rv-info span'),f=fotos[it.chave],letra=(it.pasta||'medreels')[0].toUpperCase();
  const key=it.chave+'|'+(f?.path||'');if(el.dataset.k===key)return;el.dataset.k=key;el.textContent=letra;
  if(!f)return;
- carregaFoto(f).then(()=>{if(el.dataset.k===key&&f.img)el.replaceChildren(f.img)})}
+ carregaFoto(f).then(()=>{if(el.dataset.k!==key)return;if(f.img)el.replaceChildren(f.img);else el.dataset.k=''})} /* falhou: tenta de novo no próximo desenho */
 function carregaFoto(f){if(f.img&&Date.now()-f.at<12e6)return Promise.resolve();
- return f.pedido??=tempLink({dbx:f.path}).then(u=>new Promise(r=>{const i=new Image();i.alt='';i.onload=()=>{f.img=i;f.at=Date.now();r()};i.onerror=r;i.src=u})).catch(()=>{}).finally(()=>f.pedido=null)}
+ return f.pedido??=tempLink({dbx:f.path}).then(u=>new Promise(r=>{const i=new Image();i.alt='';i.onload=()=>{f.img=i;f.at=Date.now();f.erro='';r()};i.onerror=()=>{f.erro='o navegador não conseguiu abrir a imagem';r()};i.src=u})).catch(e=>{f.erro=e.message}).finally(()=>f.pedido=null)}
 async function dbxScan(){falha='';clear();const g=gen;dir=null;locked=false;dirName='Dropbox'+dbx.folder;scanning=true;render();
- try{fotos={};
+ try{fotos={};relatorio={};
   /* lê até 6 pastas ao mesmo tempo e já começa a tocar enquanto o resto carrega */
   const pastas=[{path:dbx.folder,nome:''}];
-  const ler=async p=>{let r=await api('list_folder',{path:p.path});
+  const ler=async p=>{let r=await api('list_folder',{path:p.path});const videos=[],subs=[],imagens=[];let foto;
    for(;;){if(g!==gen)return;
     for(const f of r.entries){
-     if(f['.tag']==='folder')pastas.push({path:f.path_lower,nome:f.name});
-     else if(FOTOS.includes(f.name.toLowerCase())){const n=FOTOS.indexOf(f.name.toLowerCase());if(!fotos[p.path]||n<fotos[p.path].n)fotos[p.path]={path:f.id,n}}
-     else if(VIDEO.test(f.name)){pool.push({dbx:f.id,hash:f.content_hash,name:f.name,path:f.path_display.slice(1),pasta:p.nome,chave:p.path});total++}}
-    if(!r.has_more)break;r=await api('list_folder/continue',{cursor:r.cursor})}};
+     if(f['.tag']==='folder')subs.push({path:f.path_lower,nome:f.name});
+     else if(FOTO.test(f.name)){const n=nota(f.name);if(!foto||n<foto.n)foto={path:f.id,n,nome:f.name}}
+     else if(VIDEO.test(f.name))videos.push(f);
+     else if(IMAGEM.test(f.name))imagens.push(f.name)}
+    if(!r.has_more)break;r=await api('list_folder/continue',{cursor:r.cursor})}
+   /* subpasta sem foto própria pertence à conta da pasta de cima que tem foto */
+   const conta=foto?p:p.dono||p;
+   if(foto)fotos[p.path]=foto;
+   for(const s of subs)pastas.push({...s,dono:foto&&p.nome?p:p.dono});
+   const info=relatorio[conta.path]??={nome:conta.nome||'medreels',videos:0,imagens:[]};
+   info.videos+=videos.length;info.imagens.push(...imagens);
+   for(const f of videos){pool.push({dbx:f.id,hash:f.content_hash,name:f.name,path:f.path_display.slice(1),pasta:conta.nome,chave:conta.path});total++}};
   while(pastas.length){await Promise.all(pastas.splice(0,6).map(ler));if(g!==gen)return;fill()}}
  catch(e){if(g!==gen)return;scanning=false;return render(falha=e.message==='pasta'?'Pasta não encontrada no Dropbox. Confira o nome.':'Não foi possível acessar o Dropbox. Detalhe: '+e.message)}
  scanning=false;await fill();render()}
+/* mostra, por conta, qual foto foi encontrada e por que alguma não aparece */
+async function diagnostico(){const linhas=await Promise.all(Object.entries(relatorio).filter(([,c])=>c.videos).map(async([k,c])=>{const f=fotos[k];
+  if(!f)return `✖ ${c.nome}: nenhum arquivo profile. ${c.imagens.length?'Imagens na pasta: '+c.imagens.slice(0,5).join(', '):'Nenhuma imagem na pasta.'}`;
+  await carregaFoto(f);return f.img?`✔ ${c.nome}: ${f.nome}`:`✖ ${c.nome}: ${f.nome} (${f.erro})`}));
+ alert(linhas.sort().join('\n')||'Nenhuma conta com vídeos foi carregada.')}
 function dbxOff(){if(dbx){dbx.on=false;put(dbx,'reelsDbx')}}
 
 /* ----- janela de vídeos já carregados: anterior, atual e os próximos ----- */
@@ -2034,6 +2051,7 @@ root.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)ret
  const sheet=q_('.rv-sheet');
  if(r==='like')like();else if(r==='save')toggle(saved,'reelsSaved');else if(r==='comment')sheet.hidden=!sheet.hidden;else if(r==='close')sheet.hidden=true;else if(r==='post')post();
  else if(r==='dropbox')connect();
+ else if(r==='fotos')diagnostico();
  else if(r==='del'){notes[queue[idx]?.id]?.splice(+b.dataset.i,1);keep('reelsNotes',notes);sync()}
 
  if(r==='next')go(1);else if(r==='prev')go(-1);else if(r==='pick')pick();else if(r==='allow')allow();else if(r==='reset')reset();
