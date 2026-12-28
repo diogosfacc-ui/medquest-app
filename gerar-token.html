@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gerar token do Reels</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:520px;margin:40px auto;padding:0 16px;color-scheme:light dark}button,input,textarea{font:inherit;width:100%;box-sizing:border-box;padding:10px;margin:6px 0}</style></head><body>
+<h1>Gerar token do Reels</h1>
+<button id="a">1. Abrir o Dropbox e autorizar</button>
+<input id="c" placeholder="2. Cole aqui o código mostrado pelo Dropbox">
+<button id="b">3. Gerar token</button>
+<textarea id="o" rows="4" readonly placeholder="O token aparece aqui"></textarea>
+<script>
+const KEY='miya1dl18bfo2uv',$=id=>document.getElementById(id);
+const V=Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,'0')).join('');
+/* sem redirect_uri: o Dropbox mostra o código na tela */
+$('a').onclick=()=>open('https://www.dropbox.com/oauth2/authorize?'+new URLSearchParams({client_id:KEY,response_type:'code',code_challenge:V,code_challenge_method:'plain',token_access_type:'offline'}));
+$('b').onclick=async()=>{try{const r=await fetch('https://api.dropboxapi.com/oauth2/token',{method:'POST',body:new URLSearchParams({grant_type:'authorization_code',code:$('c').value.trim(),client_id:KEY,code_verifier:V})}),j=await r.json();
+ $('o').value=j.refresh_token||'Erro: '+(j.error_description||j.error);}catch(e){$('o').value='Erro de conexão: '+e.message}};
+</script></body></html>

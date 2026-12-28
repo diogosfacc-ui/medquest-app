@@ -1828,7 +1828,7 @@ root.innerHTML=`<div class="rv-frame"><div class="rv-stage" aria-label="Vídeo. 
 <div class="rv-msg" hidden></div>
 <div class="rv-top"><b>Reels</b><button data-r="mute"></button></div>
 <div class="rv-sheet" hidden><header><b>Comentários</b><button data-r="close" aria-label="Fechar">✕</button></header><div class="rv-list"></div><div class="rv-write"><input maxlength="500" placeholder="Adicione um comentário…" aria-label="Comentário"><button class="p" data-r="post">Publicar</button></div></div></div>
-<div class="rv-side"><button data-r="like" aria-label="Curtir">${ic(ICON.heart)}<small></small></button><button data-r="comment" aria-label="Comentar">${ic(ICON.comment)}<small></small></button><button data-r="save" aria-label="Salvar">${ic(ICON.save)}</button><div class="rv-more"><button data-r="menu" aria-label="Mais opções">${ic(ICON.more)}</button><div class="rv-menu" hidden><button data-r="pick">Trocar de pasta</button><button data-r="dropbox">Usar Dropbox</button><button data-r="reset">Zerar vistos</button></div></div></div>
+<div class="rv-side"><button data-r="like" aria-label="Curtir">${ic(ICON.heart)}<small></small></button><button data-r="comment" aria-label="Comentar">${ic(ICON.comment)}<small></small></button><button data-r="save" aria-label="Salvar">${ic(ICON.save)}</button><div class="rv-more"><button data-r="menu" aria-label="Mais opções">${ic(ICON.more)}</button><div class="rv-menu" hidden><button data-r="reset">Zerar vistos</button></div></div></div>
 <div class="rv-arrows"><button data-r="prev" aria-label="Vídeo anterior">${ic(ICON.up)}</button><button data-r="next" aria-label="Próximo vídeo">${ic(ICON.down)}</button></div>
 <input type="file" id="reels-in" webkitdirectory multiple hidden>`;
 document.body.append(root);
@@ -1891,31 +1891,25 @@ async function fill(){if(filling)return;filling=true;const g=gen;
  }}finally{if(g===gen){filling=false;render()}}}
 
 /* ----- Dropbox: login PKCE (sem App secret), lista da pasta e links temporários ----- */
-let dbx=null,token='',tokenUntil=0;
+/* COLE O REFRESH TOKEN ENTRE AS ASPAS. Atenção: quem abrir o código do site consegue copiá-lo. */
+const DBX_REFRESH='';
+let dbx=null,token='',tokenUntil=0,ready=false;
 const redirect=()=>location.origin+location.pathname;
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 async function oauth(params){const r=await fetch('https://api.dropboxapi.com/oauth2/token',{method:'POST',body:new URLSearchParams(params)});if(!r.ok)throw new Error('login');return r.json()}
 async function api(route,body){if(Date.now()>tokenUntil){const t=await oauth({grant_type:'refresh_token',refresh_token:dbx.refresh,client_id:dbx.key});token=t.access_token;tokenUntil=Date.now()+(t.expires_in-60)*1000}
  const r=await fetch('https://api.dropboxapi.com/2/files/'+route,{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw new Error(r.status===409?'pasta':'api');return r.json()}
 const tempLink=async it=>(await api('get_temporary_link',{path:it.dbx})).link;
-async function connect(){if(!window.isSecureContext||!crypto.subtle)return render('O Dropbox só funciona com o app publicado em um endereço https.');
- const key='miya1dl18bfo2uv';
- const folder='';
- if(dbx?.refresh&&dbx.key===key){dbx={...dbx,folder,on:true};put(dbx,'reelsDbx');return dbxScan()}
- const verifier=b64(crypto.getRandomValues(new Uint8Array(48))),challenge=b64(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier)));
- localStorage.setItem('reelsPkce',JSON.stringify({key,folder,verifier}));
- location.href='https://www.dropbox.com/oauth2/authorize?'+new URLSearchParams({client_id:key,response_type:'code',redirect_uri:redirect(),code_challenge:challenge,code_challenge_method:'S256',token_access_type:'offline',state:'medreels'})}
-async function finishLogin(){const q=new URLSearchParams(location.search);if(q.get('state')!=='medreels')return;
- const p=JSON.parse(localStorage.getItem('reelsPkce')||'null'),code=q.get('code');localStorage.removeItem('reelsPkce');history.replaceState(null,'',redirect()+location.hash);
- if(!p||!code)return;
- try{const t=await oauth({grant_type:'authorization_code',code,client_id:p.key,redirect_uri:redirect(),code_verifier:p.verifier});
-  dbx={key:p.key,folder:p.folder,refresh:t.refresh_token,on:true};put(dbx,'reelsDbx')}catch{}}
+/* o acesso vem só do token acima: o visitante nunca é enviado ao Dropbox */
+function connect(){if(!DBX_REFRESH)return render();
+ dbx={key:'miya1dl18bfo2uv',folder:'',refresh:DBX_REFRESH,on:true};token='';tokenUntil=0;return dbxScan()}
+
 async function dbxScan(){clear();const g=gen;dir=null;locked=false;dirName='Dropbox'+dbx.folder;scanning=true;render();
  try{let r=await api('list_folder',{path:dbx.folder,recursive:true});
   for(;;){if(g!==gen)return;
    for(const f of r.entries)if(f['.tag']==='file'&&VIDEO.test(f.name)){pool.push({dbx:f.id,hash:f.content_hash,name:f.name,path:f.path_display.slice(dbx.folder.length+1)});total++}
    if(!r.has_more)break;r=await api('list_folder/continue',{cursor:r.cursor})}}
- catch(e){if(g!==gen)return;scanning=false;return render(e.message==='pasta'?'Pasta não encontrada no Dropbox. Confira o nome.':'Não foi possível acessar o Dropbox. Confira a internet e conecte de novo.')}
+ catch(e){if(g!==gen)return;scanning=false;return render(e.message==='pasta'?'Pasta não encontrada no Dropbox. Confira o nome.':'Não foi possível acessar o Dropbox. Confira a internet e tente de novo.')}
  scanning=false;await fill();render()}
 function dbxOff(){if(dbx){dbx.on=false;put(dbx,'reelsDbx')}}
 
@@ -1940,14 +1934,16 @@ function render(error){
  queue.forEach((e,i)=>{if(i>=idx-BEHIND&&i<=idx+AHEAD){if(!e.el)make(e)}else drop(e)});
  /* cartão de fim, quando não resta vídeo inédito */
  if(total&&done()){if(!endSlide||!endSlide.isConnected){endSlide=document.createElement('div');endSlide.className='rv-slide';stage.append(endSlide)}
-  const html=`<div class="rv-msg"><h2>${queue.length?'Você viu tudo':'Nada inédito por aqui'}</h2><p>Não há mais vídeos novos em <b>${esc(dirName)}</b>.${bad?` ${bad} não puderam ser abertos neste navegador (formato ou codec).`:''}</p><button class="p" data-r="reset">Zerar vistos e recomeçar</button><button data-r="pick">Escolher outra pasta</button></div>`;
+  const html=`<div class="rv-msg"><h2>${queue.length?'Você viu tudo':'Nada inédito por aqui'}</h2><p>Não há mais vídeos novos em <b>${esc(dirName)}</b>.${bad?` ${bad} não puderam ser abertos neste navegador (formato ou codec).`:''}</p><button class="p" data-r="reset">Zerar vistos e recomeçar</button></div>`;
   if(endSlide.dataset.h!==html){endSlide.innerHTML=html;endSlide.dataset.h=html}}
  else{endSlide?.remove();endSlide=null}
  place();
  let text='';
- if(error)text=`<h2>MedReels</h2><p>${esc(error)}</p><button class="p" data-r="pick">Escolher pasta</button>`;
- else if(locked)text=`<h2>MedReels</h2><p>O navegador precisa da sua permissão para reabrir a pasta <b>${esc(dirName)}</b>.</p><button class="p" data-r="allow">Continuar assistindo</button><button data-r="pick">Escolher outra pasta</button>`;
- else if(!total&&!scanning)text=`<h2>MedReels</h2><p>${dirName?`Nenhum vídeo encontrado em <b>${esc(dirName)}</b>.`:'Escolha uma pasta com seus vídeos. Eles aparecem em ordem sorteada, sem repetir, e não saem do seu aparelho.'}</p><button class="p" data-r="pick">Escolher pasta</button><button data-r="dropbox">Usar Dropbox</button>`;
+ const connectBtn='<button class="p" data-r="dropbox">Tentar de novo</button>';
+ if(error)text=`<h2>MedReels</h2><p>${esc(error)}</p>${connectBtn}`;
+ else if(!ready)text='<h2>MedReels</h2><p>Carregando…</p>';
+ else if(!dbx)text=DBX_REFRESH?`<h2>MedReels</h2>${connectBtn}`:'<h2>MedReels</h2><p>Os vídeos ainda não foram configurados.</p>';
+ else if(!total&&!scanning)text='<h2>MedReels</h2><p>Nenhum vídeo encontrado no seu Dropbox.</p>'+connectBtn;
  else if(!queue.length&&!endSlide)text=`<h2>MedReels</h2><p>Sorteando vídeos…</p>`;
  msg.hidden=!text;if(msg.dataset.h!==text){msg.innerHTML=text;msg.dataset.h=text}
  const e=queue[idx];
@@ -1987,11 +1983,11 @@ async function reset(){if(!await ask('Zerar o histórico? Todos os vídeos volta
  if(dbx?.on)dbxScan();else if(dir)scan();else{const files=[...new Set([...queue.map(e=>e.it),...pool])];if(input.files.length)useFiles(input.files);else{clear();pool=files;total=files.length;fill()}}}
 
 /* carrega os primeiros vídeos ainda na abertura do app, para a aba já estar pronta */
-async function boot(){booted=true;await finishLogin();dbx=await get('reelsDbx')||null;const s=await get('reelsSeen'),h=await get('reelsDir');
+async function boot(){booted=true;const s=await get('reelsSeen');
  if(s){seen=new Set(s.ids);seenQuick=new Set(s.quick)}
- if(dbx?.on)return dbxScan();
- if(h){dir=h;dirName=h.name;try{locked=await h.queryPermission({mode:'read'})!=='granted'}catch{locked=true}}
- if(dir&&!locked)scan();else render()}
+ ready=true;
+ if(DBX_REFRESH)return connect();
+ render()}
 
 /* ----- gestos, teclado e botões ----- */
 let start_=null,tapTimer=0;
@@ -2035,9 +2031,9 @@ function fit(){const r=$('#nav').getBoundingClientRect(),bottom=r.width>innerWid
 addEventListener('resize',()=>{if(shown){fit();place();queue.forEach(x=>shape(x.v))}});
 
 const baseDraw=draw;
-draw=function(){baseDraw();if(!booted&&db)boot();
- const was=shown;shown=view==='reels';root.hidden=!shown;document.body.style.overflow=shown?'hidden':'';
- if(shown){fit();queue.forEach(x=>shape(x.v));if(!was){paused=false;render();fill()}else play()}else if(was){pauseIcon.hidden=true;queue.forEach(e=>e.v?.pause())}};
+draw=function(){baseDraw();const was=shown;shown=view==='reels';root.hidden=!shown;document.body.style.overflow=shown?'hidden':'';
+ if(shown){fit();queue.forEach(x=>shape(x.v));if(!was){paused=false;render();fill()}else play()}else if(was){pauseIcon.hidden=true;queue.forEach(e=>e.v?.pause())}
+ if(!booted&&db)boot()};
 const baseWipe=A.wipe;
 A.wipe=async()=>{const before=S;await baseWipe();if(S!==before){clear();dir=null;dirName='';locked=false;seen.clear();seenQuick.clear();input.value='';liked.clear();saved.clear();notes={};try{['reelsLiked','reelsSaved','reelsNotes'].forEach(k=>localStorage.removeItem(k))}catch{}
  dbx=null;token='';tokenUntil=0;
