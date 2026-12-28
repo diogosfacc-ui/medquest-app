@@ -1876,10 +1876,17 @@ function useFiles(list){clear();dir=null;const files=[...list].filter(f=>VIDEO.t
  dirName=list[0]?.webkitRelativePath?.split('/')[0]||'Vídeos escolhidos';
  pool=files.map(f=>({f,name:f.name,path:f.webkitRelativePath||f.name}));total=pool.length;render();fill()}
 
+/* escolhe primeiro a conta (pasta) e depois o vídeo; MESMA é a chance de repetir a conta do vídeo anterior */
+const MESMA=.1;
+function sortear(){const contas=new Map();pool.forEach((it,i)=>{const l=contas.get(it.chave);l?l.push(i):contas.set(it.chave,[i])});
+ const ultima=queue[queue.length-1]?.it.chave,mesma=contas.get(ultima);contas.delete(ultima);
+ const outras=[...contas.values()],l=mesma&&(!outras.length||Math.random()<MESMA)?mesma:outras[Math.random()*outras.length|0];
+ return l[Math.random()*l.length|0]}
+
 /* sorteia (roleta) até haver AHEAD vídeos prontos depois do atual */
 async function fill(){if(filling)return;filling=true;const g=gen;
  try{while(g===gen&&pool.length&&queue.length<=idx+AHEAD){
-  const i=Math.random()*pool.length|0,it=pool[i];pool[i]=pool[pool.length-1];pool.pop();
+  const i=sortear(),it=pool[i];pool[i]=pool[pool.length-1];pool.pop();
   if(it.dbx){const id='dbx-'+it.hash;if(seen.has(id)||queue.some(e=>e.id===id))continue;
    try{const link=await tempLink(it);if(g!==gen)return;queue.push({it,id,quick:id,link,at:Date.now()});if(fotos[it.chave])carregaFoto(fotos[it.chave]);render()}catch{bad++}continue}
   try{const file=it.f||await it.h.getFile(),quick=it.path+'|'+file.size+'|'+file.lastModified;
@@ -1905,6 +1912,8 @@ function connect(){if(!DBX_REFRESH)return render();
  dbx={key:'miya1dl18bfo2uv',folder:'',refresh:DBX_REFRESH,on:true};token='';tokenUntil=0;return dbxScan()}
 
 let fotos={};
+/* nomes aceitos para a foto de perfil, em ordem de preferência */
+const FOTOS=['profile.png','profile.jpg','perfil.png'];
 /* foto de perfil da pasta; o link temporário do Dropbox vale 4 h */
 function foto(it){const el=q_('.rv-info span'),f=fotos[it.chave],letra=(it.pasta||'medreels')[0].toUpperCase();
  const key=it.chave+'|'+(f?.path||'');if(el.dataset.k===key)return;el.dataset.k=key;el.textContent=letra;
@@ -1920,7 +1929,7 @@ async function dbxScan(){falha='';clear();const g=gen;dir=null;locked=false;dirN
    for(;;){if(g!==gen)return;
     for(const f of r.entries){
      if(f['.tag']==='folder')pastas.push({path:f.path_lower,nome:f.name});
-     else if(f.name.toLowerCase()==='perfil.png')fotos[p.path]={path:f.id};
+     else if(FOTOS.includes(f.name.toLowerCase())){const n=FOTOS.indexOf(f.name.toLowerCase());if(!fotos[p.path]||n<fotos[p.path].n)fotos[p.path]={path:f.id,n}}
      else if(VIDEO.test(f.name)){pool.push({dbx:f.id,hash:f.content_hash,name:f.name,path:f.path_display.slice(1),pasta:p.nome,chave:p.path});total++}}
     if(!r.has_more)break;r=await api('list_folder/continue',{cursor:r.cursor})}};
   while(pastas.length){await Promise.all(pastas.splice(0,6).map(ler));if(g!==gen)return;fill()}}
