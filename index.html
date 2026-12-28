@@ -1892,24 +1892,24 @@ async function fill(){if(filling)return;filling=true;const g=gen;
 
 /* ----- Dropbox: login PKCE (sem App secret), lista da pasta e links temporários ----- */
 /* COLE O REFRESH TOKEN ENTRE AS ASPAS. Atenção: quem abrir o código do site consegue copiá-lo. */
-const DBX_REFRESH='TfmEMrq3VQwAAAAAAAAALsixpvPT2Oci7dpRKFpmDKo';
-let dbx=null,token='',tokenUntil=0,ready=false;
+const DBX_REFRESH='';
+let dbx=null,token='',tokenUntil=0,ready=false,falha='';
 const redirect=()=>location.origin+location.pathname;
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-async function oauth(params){const r=await fetch('https://api.dropboxapi.com/oauth2/token',{method:'POST',body:new URLSearchParams(params)});if(!r.ok)throw new Error('login');return r.json()}
+async function oauth(params){const r=await fetch('https://api.dropboxapi.com/oauth2/token',{method:'POST',body:new URLSearchParams(params)});if(!r.ok){const t=await r.text();throw new Error('login '+r.status+': '+t.slice(0,200))}return r.json()}
 async function api(route,body){if(Date.now()>tokenUntil){const t=await oauth({grant_type:'refresh_token',refresh_token:dbx.refresh,client_id:dbx.key});token=t.access_token;tokenUntil=Date.now()+(t.expires_in-60)*1000}
- const r=await fetch('https://api.dropboxapi.com/2/files/'+route,{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw new Error(r.status===409?'pasta':'api');return r.json()}
+ const r=await fetch('https://api.dropboxapi.com/2/files/'+route,{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok){const t=await r.text();throw new Error(r.status===409?'pasta':route+' '+r.status+': '+t.slice(0,200))}return r.json()}
 const tempLink=async it=>(await api('get_temporary_link',{path:it.dbx})).link;
 /* o acesso vem só do token acima: o visitante nunca é enviado ao Dropbox */
 function connect(){if(!DBX_REFRESH)return render();
  dbx={key:'miya1dl18bfo2uv',folder:'',refresh:DBX_REFRESH,on:true};token='';tokenUntil=0;return dbxScan()}
 
-async function dbxScan(){clear();const g=gen;dir=null;locked=false;dirName='Dropbox'+dbx.folder;scanning=true;render();
+async function dbxScan(){falha='';clear();const g=gen;dir=null;locked=false;dirName='Dropbox'+dbx.folder;scanning=true;render();
  try{let r=await api('list_folder',{path:dbx.folder,recursive:true});
   for(;;){if(g!==gen)return;
    for(const f of r.entries)if(f['.tag']==='file'&&VIDEO.test(f.name)){pool.push({dbx:f.id,hash:f.content_hash,name:f.name,path:f.path_display.slice(dbx.folder.length+1)});total++}
    if(!r.has_more)break;r=await api('list_folder/continue',{cursor:r.cursor})}}
- catch(e){if(g!==gen)return;scanning=false;return render(e.message==='pasta'?'Pasta não encontrada no Dropbox. Confira o nome.':'Não foi possível acessar o Dropbox. Confira a internet e tente de novo.')}
+ catch(e){if(g!==gen)return;scanning=false;return render(falha=e.message==='pasta'?'Pasta não encontrada no Dropbox. Confira o nome.':'Não foi possível acessar o Dropbox. Detalhe: '+e.message)}
  scanning=false;await fill();render()}
 function dbxOff(){if(dbx){dbx.on=false;put(dbx,'reelsDbx')}}
 
@@ -1930,7 +1930,7 @@ const done=()=>!scanning&&!filling&&!pool.length;
 function place(dy=0){queue.forEach((e,i)=>{if(e.el)e.el.style.transform=`translateY(calc(${(i-idx)*100}% + ${dy}px))`});
  if(endSlide)endSlide.style.transform=`translateY(calc(${(queue.length-idx)*100}% + ${dy}px))`}
 
-function render(error){
+function render(error=falha){
  queue.forEach((e,i)=>{if(i>=idx-BEHIND&&i<=idx+AHEAD){if(!e.el)make(e)}else drop(e)});
  /* cartão de fim, quando não resta vídeo inédito */
  if(total&&done()){if(!endSlide||!endSlide.isConnected){endSlide=document.createElement('div');endSlide.className='rv-slide';stage.append(endSlide)}
