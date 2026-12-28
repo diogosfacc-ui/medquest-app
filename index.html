@@ -1892,7 +1892,7 @@ async function fill(){if(filling)return;filling=true;const g=gen;
 
 /* ----- Dropbox: login PKCE (sem App secret), lista da pasta e links temporários ----- */
 /* COLE O REFRESH TOKEN ENTRE AS ASPAS. Atenção: quem abrir o código do site consegue copiá-lo. */
-const DBX_REFRESH='';
+const DBX_REFRESH='U-qR-kio3j8AAAAAAAAAAQpNhyQ63fO2vB8mxj57BCrEV3JczrSE1T4LsfYyyDub';
 let dbx=null,token='',tokenUntil=0,ready=false,falha='';
 const redirect=()=>location.origin+location.pathname;
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
