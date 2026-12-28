@@ -1767,7 +1767,7 @@ if(db)draw()}
 #reels [aria-pressed="true"] svg{fill:#ff3040;stroke:#ff3040}
 #reels .rv-info{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:48px 64px 24px 14px;background:linear-gradient(transparent,#0009);pointer-events:none}
 #reels .rv-info span{flex:none;width:34px;height:34px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font-weight:700;border:2px solid #fff}
-#reels .rv-info div{min-width:0}#reels .rv-info b,#reels .rv-info small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#reels .rv-info span{overflow:hidden}#reels .rv-info img{width:100%;height:100%;object-fit:cover}#reels .rv-info div{min-width:0}#reels .rv-info b,#reels .rv-info small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #reels .rv-bar{position:absolute;left:0;right:0;bottom:0;height:18px;display:flex;align-items:flex-end;cursor:pointer;touch-action:none}
 #reels .rv-bar div{width:100%;height:2px;background:#fff4}
 #reels .rv-bar i{display:block;height:100%;background:#fff;transform-origin:left;transform:scaleX(0)}
@@ -1823,7 +1823,7 @@ V.reels=()=>'';
 const root=document.createElement('div');root.id='reels';root.hidden=true;
 root.innerHTML=`<div class="rv-frame"><div class="rv-stage" aria-label="Vídeo. Deslize para o próximo; toque para pausar; dois toques para curtir."></div>
 <div class="rv-pause" hidden>${ic(ICON.play)}</div><div class="rv-burst">${ic(ICON.heart)}</div>
-<div class="rv-info"><span>M</span><div><b>medreels</b><small></small></div></div>
+<div class="rv-info"><span>M</span><div><b>medreels</b></div></div>
 <div class="rv-bar"><div><i></i></div></div>
 <div class="rv-msg" hidden></div>
 <div class="rv-top"><b>Reels</b><button data-r="mute"></button></div>
@@ -1892,7 +1892,7 @@ async function fill(){if(filling)return;filling=true;const g=gen;
 
 /* ----- Dropbox: login PKCE (sem App secret), lista da pasta e links temporários ----- */
 /* COLE O REFRESH TOKEN ENTRE AS ASPAS. Atenção: quem abrir o código do site consegue copiá-lo. */
-const DBX_REFRESH='iGYrWvixVYcAAAAAAAAAAegmufAtr0cx6ILtP2xhA8bh2fXjImu01waQ9Jhu8xy9';
+const DBX_REFRESH='';
 let dbx=null,token='',tokenUntil=0,ready=false,falha='';
 const redirect=()=>location.origin+location.pathname;
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
@@ -1904,11 +1904,25 @@ const tempLink=async it=>(await api('get_temporary_link',{path:it.dbx})).link;
 function connect(){if(!DBX_REFRESH)return render();
  dbx={key:'miya1dl18bfo2uv',folder:'',refresh:DBX_REFRESH,on:true};token='';tokenUntil=0;return dbxScan()}
 
+let fotos={};
+/* foto de perfil da pasta; o link temporário do Dropbox vale 4 h */
+function foto(it){const el=q_('.rv-info span'),f=fotos[it.chave],letra=(it.pasta||'medreels')[0].toUpperCase();
+ const key=it.chave+'|'+(f?.path||'')+'|'+(f?.url||'');if(el.dataset.k===key)return;el.dataset.k=key;el.textContent=letra;
+ if(!f)return;
+ if(f.url&&Date.now()-f.at<12e6){const img=new Image();img.alt='';img.onload=()=>{if(el.dataset.k===key)el.replaceChildren(img)};img.src=f.url;return}
+ f.pedido??=tempLink({dbx:f.path}).then(u=>{f.url=u;f.at=Date.now()}).catch(()=>{}).finally(()=>f.pedido=null);
+ f.pedido.then(()=>{if(f.url&&queue[idx]?.it===it)foto(it)})}
 async function dbxScan(){falha='';clear();const g=gen;dir=null;locked=false;dirName='Dropbox'+dbx.folder;scanning=true;render();
- try{let r=await api('list_folder',{path:dbx.folder,recursive:true});
-  for(;;){if(g!==gen)return;
-   for(const f of r.entries)if(f['.tag']==='file'&&VIDEO.test(f.name)){pool.push({dbx:f.id,hash:f.content_hash,name:f.name,path:f.path_display.slice(dbx.folder.length+1)});total++}
-   if(!r.has_more)break;r=await api('list_folder/continue',{cursor:r.cursor})}}
+ try{fotos={};
+  /* entra em cada pasta, uma a uma, guardando os vídeos e o perfil.png de cada uma */
+  const pastas=[{path:dbx.folder,nome:''}];
+  while(pastas.length){const p=pastas.shift();let r=await api('list_folder',{path:p.path});
+   for(;;){if(g!==gen)return;
+    for(const f of r.entries){
+     if(f['.tag']==='folder')pastas.push({path:f.path_lower,nome:f.name});
+     else if(f.name.toLowerCase()==='perfil.png')fotos[p.path]={path:f.id};
+     else if(VIDEO.test(f.name)){pool.push({dbx:f.id,hash:f.content_hash,name:f.name,path:f.path_display.slice(1),pasta:p.nome,chave:p.path});total++}}
+    if(!r.has_more)break;r=await api('list_folder/continue',{cursor:r.cursor})}}}
  catch(e){if(g!==gen)return;scanning=false;return render(falha=e.message==='pasta'?'Pasta não encontrada no Dropbox. Confira o nome.':'Não foi possível acessar o Dropbox. Detalhe: '+e.message)}
  scanning=false;await fill();render()}
 function dbxOff(){if(dbx){dbx.on=false;put(dbx,'reelsDbx')}}
@@ -1947,7 +1961,7 @@ function render(error=falha){
  else if(!queue.length&&!endSlide)text=`<h2>MedReels</h2><p>Sorteando vídeos…</p>`;
  msg.hidden=!text;if(msg.dataset.h!==text){msg.innerHTML=text;msg.dataset.h=text}
  const e=queue[idx];
- q_('.rv-info small').textContent=e?(e.it.path.split('/').slice(e.it.f?1:0,-1).join(' / ')||dirName):'';
+ q_('.rv-info b').textContent=e?.it.pasta||'medreels';if(e)foto(e.it);
  sync();if(!e)q_('.rv-sheet').hidden=true;
  q_('.rv-arrows').hidden=!!text||!total;
  for(const s of['.rv-info','.rv-bar','[data-r="mute"]'])q_(s).hidden=!e;
