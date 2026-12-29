@@ -2180,7 +2180,7 @@ const items=()=>[...all().filter(q=>S.fav[q.k]).sort((a,b)=>String(S.fav[b.k]).l
 const color=k=>{let n=0;for(const c of k)n=n*31+c.charCodeAt(0)>>>0;return`color-mix(in srgb,var(--acc) ${[100,80,65,50,35][n%5]}%,${['#000','#14213d','#2b0f3a'][(n>>>3)%3]})`};
 const tile=(x,attr='',tag='button')=>x.q?`<${tag} class="t" ${attr} style="background:${color(x.k)}"><span>${esc(x.q.stem)}</span></${tag}>`
  :`<${tag} class="t" ${attr} aria-label="Reel de ${esc(Reels.meta[x.id]?.pasta||'medreels')}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8.5h18M8.5 3l3 5.5M14 3l3 5.5M10 12v5.5l5-2.75z"/></svg><video muted playsinline preload="metadata" data-th="${esc(x.id)}"></video></${tag}>`;
-const cover=(id,name,list)=>`<button data-a="col" data-v="${id}">${list.slice(0,list.length<4?1:4).map(x=>tile(x,'','span')).join('')}<b>${esc(name)}<small>${list.length} ${list.length===1?'item':'itens'}</small></b></button>`;
+const cover=(id,name,list)=>`<button data-a="col" data-v="${id}">${list.slice(0,list.length<4?1:4).map(x=>tile(x,'','span')).join('')}<b>${esc(name)}</b></button>`;
 V.fav=()=>{const its=items(),c=cols().find(c=>c.id===col),head=(t,back,right)=>`<div class="svh"><button class="ln" ${back} aria-label="Voltar">‹</button><h1>${t}</h1>${right}</div>`;
  if(col===null)return head('Salvos','data-a="back"','<button class="ln" data-a="newcol">+ Nova coleção</button>')+`<div class="cg">${cover('all','Todos os posts',its)}${cols().map(c=>cover(c.id,c.name,its.filter(x=>c.items.includes(x.k)))).join('')}</div>`+(its.length?'':'<p class="mut">Toque no marcador de uma questão ou de um reel para salvar.</p>');
  const list=c?its.filter(x=>c.items.includes(x.k)):its;
@@ -2198,9 +2198,9 @@ const warm=()=>{if(warming)return;warming=1;(window.requestIdleCallback||setTime
 setTimeout(warm,1500);setTimeout(warm,5000);
 const close=()=>{ov.hidden=true;ov.innerHTML='';pick=null};
 const modal=(title,body,back)=>{ov.hidden=false;ov.innerHTML=`<div class="md" role="dialog" aria-modal="true" aria-label="${title}"><header>${back?'<button data-n="back" aria-label="Voltar">‹</button>':'<button data-n="x" aria-label="Fechar">✕</button>'}<b>${title}</b>${back?'<button data-n="x" aria-label="Fechar">✕</button>':'<span></span>'}</header>${body}</div>`;hydrate(ov)};
-const step1=()=>modal('Nova coleção',`<p>Dê um nome e depois escolha os itens salvos.</p><input maxlength="300" placeholder="Nome da coleção" aria-label="Nome da coleção" autocomplete="off" value="${esc(pick.name)}"><small>${pick.name.length}/300</small><button class="ln" data-n="next" ${pick.name.trim()?'':'disabled'}>Avançar</button>`);
+const step1=()=>modal('Nova coleção',`<p>Dê um nome e depois escolha os itens salvos.</p><input maxlength="300" placeholder="Nome da coleção" aria-label="Nome da coleção" autocomplete="off" value="${esc(pick.name)}"><button class="ln" data-n="next" ${pick.name.trim()?'':'disabled'}>Avançar</button>`);
 const step2=()=>modal('Adicionar de Salvos',`<div class="tg">${items().map(x=>tile(x,`data-n="sel" data-k="${esc(x.k)}" aria-pressed="${pick.sel.has(x.k)}"`)).join('')}</div><button class="ln" data-n="done">Concluído</button>`,!pick.id);
-ov.oninput=e=>{pick.name=e.target.value;ov.querySelector('small').textContent=pick.name.length+'/300';ov.querySelector('[data-n=next]').disabled=!pick.name.trim()};
+ov.oninput=e=>{pick.name=e.target.value;ov.querySelector('[data-n=next]').disabled=!pick.name.trim()};
 ov.onclick=e=>{const b=e.target.closest('[data-n]'),n=b?.dataset.n;if(e.target===ov||n==='x')return close();if(!n)return;
  if(n==='next')step2();else if(n==='back')step1();
  else if(n==='sel'){const k=b.dataset.k;pick.sel.has(k)?pick.sel.delete(k):pick.sel.add(k);b.setAttribute('aria-pressed',pick.sel.has(k))}
@@ -2246,19 +2246,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a],[data-r
  })},true);
 </script>
 <style>
-body[data-view=fav] #app{max-width:1400px}
-/* capa de Salvos */
-.svh{margin-bottom:22px}.svh h1{font-size:1.55rem}
-.svh .ln[data-a=back]{width:40px;height:40px;padding:0;border-radius:50%;font-size:1.6rem;line-height:1}
-.svh .ln[data-a=newcol]{border-radius:999px;padding:9px 18px;font-weight:650;background:var(--acc);border-color:var(--acc);color:#fff}
-body[data-view=fav] #app>.cg{grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;margin:0;max-width:1000px;margin-inline:auto}
-body[data-view=fav] #app .cg>button{aspect-ratio:1;border-radius:16px!important;gap:2px;grid-auto-rows:calc(50% - 1px)}
-.cg>button>.t:only-of-type{grid-area:1/1/3/3}
-.cg>button:not(:has(.t))::before{content:'Coleção vazia';grid-area:1/1/3/3;place-self:center;color:var(--mut);font-size:.85rem}
-#app .cg b{padding:48px 16px 14px;font-size:1rem;line-height:1.3;background:linear-gradient(transparent,#000d)}
-.cg:not(:has(.x)) b small{display:block;font-size:.76rem;font-weight:500;opacity:.8}
-.cg>button:not(:has(.t)) b{color:var(--ink);background:none}
-.cg>button{transition:scale .2s,filter .2s}.cg>button:hover{filter:brightness(1.1)}
+body[data-view=fav] #app:has(>.tg){max-width:1400px}
 /* pasta aberta: grade no formato do Explorar do Instagram */
 body[data-view=fav] #app>.tg{grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin:0;border-radius:6px}
 body[data-view=fav] #app>.tg>.t{aspect-ratio:3/4;padding:16px;font-size:.9rem;border:0}
@@ -2270,16 +2258,12 @@ body[data-view=fav] #app>.tg>.t{aspect-ratio:3/4;padding:16px;font-size:.9rem;bo
 .md>header{padding:12px}.md>header b{font-size:1.05rem}
 .md:has(input){width:min(420px,100%)}
 .md>p{margin:22px 20px 0;color:var(--mut);font-size:.9rem;text-align:center}
-.md input{margin:14px 20px 6px;padding:14px 16px}.md small{margin:0 20px 18px;text-align:right;font-size:.75rem}
+.md input{margin:14px 20px 18px;padding:14px 16px}
 .md:has(input)>.ln,.md:has(.tg)>.ln{margin:0 20px 20px;padding:13px;border:0;border-radius:12px;background:var(--acc);color:#fff;font-weight:700}
 .md:has(.tg){width:min(720px,100%)}.md:has(.tg)>.ln{margin:14px 20px 18px}
 @media(max-width:700px){
- body[data-view=fav] #app>.cg{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
  body[data-view=fav] #app>.tg{grid-template-columns:repeat(3,minmax(0,1fr));margin:0 -6px}
  body[data-view=fav] #app>.tg>.t{padding:7px;font-size:.72rem}
 }
 </style>
-<style>#app .cg>button:not(:has(.t)) b{color:var(--ink);background:none}
-#app>.svh{max-width:1000px;margin-inline:auto}#app>.svh~p{max-width:1000px;margin-inline:auto}
-#app>.svh .ln[data-a=newcol]{border-radius:999px}</style>
 </body></html>
