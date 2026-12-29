@@ -755,13 +755,17 @@ nav button svg{width:24px!important;height:24px!important}
 body[data-view=fav] .back{display:none!important}
 .svh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}.svh h1{margin:0;font-size:1.3rem;flex:1}
 .ln{background:none;border:0;color:var(--acc);font-weight:700;padding:8px}
-.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.cg,.tg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+body[data-view=fav] #app{max-width:1170px}
 .cg>button{position:relative;aspect-ratio:1;padding:0;border:0;border-radius:10px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:50%;background:var(--in)}
 .cg>button>.t:only-of-type{grid-area:1/1/3/3}
 .cg b{position:absolute;inset:auto 0 0;padding:28px 10px 10px;text-align:left;color:#fff;background:linear-gradient(transparent,#000b)}
-.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
-.t{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:4/5;min-width:0;min-height:0;overflow:hidden;padding:8px;border:0;border-radius:0;color:#fff;background:#262626;font-size:clamp(.9rem,3.6vw,1.25rem);font-weight:800;line-height:1.2;overflow-wrap:anywhere}
-.cg .t{aspect-ratio:auto;font-size:.8rem}
+.t{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:4/5;min-width:0;min-height:0;overflow:hidden;padding:8px;border:0;border-radius:0;color:#fff;background:#262626;font-size:.95rem;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.t>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:12;overflow:hidden}
+.t>svg{position:absolute;top:7px;right:7px;width:20px;height:20px;z-index:1;fill:none;stroke:#fff;stroke-width:2;stroke-linejoin:round;filter:drop-shadow(0 1px 2px #000a)}
+.cg>button>.t{aspect-ratio:auto}
+.cg .t{padding:10px;font-size:.72rem}
+.cg .t>span{-webkit-line-clamp:9}
 .t video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .t[aria-pressed=true]::after{content:'✓';position:absolute;right:6px;bottom:6px;width:24px;height:24px;border-radius:50%;background:var(--acc);border:2px solid #fff;font-size:.85rem;line-height:20px}
 #ov{position:fixed;inset:0;z-index:30;background:#000a;display:flex;align-items:center;justify-content:center;padding:12px}#ov[hidden]{display:none}
@@ -770,8 +774,7 @@ body[data-view=fav] .back{display:none!important}
 .md header button{background:none;border:0;font-size:1.5rem;padding:0;color:var(--ink)}
 .md input{margin:16px 16px 4px;padding:16px;border-radius:12px}.md small{margin:0 16px 14px;color:var(--mut)}
 .md>.ln{border-top:1px solid var(--line);border-radius:0;padding:14px}.ln:disabled{opacity:.4}
-.md .tg{overflow:auto;min-height:220px;align-content:start}.md .t{aspect-ratio:1;font-size:.85rem}
-.md>video{width:100%;min-height:0;max-height:75dvh;background:#000}
+.md .tg{gap:2px;overflow:auto;min-height:220px;align-content:start}.md .t{aspect-ratio:1;font-size:.72rem;padding:6px}.md .t>span{-webkit-line-clamp:6}
 @media(max-width:700px){
 html body nav{inset:auto 0 0 0!important;width:100%!important;margin:0;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;padding:4px 0 env(safe-area-inset-bottom)!important;gap:0}
 nav button span,nav .more{display:none!important}nav button::after{content:none!important}
@@ -780,7 +783,15 @@ nav button span,nav .more{display:none!important}nav button::after{content:none!
 #top button{background:none;border:0;padding:6px;color:var(--ink)}#top button svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 main{padding-top:calc(70px + env(safe-area-inset-top))!important}
 .focus #top,body[data-view=reels] #top{display:none}.focus main{padding-top:calc(12px + env(safe-area-inset-top))!important}
-.cg{grid-template-columns:1fr 1fr}
+.cg,.tg{gap:2px}
+body[data-view=fav] #app>.cg,body[data-view=fav] #app>.tg{margin:0 -14px}
+.cg>button{aspect-ratio:3/4}
+#app .cg>button,#app .tg>.t{border-radius:0!important}
+#app>.tg .t{aspect-ratio:3/4;padding:7px;font-size:.72rem}
+#app>.tg .t>span{-webkit-line-clamp:10}
+.cg .t{padding:4px;font-size:.55rem}
+.cg .t>span{-webkit-line-clamp:6}
+.cg b{padding:20px 6px 6px;font-size:.82rem;overflow-wrap:anywhere}
 }
 </style></head><body><nav id="nav"></nav><main><div id="app">Carregando…</div></main><div id="toast" role="status"></div><dialog id="dlg"></dialog>
 <script id="parser">
@@ -1797,7 +1808,7 @@ if(db)draw()}
 #reels .rv-frame{position:absolute;inset:0;overflow:hidden;background:#000}
 #reels video.fill{object-fit:cover}
 #reels .rv-top{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 8px 28px 16px;background:linear-gradient(#0008,transparent);pointer-events:none}
-#reels .rv-top b{font-size:1.35rem}
+#reels .rv-top b{font-size:1.35rem;margin-right:auto;padding-left:6px}
 #reels .rv-top button,#reels .rv-side button{background:none;padding:0;width:44px;min-height:44px;display:grid;justify-items:center;align-content:center;pointer-events:auto;filter:drop-shadow(0 1px 3px #000a)}
 #reels .rv-side{position:absolute;right:6px;bottom:24px;display:flex;flex-direction:column;gap:14px}
 #reels svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -1863,7 +1874,7 @@ root.innerHTML=`<div class="rv-frame"><div class="rv-stage" aria-label="Vídeo. 
 <div class="rv-info"><span>M</span><div><b>medreels</b></div></div>
 <div class="rv-bar"><div><i></i></div></div>
 <div class="rv-msg" hidden></div>
-<div class="rv-top"><b>Reels</b><button data-r="mute"></button></div>
+<div class="rv-top"><button data-r="back" aria-label="Voltar aos salvos" hidden>${ic('<path d="m15 5-7 7 7 7"/>')}</button><b>Reels</b><button data-r="mute"></button></div>
 <div class="rv-sheet" hidden><header><b>Comentários</b><button data-r="close" aria-label="Fechar">✕</button></header><div class="rv-list"></div><div class="rv-write"><input maxlength="500" placeholder="Adicione um comentário…" aria-label="Comentário"><button class="p" data-r="post">Publicar</button></div></div></div>
 <div class="rv-side"><button data-r="like" aria-label="Curtir">${ic(ICON.heart)}<small></small></button><button data-r="comment" aria-label="Comentar">${ic(ICON.comment)}<small></small></button><button data-r="save" aria-label="Salvar">${ic(ICON.save)}</button><div class="rv-more"><button data-r="menu" aria-label="Mais opções">${ic(ICON.more)}</button><div class="rv-menu" hidden><button data-r="reset">Zerar vistos</button><button data-r="fotos">Diagnóstico das fotos</button></div></div></div>
 <div class="rv-arrows"><button data-r="prev" aria-label="Vídeo anterior">${ic(ICON.up)}</button><button data-r="next" aria-label="Próximo vídeo">${ic(ICON.down)}</button></div>
@@ -1873,6 +1884,8 @@ const q_=s=>root.querySelector(s),stage=q_('.rv-stage'),msg=q_('.rv-msg'),bar=q_
 
 let dir=null,dirName='',seen=new Set(),seenQuick=new Set(),booted=false,shown=false;
 let pool=[],queue=[],idx=0,total=0,bad=0,gen=0,scanning=false,filling=false,paused=false,locked=false;
+/* quando aberto a partir dos Salvos, guarda o feed sorteado para devolvê-lo depois */
+let feed=null;
 let muted=false;try{muted=localStorage.getItem('reelsMuted')==='1'}catch{}
 
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}},keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
@@ -1903,7 +1916,7 @@ async function fingerprint(file){const N=32768,parts=[file.slice(0,N)];if(file.s
 /* ----- leitura da pasta ----- */
 async function*walk(d,path=''){for await(const h of d.values()){if(h.name.startsWith('.'))continue;
  if(h.kind==='directory')yield*walk(h,path+h.name+'/');else if(VIDEO.test(h.name))yield{h,name:h.name,path:path+h.name}}}
-function clear(){gen++;queue.forEach(drop);queue=[];pool=[];idx=0;total=0;bad=0;scanning=false;filling=false;paused=false;stage.textContent=''}
+function clear(){leave();gen++;queue.forEach(drop);queue=[];pool=[];idx=0;total=0;bad=0;scanning=false;filling=false;paused=false;stage.textContent=''}
 async function scan(){clear();const g=gen;scanning=true;render();
  const early=setTimeout(()=>{if(g===gen)fill()},350); /* pastas enormes: começa antes de terminar a leitura */
  try{for await(const it of walk(dir)){if(g!==gen)return clearTimeout(early);pool.push(it);total++}}
@@ -1933,14 +1946,14 @@ function aprender(e){const k=e?.it.chave,dur=e?.v?.duration;if(!k||e.pontuado||!
  gosto[k]=Math.max(-6,Math.min(10,(gosto[k]||0)*.9+n));keep('reelsGosto',gosto)}
 
 /* sorteia (roleta) até haver AHEAD vídeos prontos depois do atual */
-async function fill(){if(filling)return;filling=true;const g=gen;
- try{while(g===gen&&pool.length&&queue.length<=idx+AHEAD){
+async function fill(){if(filling||feed)return;filling=true;const g=gen;
+ try{while(g===gen&&!feed&&pool.length&&queue.length<=idx+AHEAD){
   const i=sortear(),it=pool[i];pool[i]=pool[pool.length-1];pool.pop();
   if(it.dbx){const id='dbx-'+it.hash;if(seen.has(id)||queue.some(e=>e.id===id))continue;
-   try{const link=await tempLink(it);if(g!==gen)return;queue.push({it,id,quick:id,link,at:Date.now()});if(fotos[it.chave])carregaFoto(fotos[it.chave]);render()}catch{bad++}continue}
+   try{const link=await tempLink(it);if(g!==gen||feed)return;queue.push({it,id,quick:id,link,at:Date.now()});if(fotos[it.chave])carregaFoto(fotos[it.chave]);render()}catch{bad++}continue}
   try{const file=it.f||await it.h.getFile(),quick=it.path+'|'+file.size+'|'+file.lastModified;
    if(g!==gen)return;if(seenQuick.has(quick))continue;
-   const id=await fingerprint(file);if(g!==gen)return;
+   const id=await fingerprint(file);if(g!==gen||feed)return;
    if(seen.has(id)){seenQuick.add(quick);continue}
    if(queue.some(e=>e.id===id))continue;
    queue.push({it,file,id,quick});render()}catch{bad++}
@@ -1992,7 +2005,7 @@ async function dbxScan(){falha='';clear();const g=gen;dir=null;locked=false;dirN
    for(const s of subs)pastas.push({...s,dono:foto&&p.nome?p:p.dono});
    const info=relatorio[conta.path]??={nome:conta.nome||'medreels',videos:0,imagens:[]};
    info.videos+=videos.length;info.imagens.push(...imagens);
-   for(const f of videos){if(saved.has('dbx-'+f.content_hash))window.Reels.remember('dbx-'+f.content_hash,{dbx:f.id,pasta:conta.nome});pool.push({dbx:f.id,hash:f.content_hash,name:f.name,path:f.path_display.slice(1),pasta:conta.nome,chave:conta.path,data:Date.parse(f.server_modified)});total++}};
+   for(const f of videos){if(saved.has('dbx-'+f.content_hash))window.Reels.remember('dbx-'+f.content_hash,{dbx:f.id,pasta:conta.nome,chave:conta.path});pool.push({dbx:f.id,hash:f.content_hash,name:f.name,path:f.path_display.slice(1),pasta:conta.nome,chave:conta.path,data:Date.parse(f.server_modified)});total++}};
   while(pastas.length){await Promise.all(pastas.splice(0,6).map(ler));if(g!==gen)return;fill()}}
  catch(e){if(g!==gen)return;scanning=false;return render(falha=e.message==='pasta'?'Pasta não encontrada no Dropbox. Confira o nome.':'Não foi possível acessar o Dropbox. Detalhe: '+e.message)}
  scanning=false;await fill();render()}
@@ -2014,15 +2027,15 @@ function make(e){const s=document.createElement('div');s.className='rv-slide';co
 function drop(e){if(!e.el)return;e.v.onerror=e.v.onplaying=e.v.onloadedmetadata=null;e.v.pause();e.v.removeAttribute('src');e.v.load();if(!e.link)URL.revokeObjectURL(e.url);e.el.remove();e.el=e.v=e.url=null}
 function fail(e){const i=queue.indexOf(e);if(i<0)return;
  if(e.link&&Date.now()-e.at>12e6){e.at=Date.now();tempLink(e.it).then(l=>{if(!queue.includes(e))return;drop(e);e.link=l;render()}).catch(()=>{e.at=0;fail(e)});return}drop(e);queue.splice(i,1);bad++;if(i<idx)idx--;render();fill()}
-function mark(e){if(!shown||seen.has(e.id))return;seen.add(e.id);seenQuick.add(e.quick);saveSeen()}
+function mark(e){if(feed||!shown||seen.has(e.id))return;seen.add(e.id);seenQuick.add(e.quick);saveSeen()}
 
 let endSlide=null;
-const done=()=>!scanning&&!filling&&!pool.length;
+const done=()=>!feed&&!scanning&&!filling&&!pool.length;
 function place(dy=0){queue.forEach((e,i)=>{if(e.el)e.el.style.transform=`translateY(calc(${(i-idx)*100}% + ${dy}px))`});
  if(endSlide)endSlide.style.transform=`translateY(calc(${(queue.length-idx)*100}% + ${dy}px))`}
 
 function render(error=falha){
- queue.forEach((e,i)=>{if(i>=idx-BEHIND&&i<=idx+AHEAD){if(!e.el)make(e)}else drop(e)});
+ queue.forEach((e,i)=>{if(i>=idx-BEHIND&&i<=idx+AHEAD){if(!e.el)e.it.dbx&&!e.link?resolve(e):make(e)}else drop(e)});
  /* cartão de fim, quando não resta vídeo inédito */
  if(total&&done()){if(!endSlide||!endSlide.isConnected){endSlide=document.createElement('div');endSlide.className='rv-slide';stage.append(endSlide)}
   const html=`<div class="rv-msg"><h2>${queue.length?'Você viu tudo':'Nada inédito por aqui'}</h2><p>Não há mais vídeos novos em <b>${esc(dirName)}</b>.${bad?` ${bad} não puderam ser abertos neste navegador (formato ou codec).`:''}</p><button class="p" data-r="reset">Zerar vistos e recomeçar</button></div>`;
@@ -2031,7 +2044,8 @@ function render(error=falha){
  place();
  let text='';
  const connectBtn='<button class="p" data-r="dropbox">Tentar de novo</button>';
- if(error)text=`<h2>MedReels</h2><p>${esc(error)}</p>${connectBtn}`;
+ if(feed)text=queue.length?'':'<h2>Salvos</h2><p>Não foi possível abrir este vídeo.</p>';
+ else if(error)text=`<h2>MedReels</h2><p>${esc(error)}</p>${connectBtn}`;
  else if(!ready)text='<h2>MedReels</h2><p>Carregando…</p>';
  else if(!dbx)text=DBX_REFRESH?`<h2>MedReels</h2>${connectBtn}`:'<h2>MedReels</h2><p>Os vídeos ainda não foram configurados.</p>';
  else if(!total&&!scanning)text='<h2>MedReels</h2><p>Nenhum vídeo encontrado no seu Dropbox.</p>'+connectBtn;
@@ -2040,9 +2054,10 @@ function render(error=falha){
  const e=queue[idx];
  q_('.rv-info b').textContent=e?.it.pasta||'medreels';if(e)foto(e.it);
  sync();if(!e)q_('.rv-sheet').hidden=true;
- q_('.rv-arrows').hidden=!!text||!total;
+ q_('.rv-arrows').hidden=!!text||!queue.length;
  for(const s of['.rv-info','.rv-bar','[data-r="mute"]'])q_(s).hidden=!e;
- q_('.rv-side').hidden=!!text||!total;
+ q_('.rv-side').hidden=!!text||!queue.length;
+ q_('[data-r="back"]').hidden=!feed;q_('.rv-more').hidden=!!feed;q_('.rv-top b').textContent=feed?'Salvos':'Reels';
  q_('[data-r="prev"]').disabled=!idx;q_('[data-r="next"]').disabled=idx>=queue.length-(endSlide?0:1);
  const m=q_('[data-r="mute"]');if(m.dataset.m!==String(muted)){m.dataset.m=muted;m.innerHTML=ic(muted?ICON.mute:ICON.sound);m.setAttribute('aria-label',muted?'Ativar som':'Silenciar')}
  play()}
@@ -2058,7 +2073,7 @@ function play(){const e=queue[idx];
   muted=true;e.v.muted=true;e.v.play().catch(()=>{paused=true;pauseIcon.hidden=false});render()})}
 
 function go(d){q_('.rv-menu').hidden=q_('.rv-sheet').hidden=true;q_('.rv-write input').value='';clearTimeout(tapTimer);tapTimer=0;const n=idx+d,max=queue.length-(endSlide?0:1);if(n<0||n>max){place();return}
- const old=queue[idx],nxt=queue[n];aprender(old);if(old?.v)old.v.pause();
+ const old=queue[idx],nxt=queue[n];if(!feed)aprender(old);if(old?.v)old.v.pause();
  idx=n;paused=false;bar.style.transform='scaleX(0)';
  if(nxt?.v&&nxt.v.currentTime)nxt.v.currentTime=0;
  render();fill()}
@@ -2100,6 +2115,7 @@ root.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)ret
  menu.hidden=r!=='menu'||!menu.hidden;
  const sheet=q_('.rv-sheet');
  if(r==='like')like();else if(r==='save')toggle(saved,'reelsSaved');else if(r==='comment')sheet.hidden=!sheet.hidden;else if(r==='close')sheet.hidden=true;else if(r==='post')post();
+ else if(r==='back')history.back();
  else if(r==='dropbox')connect();
  else if(r==='fotos')diagnostico();
  else if(r==='del'){notes[queue[idx]?.id]?.splice(+b.dataset.i,1);keep('reelsNotes',notes);sync()}
@@ -2108,7 +2124,7 @@ root.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)ret
  else if(r==='mute'){muted=!muted;try{localStorage.setItem('reelsMuted',muted?'1':'0')}catch{}render()}
  b.blur()});
 document.addEventListener('keydown',e=>{if(!shown||$('#dlg').open||e.ctrlKey||e.metaKey||e.altKey||e.target.closest?.('button,input,select,textarea'))return;const k=e.key;
- if(k==='ArrowDown'||k==='PageDown')go(1);else if(k==='ArrowUp'||k==='PageUp')go(-1);else if(k===' '){paused=!paused;play()}else if(k.toLowerCase()==='m'){muted=!muted;render()}
+ if(k==='Escape'&&feed)history.back();else if(k==='ArrowDown'||k==='PageDown')go(1);else if(k==='ArrowUp'||k==='PageUp')go(-1);else if(k===' '){paused=!paused;play()}else if(k.toLowerCase()==='m'){muted=!muted;render()}
  else if(k==='ArrowRight'||k==='ArrowLeft'){const v=queue[idx]?.v;if(v)v.currentTime+=k==='ArrowRight'?5:-5}else return;e.preventDefault()});
 
 /* barra de progresso: acompanha e permite avançar */
@@ -2123,13 +2139,25 @@ function fit(){const r=$('#nav').getBoundingClientRect(),bottom=r.width>innerWid
 addEventListener('resize',()=>{if(shown){fit();place();queue.forEach(x=>shape(x.v))}});
 
 const baseDraw=draw;
-draw=function(){baseDraw();const was=shown;shown=view==='reels';root.hidden=!shown;document.body.style.overflow=shown?'hidden':'';
+draw=function(){if(feed&&view!=='fav')leave();baseDraw();const was=shown;shown=view==='reels'||!!feed;root.hidden=!shown;document.body.style.overflow=shown?'hidden':'';
  if(shown){fit();queue.forEach(x=>shape(x.v));if(!was){paused=false;render();fill()}else play()}else if(was){pauseIcon.hidden=true;queue.forEach(e=>e.v?.pause())}
  if(!booted&&db)boot()};
 const meta=load('reelsMeta',{}),links={};
-const remember=(id,it)=>{meta[id]={dbx:it.dbx,pasta:it.pasta||'medreels'};keep('reelsMeta',meta)};
+const remember=(id,it)=>{meta[id]={dbx:it.dbx,pasta:it.pasta||'medreels',chave:it.chave};keep('reelsMeta',meta)};
 root.addEventListener('click',e=>{const b=e.target.closest('[data-r="save"]'),x=queue[idx];if(b&&x&&!saved.has(x.id))remember(x.id,x.it)},true);
-window.Reels={saved,meta,remember,link:id=>links[id]??=meta[id]?.dbx&&dbx?tempLink(meta[id]).catch(()=>(delete links[id],'')):null,remove:id=>{saved.delete(id);keep('reelsSaved',[...saved]);sync()}};
+/* busca o link temporário só quando o vídeo salvo está perto de aparecer */
+function resolve(e){e.pedido??=tempLink(e.it).then(l=>{if(!queue.includes(e))return;e.link=l;e.at=Date.now();if(fotos[e.it.chave])carregaFoto(fotos[e.it.chave]);render()})
+ .catch(()=>{const i=queue.indexOf(e);if(i<0)return;queue.splice(i,1);if(i<idx)idx--;idx=Math.max(0,Math.min(idx,queue.length-1));render()}).finally(()=>e.pedido=null)}
+/* abre os reels salvos no próprio player do MedReels, começando pelo tocado */
+function open(ids,id){if(!dbx||!meta[id]?.dbx)return false;leave();
+ const list=ids.filter(i=>meta[i]?.dbx);feed={queue,idx};queue.forEach(drop);endSlide?.remove();endSlide=null;
+ queue=list.map(i=>({it:{...meta[i]},id:i,quick:i,link:null}));idx=list.indexOf(id);paused=false;bar.style.transform='scaleX(0)';
+ history.pushState({reel:1},'');draw();return true}
+function leave(){if(!feed)return;queue.forEach(drop);({queue,idx}=feed);feed=null;shown=false;paused=false;root.hidden=true;document.body.style.overflow='';pauseIcon.hidden=true;q_('.rv-menu').hidden=q_('.rv-sheet').hidden=true}
+/* o "voltar" do celular fecha o vídeo e mantém a aba Salvos */
+addEventListener('popstate',()=>{if(feed){leave();draw()}});
+$('#nav').addEventListener('click',()=>{if(feed){leave();draw()}},true);
+window.Reels={open,saved,meta,remember,link:id=>links[id]??=meta[id]?.dbx&&dbx?tempLink(meta[id]).catch(()=>(delete links[id],'')):null,remove:id=>{saved.delete(id);keep('reelsSaved',[...saved]);sync()}};
 const baseWipe=A.wipe;
 A.wipe=async()=>{const before=S;await baseWipe();if(S!==before){clear();dir=null;dirName='';locked=false;seen.clear();seenQuick.clear();input.value='';liked.clear();saved.clear();notes={};gosto={};try{['reelsGosto','reelsLiked','reelsSaved','reelsNotes'].forEach(k=>localStorage.removeItem(k))}catch{}
  dbx=null;token='';tokenUntil=0;
@@ -2142,9 +2170,9 @@ top_.innerHTML='<b>'+logo('var(--acc)')+'<span>MedQuest</span></b><button data-a
 const cols=()=>S.cols||=[];
 const items=()=>[...all().filter(q=>S.fav[q.k]).sort((a,b)=>String(S.fav[b.k]).localeCompare(S.fav[a.k])).map(q=>({k:q.k,q})),...[...Reels.saved].reverse().map(id=>({k:'r:'+id,id}))];
 const color=k=>{let n=0;for(const c of k)n=n*31+c.charCodeAt(0)>>>0;return`color-mix(in srgb,var(--acc) ${[100,80,65,50,35][n%5]}%,${['#000','#14213d','#2b0f3a'][(n>>>3)%3]})`};
-const tile=(x,attr='',tag='button')=>x.q?`<${tag} class="t" ${attr} style="background:${color(x.k)}">${esc(x.q.stem.split(/\s+/).slice(0,6).join(' '))}…</${tag}>`
- :`<${tag} class="t" ${attr} aria-label="Reel de ${esc(Reels.meta[x.id]?.pasta||'medreels')}">▶ ${esc(Reels.meta[x.id]?.pasta||'Reel')}<video muted playsinline preload="metadata" data-th="${esc(x.id)}"></video></${tag}>`;
-const cover=(id,name,list)=>`<button data-a="col" data-v="${id}">${list.slice(0,4).map(x=>tile(x,'','span')).join('')}<b>${esc(name)}</b></button>`;
+const tile=(x,attr='',tag='button')=>x.q?`<${tag} class="t" ${attr} style="background:${color(x.k)}"><span>${esc(x.q.stem)}</span></${tag}>`
+ :`<${tag} class="t" ${attr} aria-label="Reel de ${esc(Reels.meta[x.id]?.pasta||'medreels')}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8.5h18M8.5 3l3 5.5M14 3l3 5.5M10 12v5.5l5-2.75z"/></svg><video muted playsinline preload="metadata" data-th="${esc(x.id)}"></video></${tag}>`;
+const cover=(id,name,list)=>`<button data-a="col" data-v="${id}">${list.slice(0,list.length<4?1:4).map(x=>tile(x,'','span')).join('')}<b>${esc(name)}</b></button>`;
 V.fav=()=>{const its=items(),c=cols().find(c=>c.id===col),head=(t,back,right)=>`<div class="svh"><button class="ln" ${back} aria-label="Voltar">‹</button><h1>${t}</h1>${right}</div>`;
  if(col===null)return head('Salvos','data-a="back"','<button class="ln" data-a="newcol">+ Nova coleção</button>')+`<div class="cg">${cover('all','Todos os posts',its)}${cols().map(c=>cover(c.id,c.name,its.filter(x=>c.items.includes(x.k)))).join('')}</div>`+(its.length?'':'<p class="mut">Toque no marcador de uma questão ou de um reel para salvar.</p>');
  const list=c?its.filter(x=>c.items.includes(x.k)):its;
@@ -2158,14 +2186,13 @@ ov.oninput=e=>{pick.name=e.target.value;ov.querySelector('small').textContent=pi
 ov.onclick=e=>{const b=e.target.closest('[data-n]'),n=b?.dataset.n;if(e.target===ov||n==='x')return close();if(!n)return;
  if(n==='next')step2();else if(n==='back')step1();
  else if(n==='sel'){const k=b.dataset.k;pick.sel.has(k)?pick.sel.delete(k):pick.sel.add(k);b.setAttribute('aria-pressed',pick.sel.has(k))}
- else if(n==='done'){const c=cols().find(c=>c.id===pick.id);if(c)c.items=[...pick.sel];else cols().push({id:Date.now().toString(36),name:pick.name.trim(),items:[...pick.sel]});close();save();draw()}
- else if(n==='unsave'){Reels.remove(b.dataset.k);close();draw()}};
+ else if(n==='done'){const c=cols().find(c=>c.id===pick.id);if(c)c.items=[...pick.sel];else cols().push({id:Date.now().toString(36),name:pick.name.trim(),items:[...pick.sel]});close();save();draw()}};
 Object.assign(A,{col(v){col=v||null},newcol(){pick={name:'',sel:new Set};step1()},
  editcol(){const c=cols().find(c=>c.id===col);pick={id:c.id,name:c.name,sel:new Set(c.items)};step2()},
  async delcol(){if(await ask('Excluir esta coleção? Os itens continuam salvos.')){S.cols=cols().filter(c=>c.id!==col);col=null}},
  openit(k){if(!k.startsWith('r:')){const q=all().find(q=>q.k===k);if(q)start([q]);return}
-  const id=k.slice(2),link=Reels.link(id);if(!link)return tell('Este vídeo ainda não está disponível. Abra o MedReels e tente de novo.');
-  modal('Reel','<video controls autoplay loop playsinline></video><button class="ln" data-n="unsave" data-k="'+esc(id)+'">Remover dos salvos</button>');const v=ov.querySelector('video');link.then(u=>v.src=u)}});
+  const c=cols().find(c=>c.id===col),ids=items().filter(x=>!x.q&&(!c||c.items.includes(x.k))).map(x=>x.id);
+  if(!Reels.open(ids,k.slice(2)))tell('Este vídeo ainda não está disponível. Abra o MedReels e tente de novo.')}});
 const base=draw;draw=function(){if(view!=='fav'&&view!=='study')col=null;document.body.dataset.view=view;base();hydrate()};
 })();
 </script>
