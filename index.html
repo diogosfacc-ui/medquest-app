@@ -761,6 +761,14 @@ body[data-view=fav] #app{max-width:1170px}
 .cg>button>.t:only-of-type{grid-area:1/1/3/3}
 .cg b{position:absolute;inset:auto 0 0;padding:28px 10px 10px;text-align:left;color:#fff;background:linear-gradient(transparent,#000b)}
 .t{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:4/5;min-width:0;min-height:0;overflow:hidden;padding:8px;border:0;border-radius:0;color:#fff;background:#262626;font-size:.95rem;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.fh .fb{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:6px 0;color:var(--mut);font-weight:600}
+.fh .fb svg,.fm summary svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fh>div{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 12px}.fh h1{margin:0;font-size:1.45rem;min-width:0;overflow-wrap:anywhere}
+.fm{position:relative;flex:none}.fm summary{list-style:none;cursor:pointer;padding:6px;display:grid}.fm summary::-webkit-details-marker{display:none}.fm summary svg{stroke-width:3.5}
+.fm>div{position:absolute;right:0;top:100%;z-index:5;display:flex;flex-direction:column;min-width:190px;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px #0005}
+.fm>div button{background:none;border:0;color:var(--ink);text-align:left;padding:10px 12px}
+#app>.tg{gap:2px;border-radius:8px;overflow:hidden}
+#app>.tg>.t{aspect-ratio:3/4;border-radius:0!important}
 .t>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:12;overflow:hidden}
 .t>svg{position:absolute;top:7px;right:7px;width:20px;height:20px;z-index:1;fill:none;stroke:#fff;stroke-width:2;stroke-linejoin:round;filter:drop-shadow(0 1px 2px #000a)}
 .cg>button>.t{aspect-ratio:auto}
@@ -784,9 +792,9 @@ nav button span,nav .more{display:none!important}nav button::after{content:none!
 main{padding-top:calc(70px + env(safe-area-inset-top))!important}
 .focus #top,body[data-view=reels] #top{display:none}.focus main{padding-top:calc(12px + env(safe-area-inset-top))!important}
 .cg,.tg{gap:2px}
-body[data-view=fav] #app>.cg,body[data-view=fav] #app>.tg{margin:0 -14px}
+body[data-view=fav] #app>.cg,body[data-view=fav] #app>.tg{margin:0 -6px;gap:3px}
 .cg>button{aspect-ratio:3/4}
-#app .cg>button,#app .tg>.t{border-radius:0!important}
+#app .cg>button{border-radius:4px!important}
 #app>.tg .t{aspect-ratio:3/4;padding:7px;font-size:.72rem}
 #app>.tg .t>span{-webkit-line-clamp:10}
 .cg .t{padding:4px;font-size:.55rem}
@@ -1161,7 +1169,7 @@ function wizard(){
 document.addEventListener('input',e=>{const k={wq:'n',wd:'days',wn:'name'}[e.target.id];if(!k)return;wiz[k]=k==='name'?e.target.value:Math.max(0,Math.round(+e.target.value)||0);$('#wsum').textContent=wsum()});
 const V={
 more(){const item=(v,t,d)=>`<button class="mitem" data-a="go" data-v="${v}">${NAV.find(x=>x[0]===v)[1]}<span><b>${t}</b><small>${d}</small></span><i>›</i></button>`,plural=(n,um,muitos)=>n+' '+(n===1?um:muitos);
-  return'<h2>Mais</h2>'+item('lists','Bancos',plural(S.lists.length,'banco de questões','bancos de questões'))+item('areas','Áreas','Questões por área médica')+item('fav','Salvos',plural(Object.keys(S.fav).length,'questão salva','questões salvas'))+`<button class="mitem" data-a="go" data-v="sync">${svg('<path d="M20 7h-9a6 6 0 00-6 6M4 17h9a6 6 0 006-6M17 4l3 3-3 3M7 20l-3-3 3-3"/>')}<span><b>Sincronização</b><small>${sy?(unsent()?'Há mudanças não enviadas':'Em dia neste aparelho'):'Não configurada'}</small></span><i>›</i></button>`+item('theme','Personalização','Tema, meta e backup')},
+  return'<h2>Mais</h2>'+item('lists','Bancos',plural(S.lists.length,'banco de questões','bancos de questões'))+item('areas','Áreas','Questões por área médica')+item('fav','Salvos',plural(Object.keys(S.fav).length,'questão salva','questões salvas'))+item('theme','Personalização','Tema, meta e backup')+`<button class="mitem" data-a="go" data-v="sync">${svg('<path d="M20 7h-9a6 6 0 00-6 6M4 17h9a6 6 0 006-6M17 4l3 3-3 3M7 20l-3-3 3-3"/>')}<span><b>Sincronização</b><small>${sy?(unsent()?'Há mudanças não enviadas':'Em dia neste aparelho'):'Não configurada'}</small></span><i>›</i></button>`},
 home(){if(!S.lists.length&&!S.decks.length)return`<header><h1>Bem-vindo ao MedQuest</h1><p class="mut">Importe um arquivo PDF ou .txt para começar. Já tem backup ou sincronização? Acesse <b>Mais</b>.</p></header><button class="p" data-a="go" data-v="lists">Importar banco</button>`;
  const t=task(),st=streak(),qs=all(),due=qs.filter(isDue).length,done=qs.filter(q=>q.k in S.hist),old=!S.lastBackup||(new Date(day())-new Date(S.lastBackup))/864e5>=7;
  const areas=Object.keys(AREAS).filter(a=>qs.some(q=>areaOf(q.topic)===a)).map(a=>{const n=qs.filter(q=>areaOf(q.topic)===a).length;return`<button data-a="area" data-v="${a}"><span>${a}</span><small>${n}</small><i aria-hidden="true">›</i></button>`}).join('');
@@ -2142,7 +2150,7 @@ const baseDraw=draw;
 draw=function(){if(feed&&view!=='fav')leave();baseDraw();const was=shown;shown=view==='reels'||!!feed;root.hidden=!shown;document.body.style.overflow=shown?'hidden':'';
  if(shown){fit();queue.forEach(x=>shape(x.v));if(!was){paused=false;render();fill()}else play()}else if(was){pauseIcon.hidden=true;queue.forEach(e=>e.v?.pause())}
  if(!booted&&db)boot()};
-const meta=load('reelsMeta',{}),links={};
+const meta=load('reelsMeta',{}),links={},born={};
 const remember=(id,it)=>{meta[id]={dbx:it.dbx,pasta:it.pasta||'medreels',chave:it.chave};keep('reelsMeta',meta)};
 root.addEventListener('click',e=>{const b=e.target.closest('[data-r="save"]'),x=queue[idx];if(b&&x&&!saved.has(x.id))remember(x.id,x.it)},true);
 /* busca o link temporário só quando o vídeo salvo está perto de aparecer */
@@ -2157,7 +2165,7 @@ function leave(){if(!feed)return;queue.forEach(drop);({queue,idx}=feed);feed=nul
 /* o "voltar" do celular fecha o vídeo e mantém a aba Salvos */
 addEventListener('popstate',()=>{if(feed){leave();draw()}});
 $('#nav').addEventListener('click',()=>{if(feed){leave();draw()}},true);
-window.Reels={open,saved,meta,remember,link:id=>links[id]??=meta[id]?.dbx&&dbx?tempLink(meta[id]).catch(()=>(delete links[id],'')):null,remove:id=>{saved.delete(id);keep('reelsSaved',[...saved]);sync()}};
+window.Reels={open,saved,meta,remember,link:id=>{if(Date.now()-born[id]>108e5)delete links[id];return links[id]??=meta[id]?.dbx&&dbx?(born[id]=Date.now(),tempLink(meta[id]).catch(()=>(delete links[id],''))):null},remove:id=>{saved.delete(id);keep('reelsSaved',[...saved]);sync()}};
 const baseWipe=A.wipe;
 A.wipe=async()=>{const before=S;await baseWipe();if(S!==before){clear();dir=null;dirName='';locked=false;seen.clear();seenQuick.clear();input.value='';liked.clear();saved.clear();notes={};gosto={};try{['reelsGosto','reelsLiked','reelsSaved','reelsNotes'].forEach(k=>localStorage.removeItem(k))}catch{}
  dbx=null;token='';tokenUntil=0;
@@ -2176,10 +2184,20 @@ const cover=(id,name,list)=>`<button data-a="col" data-v="${id}">${list.slice(0,
 V.fav=()=>{const its=items(),c=cols().find(c=>c.id===col),head=(t,back,right)=>`<div class="svh"><button class="ln" ${back} aria-label="Voltar">‹</button><h1>${t}</h1>${right}</div>`;
  if(col===null)return head('Salvos','data-a="back"','<button class="ln" data-a="newcol">+ Nova coleção</button>')+`<div class="cg">${cover('all','Todos os posts',its)}${cols().map(c=>cover(c.id,c.name,its.filter(x=>c.items.includes(x.k)))).join('')}</div>`+(its.length?'':'<p class="mut">Toque no marcador de uma questão ou de um reel para salvar.</p>');
  const list=c?its.filter(x=>c.items.includes(x.k)):its;
- return head(c?esc(c.name):'Todos os posts','data-a="col" data-v=""',c?'<button class="ln" data-a="editcol">Editar</button>':'')+`<div class="tg">${list.map(x=>tile(x,`data-a="openit" data-v="${esc(x.k)}"`)).join('')}</div>`+(list.length?'':'<p class="mut">Nada salvo aqui ainda.</p>')+(c?'<button class="ln" data-a="delcol">Excluir coleção</button>':'')};
-const hydrate=()=>document.querySelectorAll('video[data-th]:not([src])').forEach(v=>Reels.link(v.dataset.th)?.then(u=>{if(u)v.src=u+'#t=0.5'}));
+ const menu=c?`<details class="fm"><summary aria-label="Opções da coleção"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></summary><div><button data-a="editcol">Editar coleção</button><button data-a="delcol">Excluir coleção</button></div></details>`:'';
+ return`<div class="fh"><button class="fb" data-a="col" data-v=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>Salvos</button><div><h1>${c?esc(c.name):'Todos os posts'}</h1>${menu}</div></div><div class="tg">${list.map(x=>tile(x,`data-a="openit" data-v="${esc(x.k)}"`)).join('')}</div>`+(list.length?'':'<p class="mut">Nada salvo aqui ainda.</p>')};
+/* miniaturas ficam prontas na memória e são reaproveitadas a cada redesenho */
+const pool=new Map();
+function thumb(id,slot){const key=slot+':'+id;let v=pool.get(key);
+ if(!v){v=document.createElement('video');v.muted=v.playsInline=true;v.preload=navigator.connection?.saveData?'none':'auto';v.dataset.th=id;v.onerror=()=>pool.delete(key);pool.set(key,v)}
+ if(!v.src||Date.now()-v.at>108e5){v.at=Date.now();Reels.link(id)?.then(u=>{if(u)v.src=u+'#t=0.5'})}return v}
+const hydrate=(box=$('#app'))=>{const seen={},area=box.id;box.querySelectorAll('video[data-th]').forEach(v=>{const id=v.dataset.th,n=seen[id]=(seen[id]||0)+1;v.replaceWith(thumb(id,area+n))})};
+/* antes de abrir a aba: capa (1ª cópia) e grade (2ª cópia) dos reels salvos mais recentes */
+let warming=0;
+const warm=()=>{if(warming)return;warming=1;(window.requestIdleCallback||setTimeout)(()=>{warming=0;[...Reels.saved].reverse().slice(0,24).forEach(id=>{thumb(id,'app1');thumb(id,'app2')})})};
+setTimeout(warm,1500);setTimeout(warm,5000);
 const close=()=>{ov.hidden=true;ov.innerHTML='';pick=null};
-const modal=(title,body,back)=>{ov.hidden=false;ov.innerHTML=`<div class="md" role="dialog" aria-modal="true" aria-label="${title}"><header>${back?'<button data-n="back" aria-label="Voltar">‹</button>':'<button data-n="x" aria-label="Fechar">✕</button>'}<b>${title}</b>${back?'<button data-n="x" aria-label="Fechar">✕</button>':'<span></span>'}</header>${body}</div>`;hydrate()};
+const modal=(title,body,back)=>{ov.hidden=false;ov.innerHTML=`<div class="md" role="dialog" aria-modal="true" aria-label="${title}"><header>${back?'<button data-n="back" aria-label="Voltar">‹</button>':'<button data-n="x" aria-label="Fechar">✕</button>'}<b>${title}</b>${back?'<button data-n="x" aria-label="Fechar">✕</button>':'<span></span>'}</header>${body}</div>`;hydrate(ov)};
 const step1=()=>modal('Nova coleção',`<input maxlength="300" placeholder="Nome da coleção" aria-label="Nome da coleção" value="${esc(pick.name)}"><small>${pick.name.length}/300</small><button class="ln" data-n="next" ${pick.name.trim()?'':'disabled'}>Avançar</button>`);
 const step2=()=>modal('Adicionar de Salvos',`<div class="tg">${items().map(x=>tile(x,`data-n="sel" data-k="${esc(x.k)}" aria-pressed="${pick.sel.has(x.k)}"`)).join('')}</div><button class="ln" data-n="done">Concluído</button>`,!pick.id);
 ov.oninput=e=>{pick.name=e.target.value;ov.querySelector('small').textContent=pick.name.length+'/300';ov.querySelector('[data-n=next]').disabled=!pick.name.trim()};
@@ -2193,7 +2211,38 @@ Object.assign(A,{col(v){col=v||null},newcol(){pick={name:'',sel:new Set};step1()
  openit(k){if(!k.startsWith('r:')){const q=all().find(q=>q.k===k);if(q)start([q]);return}
   const c=cols().find(c=>c.id===col),ids=items().filter(x=>!x.q&&(!c||c.items.includes(x.k))).map(x=>x.id);
   if(!Reels.open(ids,k.slice(2)))tell('Este vídeo ainda não está disponível. Abra o MedReels e tente de novo.')}});
-const base=draw;draw=function(){if(view!=='fav'&&view!=='study')col=null;document.body.dataset.view=view;base();hydrate()};
+const base=draw;draw=function(){if(view!=='fav'&&view!=='study')col=null;document.body.dataset.view=view;base();hydrate();warm()};
 })();
+</script>
+<style>
+/* barra lateral recolhida (computador): nomes aparecem ao passar o mouse */
+@media(min-width:701px) and (hover:hover) and (pointer:fine){
+ html body #nav{width:73px;z-index:20;overflow:hidden;transition:width .28s cubic-bezier(.2,0,0,1),box-shadow .28s}
+ html body #nav:hover,html body #nav:has(:focus-visible){width:240px;box-shadow:8px 0 28px #0003}
+ #nav button{justify-content:flex-start;flex:none;white-space:nowrap;padding:10px 13px;gap:16px;min-height:48px}
+ #nav button svg{width:23px;height:23px;flex:none;transition:scale .18s cubic-bezier(.3,1.6,.5,1)}
+ #nav button:hover svg{scale:1.1}
+ #nav b{justify-content:flex-start;padding-left:9px;padding-right:0;white-space:nowrap}
+ #nav b svg{flex:none}
+ #nav span,#nav b span{display:inline;opacity:0;transition:opacity .18s}
+ #nav:hover span,#nav:has(:focus-visible) span{opacity:1;transition-delay:.06s}
+ #nav .more{margin-top:auto}
+ body:not(.focus) main{margin-left:73px}
+}
+/* toque nos botões */
+button{-webkit-tap-highlight-color:transparent;transition:background .16s,border-color .16s,color .16s,transform .16s,scale .2s cubic-bezier(.3,1.6,.5,1),opacity .16s}
+button:active:not(:disabled){scale:.95;transform:none;opacity:.8;transition-duration:.05s}
+.mitem:active:not(:disabled),.cg>button:active,.tg>.t:active{scale:.975}
+</style>
+<script>
+/* efeito "pop" ao clicar, aplicado depois que a tela é redesenhada */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a],[data-r]');if(!b||b.disabled||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const{a,v,r}=b.dataset,nav=!!b.closest('#nav');
+ requestAnimationFrame(()=>{let el=b;
+  if(!b.isConnected)el=[...document.querySelectorAll('[data-a]')].find(x=>x.dataset.a===a&&x.dataset.v===v);
+  if(nav)el=document.querySelector('#nav button.on');
+  const icon=el?.querySelector('svg');
+  if(a==='star'||r==='save'||r==='like'||nav)(icon||el)?.animate([{scale:1},{scale:.75},{scale:1.25},{scale:.95},{scale:1}],{duration:420,easing:'ease-out'});
+ })},true);
 </script>
 </body></html>
