@@ -1516,26 +1516,37 @@ function mcNewDeck(qs){const ts=[...new Set(qs.map(q=>q.topic))],d={id:rid(),nam
 
 /* ----- Gemini: geração automática ----- */
 /* COLE ENTRE AS ASPAS o endereço do Worker (a chave fica guardada nele, nunca aqui) */
-const GEMINI_PROXY='https://medquest-gemini.diogosousaconta0001.workers.dev';
-const GEMINI_MODELS=['gemini-3.8-flash','gemini-3.5-flash-lite'];
+const GEMINI_PROXY='';
+const GEMINI_MODELS=['gemini-3.5-flash-lite','gemini-3.8-flash'];
 let mcGen=null; /* geração em andamento */
+const mcDown={}; /* modelo que falhou fica por último durante 3 min */
+const mcStatus=()=>mcGen?`${mcGen.status||'Preparando…'}${mcGen.since?` (há ${Math.round((Date.now()-mcGen.since)/1000)} s)`:''}${mcGen.last?` · falha anterior: ${mcGen.last}`:''}`:'';
+setInterval(()=>{const e=document.getElementById('mcst');if(e&&mcGen)e.textContent=mcStatus()},1000);
 const mcRedraw=()=>{if(view==='cards'||view==='home')syDraw()};
 function mcStop(){mcGen?.ctl?.abort();mcGen=null}
 async function gemini(prompt,job){let last;
  for(const wait of[0,15,30,60]){
-  if(wait)await new Promise(r=>setTimeout(r,wait*1000));
-  for(const model of GEMINI_MODELS){
+  if(wait){job.status=`Aguardando ${wait} s para tentar de novo`;job.since=Date.now();await new Promise(r=>setTimeout(r,wait*1000))}
+  for(const model of [...GEMINI_MODELS].sort((a,b)=>(mcDown[a]>Date.now())-(mcDown[b]>Date.now()))){
    if(mcGen!==job)throw Error('cancelado');
-   const ctl=job.ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),240000);
-   try{const r=await fetch(`${GEMINI_PROXY.replace(/\/$/,'')}/${model}`,{method:'POST',signal:ctl.signal,
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{responseMimeType:'application/json',maxOutputTokens:65536}})});
-    const j=await r.json().catch(()=>({}));
-    if(!r.ok){last=Error(`Gemini (${r.status}): ${j.error?.message||'erro desconhecido'}`);if([404,429,500,503,504].includes(r.status))continue;last.fatal=true;throw last}
-    const text=(j.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join('');
+   const ctl=job.ctl=new AbortController();let timer;
+   const alive=()=>{clearTimeout(timer);timer=setTimeout(()=>ctl.abort(),120000)}; /* aborta só após 120 s sem receber nada */
+   job.status=`Lote ${job.lote}: esperando ${model}`;job.since=Date.now();mcRedraw();
+   try{alive();
+    const generationConfig={responseMimeType:'application/json',maxOutputTokens:65536,...(model==='gemini-3.8-flash'&&{thinkingConfig:{thinkingLevel:'LOW',includeThoughts:true}})};
+    const r=await fetch(`${GEMINI_PROXY.replace(/\/$/,'')}/${model}`,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig})});
+    if(!r.ok){const j=await r.json().catch(()=>({}));last=Error(`Gemini (${r.status}): ${(j[0]||j).error?.message||'erro desconhecido'}`);
+     if([404,429,500,502,503,504,520,522,524].includes(r.status)){mcDown[model]=Date.now()+180000;job.last=`${model} ${r.status}`;continue}last.fatal=true;throw last}
+    const rd=r.body.getReader(),dec=new TextDecoder();let buf='',text='';
+    const line=l=>{if(!l.startsWith('data:'))return;const j=JSON.parse(l.slice(5));if(j.error)throw Error(j.error.message);
+     text+=(j.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join('')};
+    for(;;){const{done,value}=await rd.read();if(done)break;alive();
+     buf+=dec.decode(value,{stream:true});const ls=buf.split('\n');buf=ls.pop();ls.forEach(line);
+     job.status=`Lote ${job.lote}: recebendo de ${model}, ${text.length} caracteres`}
+    line(buf);
     if(text)return text;
-    last=Error('O Gemini devolveu uma resposta vazia.')}
-   catch(e){if(e.fatal||mcGen!==job)throw e;last=e.name==='AbortError'||e instanceof TypeError?Error('Falha de conexão com o Gemini.'):e}
+    last=Error('O Gemini devolveu uma resposta vazia.');job.last=`${model}: resposta vazia`}
+   catch(e){if(e.fatal||mcGen!==job)throw e;last=e.name==='AbortError'||e instanceof TypeError?Error('Falha de conexão com o Gemini.'):e;job.last=`${model}: ${last.message.slice(0,90)}`}
    finally{clearTimeout(timer)}}}
  throw last}
 /* gera em lotes de 5, salvando cada um; o que faltar fica em d.todo */
@@ -1543,14 +1554,14 @@ async function mcRun({deck,qs,level,name}){
  if(mcGen)return;
  if(!GEMINI_PROXY)return tell('Cole o endereço do Worker em GEMINI_PROXY, no arquivo index.html.');
  const map=new Map(all().map(q=>[q.k,q])),job=mcGen={done:0,total:(qs||deck.todo).length,cards:0};
- let id=deck?.id,size=5,fails=0,left=qs?qs.map(q=>q.k):null;
+ let id=deck?.id,size=3,fails=0,left=qs?qs.map(q=>q.k):null;
  mcRedraw();
  try{while(mcGen===job){
    let d=S.decks.find(x=>x.id===id);
    if(id&&!d)break; /* baralho excluído ou dados apagados */
    if(d){d.todo=d.todo.filter(k=>map.has(k));left=d.todo}
    const part=left.slice(0,size).map(k=>map.get(k));if(!part.length)break;
-   mcw.gen={level};const prompt=mcPrompt(part);mcw.gen=null;
+   job.lote=(job.lote||0)+1;mcw.gen={level};const prompt=mcPrompt(part);mcw.gen=null;
    const text=await gemini(prompt,job);if(mcGen!==job)return;
    let cards;try{cards=mcRead(text,part)}catch(e){if(++fails>3)throw e;size=Math.max(1,size>>1);continue}
    fails=0;
@@ -1592,7 +1603,7 @@ function mcWizard(){const opt=(k,v,t,d,on)=>`<button class="wopt ${on?'on':''}" 
 V.cards=()=>{const head='<header><h1>MedCards</h1><p class="mut">Flashcards das suas questões, com repetição espaçada.</p></header>';
  if(!S.lists.length&&!S.decks.length)return head+'<section><p class="mut">Importe um banco de questões para gerar flashcards.</p><button class="p" data-a="go" data-v="lists">Importar banco</button></section>';
  const open=mcw.open,sum=mcSum(),left=mcGen?[]:S.decks.filter(d=>d.todo.length);
- return head+(mcGen?`<section><p><b>Gerando flashcards…</b></p><p class="mut">${mcGen.done} de ${mcGen.total} questões · ${mcGen.cards} cards. Mantenha o app aberto.</p>${bar(mcGen.done,mcGen.total)}<div class="row"><button data-a="mccancel">Cancelar</button></div></section>`:'')+(S.decks.length?`${sum.pend?`<button class="p wide" data-a="mcstudy" data-v="">Revisar ${sum.pend} ${sum.pend===1?'flashcard':'flashcards'} de hoje</button>`:''}<section class="list">${deckRows()}</section>`:'')
+ return head+(mcGen?`<section><p><b>Gerando flashcards…</b></p><p class="mut" id="mcst">${esc(mcStatus())}</p><p class="mut">${mcGen.done} de ${mcGen.total} questões · ${mcGen.cards} cards. Mantenha o app aberto.</p>${bar(mcGen.done,mcGen.total)}<div class="row"><button data-a="mccancel">Cancelar</button></div></section>`:'')+(S.decks.length?`${sum.pend?`<button class="p wide" data-a="mcstudy" data-v="">Revisar ${sum.pend} ${sum.pend===1?'flashcard':'flashcards'} de hoje</button>`:''}<section class="list">${deckRows()}</section>`:'')
  +(left.map(d=>`<button class="resume" data-a="mcresume" data-v="${d.id}"><span><b>Gerar restantes</b><small>${esc(d.name)} · ${d.todo.length} questões</small></span><i>›</i></button>`).join(''))
  +(!S.lists.length?'':open?`<h4>Novo baralho</h4>${mcWizard()}`:'<button class="wide" data-a="mcset" data-v="open:x">+ Criar baralho</button>')};
 V.deck=()=>{const d=S.decks.find(x=>x.id===mcDeck);if(!d)return'<section class="empty">Baralho removido.</section>';
