@@ -1515,8 +1515,8 @@ function mcNewDeck(qs){const ts=[...new Set(qs.map(q=>q.topic))],d={id:rid(),nam
  S.decks.push(d);return d}
 
 /* ----- Gemini: geração automática ----- */
-/* COLE SUA CHAVE ENTRE AS ASPAS. Atenção: quem abrir o código do site consegue copiá-la. */
-const GEMINI_KEY='AQ.Ab8RN6KUv0SYVh8fss-cMPL0b2It_c2HEnLuylhMyD6mZZCOHw';
+/* COLE ENTRE AS ASPAS o endereço do Worker (a chave fica guardada nele, nunca aqui) */
+const GEMINI_PROXY='';
 const GEMINI_MODELS=['gemini-3.8-flash','gemini-3.5-flash-lite'];
 let mcGen=null; /* geração em andamento */
 const mcRedraw=()=>{if(view==='cards'||view==='home')syDraw()};
@@ -1527,7 +1527,7 @@ async function gemini(prompt,job){let last;
   for(const model of GEMINI_MODELS){
    if(mcGen!==job)throw Error('cancelado');
    const ctl=job.ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),240000);
-   try{const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI_KEY.trim()}`,{method:'POST',signal:ctl.signal,
+   try{const r=await fetch(`${GEMINI_PROXY.replace(/\/$/,'')}/${model}`,{method:'POST',signal:ctl.signal,
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{responseMimeType:'application/json',maxOutputTokens:65536}})});
     const j=await r.json().catch(()=>({}));
@@ -1541,7 +1541,7 @@ async function gemini(prompt,job){let last;
 /* gera em lotes de 5, salvando cada um; o que faltar fica em d.todo */
 async function mcRun({deck,qs,level,name}){
  if(mcGen)return;
- if(!GEMINI_KEY)return tell('Cole sua chave do Gemini em GEMINI_KEY, no arquivo index.html.');
+ if(!GEMINI_PROXY)return tell('Cole o endereço do Worker em GEMINI_PROXY, no arquivo index.html.');
  const map=new Map(all().map(q=>[q.k,q])),job=mcGen={done:0,total:(qs||deck.todo).length,cards:0};
  let id=deck?.id,size=5,fails=0,left=qs?qs.map(q=>q.k):null;
  mcRedraw();
