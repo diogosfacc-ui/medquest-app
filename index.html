@@ -1876,12 +1876,24 @@ function useFiles(list){clear();dir=null;const files=[...list].filter(f=>VIDEO.t
  dirName=list[0]?.webkitRelativePath?.split('/')[0]||'Vídeos escolhidos';
  pool=files.map(f=>({f,name:f.name,path:f.webkitRelativePath||f.name}));total=pool.length;render();fill()}
 
-/* escolhe primeiro a conta (pasta) e depois o vídeo; MESMA é a chance de repetir a conta do vídeo anterior */
-const MESMA=.1;
+/* Recomendação inspirada no Reels: tempo assistido, curtidas, salvos e comentários formam o gosto por conta.
+   MESMA: chance de repetir a conta anterior. EXPLORAR: chance de ignorar o gosto e testar qualquer outra conta. */
+const MESMA=.1,EXPLORAR=.2;
+let gosto=load('reelsGosto',{});
+function pesado(l,peso){const p=l.map(peso);let n=Math.random()*p.reduce((a,b)=>a+b,0);for(let i=0;i<l.length;i++)if((n-=p[i])<0)return l[i];return l[l.length-1]}
+const novidade=i=>{const dias=(Date.now()-pool[i].data)/864e5;return dias<7?3:dias<30?1.5:1};
 function sortear(){const contas=new Map();pool.forEach((it,i)=>{const l=contas.get(it.chave);l?l.push(i):contas.set(it.chave,[i])});
  const ultima=queue[queue.length-1]?.it.chave,mesma=contas.get(ultima);contas.delete(ultima);
- const outras=[...contas.values()],l=mesma&&(!outras.length||Math.random()<MESMA)?mesma:outras[Math.random()*outras.length|0];
- return l[Math.random()*l.length|0]}
+ let l=mesma;
+ if(!mesma||contas.size&&Math.random()>=MESMA){const explora=Math.random()<EXPLORAR;
+  l=pesado([...contas],([k])=>explora?1:Math.exp((gosto[k]||0)/4))[1]}
+ return pesado(l,novidade)}
+/* chamado ao sair de um vídeo: atualiza o gosto pela conta dele (uma vez por vídeo) */
+function aprender(e){const k=e?.it.chave,dur=e?.v?.duration;if(!k||e.pontuado||!dur)return;e.pontuado=true;
+ const t=e.visto||0,parte=t/dur;
+ let n=parte>=1.5?2:parte>=.9?1:t<2?-1:parte-.5;
+ if(liked.has(e.id))n+=2;if(saved.has(e.id))n+=2.5;if(notes[e.id]?.length)n+=1.5;
+ gosto[k]=Math.max(-6,Math.min(10,(gosto[k]||0)*.9+n));keep('reelsGosto',gosto)}
 
 /* sorteia (roleta) até haver AHEAD vídeos prontos depois do atual */
 async function fill(){if(filling)return;filling=true;const g=gen;
@@ -1943,7 +1955,7 @@ async function dbxScan(){falha='';clear();const g=gen;dir=null;locked=false;dirN
    for(const s of subs)pastas.push({...s,dono:foto&&p.nome?p:p.dono});
    const info=relatorio[conta.path]??={nome:conta.nome||'medreels',videos:0,imagens:[]};
    info.videos+=videos.length;info.imagens.push(...imagens);
-   for(const f of videos){pool.push({dbx:f.id,hash:f.content_hash,name:f.name,path:f.path_display.slice(1),pasta:conta.nome,chave:conta.path});total++}};
+   for(const f of videos){pool.push({dbx:f.id,hash:f.content_hash,name:f.name,path:f.path_display.slice(1),pasta:conta.nome,chave:conta.path,data:Date.parse(f.server_modified)});total++}};
   while(pastas.length){await Promise.all(pastas.splice(0,6).map(ler));if(g!==gen)return;fill()}}
  catch(e){if(g!==gen)return;scanning=false;return render(falha=e.message==='pasta'?'Pasta não encontrada no Dropbox. Confira o nome.':'Não foi possível acessar o Dropbox. Detalhe: '+e.message)}
  scanning=false;await fill();render()}
@@ -1960,6 +1972,7 @@ function make(e){const s=document.createElement('div');s.className='rv-slide';co
  e.url=e.link||URL.createObjectURL(e.file);e.el=s;e.v=v;
  v.onerror=()=>fail(e);v.onloadedmetadata=()=>{if(!v.videoWidth)fail(e);else shape(v)};
  v.onplaying=()=>{if(queue[idx]===e)mark(e)};
+ v.ontimeupdate=()=>{const d=v.currentTime-e.t;e.t=v.currentTime;if(queue[idx]===e&&d>0&&d<1.5)e.visto=(e.visto||0)+d};
  v.src=e.url;s.append(v);stage.append(s)}
 function drop(e){if(!e.el)return;e.v.onerror=e.v.onplaying=e.v.onloadedmetadata=null;e.v.pause();e.v.removeAttribute('src');e.v.load();if(!e.link)URL.revokeObjectURL(e.url);e.el.remove();e.el=e.v=e.url=null}
 function fail(e){const i=queue.indexOf(e);if(i<0)return;
@@ -2008,7 +2021,7 @@ function play(){const e=queue[idx];
   muted=true;e.v.muted=true;e.v.play().catch(()=>{paused=true;pauseIcon.hidden=false});render()})}
 
 function go(d){q_('.rv-menu').hidden=q_('.rv-sheet').hidden=true;q_('.rv-write input').value='';clearTimeout(tapTimer);tapTimer=0;const n=idx+d,max=queue.length-(endSlide?0:1);if(n<0||n>max){place();return}
- const old=queue[idx],nxt=queue[n];if(old?.v)old.v.pause();
+ const old=queue[idx],nxt=queue[n];aprender(old);if(old?.v)old.v.pause();
  idx=n;paused=false;bar.style.transform='scaleX(0)';
  if(nxt?.v&&nxt.v.currentTime)nxt.v.currentTime=0;
  render();fill()}
@@ -2077,7 +2090,7 @@ draw=function(){baseDraw();const was=shown;shown=view==='reels';root.hidden=!sho
  if(shown){fit();queue.forEach(x=>shape(x.v));if(!was){paused=false;render();fill()}else play()}else if(was){pauseIcon.hidden=true;queue.forEach(e=>e.v?.pause())}
  if(!booted&&db)boot()};
 const baseWipe=A.wipe;
-A.wipe=async()=>{const before=S;await baseWipe();if(S!==before){clear();dir=null;dirName='';locked=false;seen.clear();seenQuick.clear();input.value='';liked.clear();saved.clear();notes={};try{['reelsLiked','reelsSaved','reelsNotes'].forEach(k=>localStorage.removeItem(k))}catch{}
+A.wipe=async()=>{const before=S;await baseWipe();if(S!==before){clear();dir=null;dirName='';locked=false;seen.clear();seenQuick.clear();input.value='';liked.clear();saved.clear();notes={};gosto={};try{['reelsGosto','reelsLiked','reelsSaved','reelsNotes'].forEach(k=>localStorage.removeItem(k))}catch{}
  dbx=null;token='';tokenUntil=0;
  for(const k of['reelsDir','reelsSeen','reelsDbx'])db.transaction('k','readwrite').objectStore('k').delete(k);render()}};
 })();
