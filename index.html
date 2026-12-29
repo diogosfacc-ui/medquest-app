@@ -745,6 +745,43 @@ nav button svg,#app .quick-go svg.ic,#app .mitem svg{width:22px!important;height
 #app .area-grid .area-info{align-items:center;text-align:center;align-self:stretch}
 #app .area-grid .area-card{align-items:center}
 #nm{width:100%;box-sizing:border-box}
+</style><style>nav{background:var(--bg)!important}
+nav button,nav button.on{background:none!important;border-color:transparent!important;color:var(--ink)!important;font-weight:400}
+nav button.on{font-weight:700}nav button.on svg{color:var(--ink)!important;stroke-width:2.6}
+nav button svg{width:24px!important;height:24px!important}
+#top{display:none}
+.chip.star{display:inline-flex;gap:6px;align-items:center}.chip.star svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.chip.star.on{background:none;border-color:var(--line);color:var(--ink)}.chip.star.on svg{fill:currentColor}
+body[data-view=fav] .back{display:none!important}
+.svh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}.svh h1{margin:0;font-size:1.3rem;flex:1}
+.ln{background:none;border:0;color:var(--acc);font-weight:700;padding:8px}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.cg>button{position:relative;aspect-ratio:1;padding:0;border:0;border-radius:10px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:50%;background:var(--in)}
+.cg>button>.t:only-of-type{grid-area:1/1/3/3}
+.cg b{position:absolute;inset:auto 0 0;padding:28px 10px 10px;text-align:left;color:#fff;background:linear-gradient(transparent,#000b)}
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.t{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:4/5;min-width:0;min-height:0;overflow:hidden;padding:8px;border:0;border-radius:0;color:#fff;background:#262626;font-size:clamp(.9rem,3.6vw,1.25rem);font-weight:800;line-height:1.2;overflow-wrap:anywhere}
+.cg .t{aspect-ratio:auto;font-size:.8rem}
+.t video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.t[aria-pressed=true]::after{content:'✓';position:absolute;right:6px;bottom:6px;width:24px;height:24px;border-radius:50%;background:var(--acc);border:2px solid #fff;font-size:.85rem;line-height:20px}
+#ov{position:fixed;inset:0;z-index:30;background:#000a;display:flex;align-items:center;justify-content:center;padding:12px}#ov[hidden]{display:none}
+.md{width:min(560px,100%);max-height:90dvh;display:flex;flex-direction:column;background:var(--card);border-radius:16px;overflow:hidden}
+.md>header{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center;margin:0;padding:8px;border-bottom:1px solid var(--line)}
+.md header button{background:none;border:0;font-size:1.5rem;padding:0;color:var(--ink)}
+.md input{margin:16px 16px 4px;padding:16px;border-radius:12px}.md small{margin:0 16px 14px;color:var(--mut)}
+.md>.ln{border-top:1px solid var(--line);border-radius:0;padding:14px}.ln:disabled{opacity:.4}
+.md .tg{overflow:auto;min-height:220px;align-content:start}.md .t{aspect-ratio:1;font-size:.85rem}
+.md>video{width:100%;min-height:0;max-height:75dvh;background:#000}
+@media(max-width:700px){
+html body nav{inset:auto 0 0 0!important;width:100%!important;margin:0;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;padding:4px 0 env(safe-area-inset-bottom)!important;gap:0}
+nav button span,nav .more{display:none!important}nav button::after{content:none!important}
+#top{position:fixed;inset:0 0 auto;z-index:6;display:flex;justify-content:space-between;align-items:center;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;background:var(--bg);border-bottom:1px solid var(--line)}
+#top b{display:flex;gap:9px;align-items:center;font-size:1.25rem}#top .logo{width:30px;height:30px}
+#top button{background:none;border:0;padding:6px;color:var(--ink)}#top button svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+main{padding-top:calc(70px + env(safe-area-inset-top))!important}
+.focus #top,body[data-view=reels] #top{display:none}.focus main{padding-top:calc(12px + env(safe-area-inset-top))!important}
+.cg{grid-template-columns:1fr 1fr}
+}
 </style></head><body><nav id="nav"></nav><main><div id="app">Carregando…</div></main><div id="toast" role="status"></div><dialog id="dlg"></dialog>
 <script id="parser">
 /* Cada linha: Área|Tópico:palavras-chave (sem acento, casam pelo início da palavra) */
@@ -1113,7 +1150,7 @@ function wizard(){
 document.addEventListener('input',e=>{const k={wq:'n',wd:'days',wn:'name'}[e.target.id];if(!k)return;wiz[k]=k==='name'?e.target.value:Math.max(0,Math.round(+e.target.value)||0);$('#wsum').textContent=wsum()});
 const V={
 more(){const item=(v,t,d)=>`<button class="mitem" data-a="go" data-v="${v}">${NAV.find(x=>x[0]===v)[1]}<span><b>${t}</b><small>${d}</small></span><i>›</i></button>`,plural=(n,um,muitos)=>n+' '+(n===1?um:muitos);
-  return'<h2>Mais</h2>'+item('lists','Bancos',plural(S.lists.length,'banco de questões','bancos de questões'))+item('areas','Áreas','Questões por área médica')+item('fav','Meus favoritos',plural(Object.keys(S.fav).length,'questão salva','questões salvas'))+`<button class="mitem" data-a="go" data-v="sync">${svg('<path d="M20 7h-9a6 6 0 00-6 6M4 17h9a6 6 0 006-6M17 4l3 3-3 3M7 20l-3-3 3-3"/>')}<span><b>Sincronização</b><small>${sy?(unsent()?'Há mudanças não enviadas':'Em dia neste aparelho'):'Não configurada'}</small></span><i>›</i></button>`+item('theme','Personalização','Tema, meta e backup')},
+  return'<h2>Mais</h2>'+item('lists','Bancos',plural(S.lists.length,'banco de questões','bancos de questões'))+item('areas','Áreas','Questões por área médica')+item('fav','Salvos',plural(Object.keys(S.fav).length,'questão salva','questões salvas'))+`<button class="mitem" data-a="go" data-v="sync">${svg('<path d="M20 7h-9a6 6 0 00-6 6M4 17h9a6 6 0 006-6M17 4l3 3-3 3M7 20l-3-3 3-3"/>')}<span><b>Sincronização</b><small>${sy?(unsent()?'Há mudanças não enviadas':'Em dia neste aparelho'):'Não configurada'}</small></span><i>›</i></button>`+item('theme','Personalização','Tema, meta e backup')},
 home(){if(!S.lists.length&&!S.decks.length)return`<header><h1>Bem-vindo ao MedQuest</h1><p class="mut">Importe um arquivo PDF ou .txt para começar. Já tem backup ou sincronização? Acesse <b>Mais</b>.</p></header><button class="p" data-a="go" data-v="lists">Importar banco</button>`;
  const t=task(),st=streak(),qs=all(),due=qs.filter(isDue).length,done=qs.filter(q=>q.k in S.hist),old=!S.lastBackup||(new Date(day())-new Date(S.lastBackup))/864e5>=7;
  const areas=Object.keys(AREAS).filter(a=>qs.some(q=>areaOf(q.topic)===a)).map(a=>{const n=qs.filter(q=>areaOf(q.topic)===a).length;return`<button data-a="area" data-v="${a}"><span>${a}</span><small>${n}</small><i aria-hidden="true">›</i></button>`}).join('');
@@ -1140,7 +1177,7 @@ study(){if(!cur)return wizard();
  const subjects=topics(cur.qs).map(t=>{const x=cur.qs.filter(y=>y.topic===t),left=x.filter(y=>!sel(y)).length;return`<button class="${t===q.topic?'on':''}" data-a="gotopic" data-v="${esc(t)}"><span>${esc(t)}</span><small title="${left} sem resposta">${left||'✓'}</small></button>`}).join('');
  const map=cur.qs.map((x,i)=>{const[c,label]=state(x);return`<button class="${c} ${i===cur.i?'cur':''}" data-a="jump" data-v="${i}" aria-label="Questão ${i+1}, ${label}" ${i===cur.i?'aria-current="step"':''}>${i+1}</button>`}).join('');
  return`<div class="qz ${S.solo?'solo':''}"><aside class="subj"><h3>Assuntos</h3>${subjects}</aside><div class="qmain">
- <section><div class="qhead"><div><h2>Questão ${cur.i+1}</h2><small>${esc(q.topic)}${m?' › '+esc(q.sub||'Geral'):''} · código ${q.id}</small></div><div class="qtools"><button class="chip" data-a="solo" aria-pressed="${!!S.solo}" title="Mostrar ou ocultar os painéis laterais">${S.solo?'Mostrar painéis':'Foco'}</button><button class="chip star ${S.fav[q.k]?'on':''}" data-a="star" data-v="${esc(q.k)}" aria-pressed="${!!S.fav[q.k]}">${S.fav[q.k]?'★ Favoritada':'☆ Favoritar'}</button></div></div><p class="q">${esc(q.stem)}</p></section>
+ <section><div class="qhead"><div><h2>Questão ${cur.i+1}</h2><small>${esc(q.topic)}${m?' › '+esc(q.sub||'Geral'):''} · código ${q.id}</small></div><div class="qtools"><button class="chip" data-a="solo" aria-pressed="${!!S.solo}" title="Mostrar ou ocultar os painéis laterais">${S.solo?'Mostrar painéis':'Foco'}</button><button class="chip star ${S.fav[q.k]?'on':''}" data-a="star" data-v="${esc(q.k)}" aria-pressed="${!!S.fav[q.k]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v18l-8-7.6L4 21z"/></svg>${S.fav[q.k]?'Salva':'Salvar'}</button></div></div><p class="q">${esc(q.stem)}</p></section>
  <section class="alts">${q.alts.map(([l,t])=>{const x=cur.cut[q.k]?.includes(l);return`<div class="altw ${x?'cut':''}"><button class="alt ${m&&g===l?'ok':m===l&&g?'no':''} ${m===l?'sel':''}" data-a="ans" data-v="${l}" aria-pressed="${m===l}"><i>${l}</i><span>${esc(t)}</span></button>${m?'':`<button class="strike" data-a="strike" data-v="${l}" aria-pressed="${!!x}" aria-label="${x?'Restaurar':'Riscar'} alternativa ${l}" title="${x?'Restaurar':'Riscar'} alternativa">×</button>`}</div>`}).join('')}</section>
  <div class="qnav"><button class="prev" data-a="jump" data-v="${cur.i-1}" ${cur.i?'':'disabled'}>‹ Anterior</button>${m==='?'?'':`<button class="guess ${cur.chute[q.k]?.on?'on':''}" data-a="chute" aria-pressed="${!!cur.chute[q.k]?.on}" title="Acertos marcados como chute voltam para a revisão">${cur.chute[q.k]?.on?'✓ ':''}Chutei</button>`}<button class="p" data-a="next">${cur.i<n-1?'Seguinte':'Finalizar'} ›</button></div>
  ${(m?`<section><h3 style="color:var(--${!g||m==='?'?'mut':m===g?'ok':'no'})">${!g?'Gabarito não identificado. Leia a resolução e defina abaixo.':m==='?'?'Já respondida. Gabarito: '+g:m===g?'Você acertou':'Você errou. Gabarito: '+g}</h3><p class="q">${esc(q.com||'Sem comentário no arquivo.')}</p>${S.rev[q.k]?`<p class="mut">↻ Volta para revisão ${when(S.rev[q.k].due)}.</p>`:''}<div class="row">Tópico <input id="et" list="tl" value="${esc(q.topic)}"><datalist id="tl">${RULES.map(r=>`<option>${r.t}</option>`).join('')}</datalist> Subtópico <input id="es" list="sl" value="${esc(q.sub||'Geral')}"><datalist id="sl">${(SUBS[q.topic]||[]).map(x=>`<option>${esc(x.n)}</option>`).join('')}</datalist> Gabarito <select id="eg"><option value="">?</option>${q.alts.map(a=>`<option ${a[0]===g?'selected':''}>${a[0]}</option>`).join('')}</select></div></section>`:'')}</div><aside class="qside"><section><div class="qcount"><span>Questão ${cur.i+1}/${n}</span><small>${done} respondidas</small></div>${bar(done,n)}<div class="qmap">${map}</div></section></aside></div>`},
@@ -1166,7 +1203,7 @@ stats(){const p=period(off),now=day(),days=p.pts.flatMap(x=>x.days).filter(d=>d.
  const done=all().filter(q=>q.k in S.hist);
  return`<header><h1>Estatísticas</h1></header><section><div class="seg">${[['s','Semana'],['m','Mês'],['a','Ano']].map(([k,l])=>`<button class="${per===k?'on':''}" data-a="per" data-v="${k}">${l}</button>`).join('')}</div><div class="per"><button data-a="off" data-v="-1" aria-label="Anterior">‹</button>${p.title}<button data-a="off" data-v="1" aria-label="Seguinte" ${off<0?'':'disabled'}>›</button></div><div class="big">${tot}</div><p class="mut" style="text-align:center;margin:0 0 8px">questões</p>${chart(p)}<div class="cards"><div><b>${diff===null?'-':(diff>0?'+':'')+diff+'%'}</b><small>vs anterior</small></div><div><b>${act?Math.round(tot/act):0}</b><small>média/dia</small></div><div><b>${sum(Object.values(S.days),'n')}</b><small>total geral</small></div></div><div class="cards"><div><b>${best}</b><small>melhor dia</small></div><div><b>${tot?pct(sum(days,'ok'),tot)+'%':'-'}</b><small>acertos</small></div><div><b>${streak()}</b><small>dias seguidos</small></div></div></section>${heat('n')}<section><h3>Acerto por área</h3>${Object.keys(AREAS).map(ar=>{const x=done.filter(q=>areaOf(q.topic)===ar);if(!x.length)return'';const ok=l=>l.filter(q=>S.hist[q.k]).length,line=(n,l)=>`<div class="arh"><span>${n}</span><small>${ok(l)}/${l.length} · ${pct(ok(l),l.length)}%</small></div>${bar(ok(l),l.length)}`;
  return`<details class="ar"><summary><div>${line(ar,x)}</div><i aria-hidden="true">›</i></summary><div class="artop">${topics(x).map(t=>`<div>${line(esc(t),x.filter(q=>q.topic===t))}</div>`).join('')}</div></details>`}).join('')||'<span class="mut">Responda questões para ver.</span>'}</section>`}};
-const NAV=[['home','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>','Início'],['study','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>','Criar Sessão'],['cards','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5A1.5 1.5 0 018.5 3H19a2 2 0 012 2v10.500a1.5 1.5 0 01-1.5 1.5"/><rect x="3" y="7" width="14" height="14" rx="2.5"/><path d="M10.7 10.5L8 14.500h4L9.300 18"/></svg>','MedCards'],['fav','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg>','Meus favoritos'],['lists','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/></svg>','Bancos'],['stats','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg>','Estatísticas'],['theme','<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 000-18z" fill="currentColor"/></svg>','Personalização']];
+const NAV=[['home','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>','Início'],['study','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>','Criar Sessão'],['cards','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5A1.5 1.5 0 018.5 3H19a2 2 0 012 2v10.500a1.5 1.5 0 01-1.5 1.5"/><rect x="3" y="7" width="14" height="14" rx="2.5"/><path d="M10.7 10.5L8 14.500h4L9.300 18"/></svg>','MedCards'],['fav','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v18l-8-7.6L4 21z"/></svg>','Salvos'],['lists','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/></svg>','Bancos'],['stats','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg>','Estatísticas'],['theme','<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 000-18z" fill="currentColor"/></svg>','Personalização']];
 /* no celular a barra tem cinco itens; o resto fica em "Mais" */
 const EXTRA=['fav','theme','sync'],svg=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`,mq=matchMedia('(max-width:700px)');
 const MOBI={study:svg('<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z"/>'),lists:svg('<path d="M3 9l9-5 9 5zM6 10v8M10 10v8M14 10v8M18 10v8M3 21h18"/>')};
@@ -1230,7 +1267,7 @@ const A={solo(){S.solo=!S.solo},
  async perm(){needPerm=await handle.requestPermission({mode:'readwrite'})!=='granted';await autoWrite();draw()},
  async syncup(){await syncForce(true)},async syncdown(){await syncForce(false)},async syncon(){await syncConnect()},async syncnow(){await syncNow()},syncoff(){syncOff()},
  unlink(){handle=null;needPerm=false;store().delete('h')},
- async wipe(){const r=await popup('Isso apaga bancos de questões, flashcards, favoritos, sessões e estatísticas deste navegador e desconecta a sincronização (o que está no GitHub não é apagado). Para confirmar, digite EXCLUIR',{cancel:true,input:true});if(!r||r.trim().toUpperCase()!=='EXCLUIR')return;A.unlink();syncOff();mcs=mcMan=null;S=fresh();cur=ai=null;open.clear();clearF();back=[];view='home'}};
+ async wipe(){const r=await popup('Isso apaga bancos de questões, flashcards, itens salvos, sessões e estatísticas deste navegador e desconecta a sincronização (o que está no GitHub não é apagado). Para confirmar, digite EXCLUIR',{cancel:true,input:true});if(!r||r.trim().toUpperCase()!=='EXCLUIR')return;A.unlink();syncOff();mcs=mcMan=null;S=fresh();cur=ai=null;open.clear();clearF();back=[];view='home'}};
 document.onclick=async e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;e.preventDefault();await A[b.dataset.a](b.dataset.v);save();draw()};
 document.onchange=async e=>{if(/^w[qdn]$/.test(e.target.id))return;const{id,value,files}=e.target;
  if(id==='f'){for(const f of files){const buf=await f.arrayBuffer();let t,pdf=null;
@@ -1374,7 +1411,7 @@ document.addEventListener('touchend',e=>{if(!tx||view!=='study'||$('#dlg').open)
 if(location.protocol==='https:'&&'serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
 /* ---------- MedCards: flashcards no formato do Anki (basic e cloze) ---------- */
 const MC_LEVELS={lean:['Enxuto','2 a 3',2,3],mid:['Equilibrado','3 a 5 (recomendado)',3,5],full:['Completo','5 a 7',5,7]};
-const MC_SRC={all:['Todas as questões','Respondidas ou não'],today:['Respondidas hoje','Só o que você resolveu hoje'],done:['Todas as respondidas','Todo o seu histórico'],wrong:['Apenas as que errei','Erros ainda não superados'],fav:['Favoritas','Marcadas com ★']};
+const MC_SRC={all:['Todas as questões','Respondidas ou não'],today:['Respondidas hoje','Só o que você resolveu hoje'],done:['Todas as respondidas','Todo o seu histórico'],wrong:['Apenas as que errei','Erros ainda não superados'],fav:['Salvas','Questões salvas']};
 let mcw={open:false,src:'all',only:false,skip:true,level:'mid',n:20,name:''},
  mcs=null,mcMan=null,mcDeck='';
 
@@ -1815,7 +1852,7 @@ const ICON={folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 
  sound:'<path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>',mute:'<path d="M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6"/>',
  up:'<path d="m6 15 6-6 6 6"/>',down:'<path d="m6 9 6 6 6-6"/>',again:'<path d="M4 4v6h6M5 14a8 8 0 1 0 2-8L4 10"/>',play:'<path d="M8 5v14l11-7z"/>',
  heart:'<path d="M12 20S3.500 15 3.500 8.800C3.500 6 5.600 4 8.100 4c1.700 0 3.100 1 3.900 2.400C12.800 5 14.200 4 15.900 4c2.500 0 4.600 2 4.600 4.800C20.500 15 12 20 12 20z"/>',
- comment:'<path d="M20.500 20.500 19.200 16A8.500 8.500 0 1 0 16 19.200z"/>',save:'<path d="M5 3.500h14V21l-7-6-7 6z"/>',more:'<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.500"/>'};
+ comment:'<path d="M20.500 20.500 19.200 16A8.500 8.500 0 1 0 16 19.200z"/>',save:'<path d="M4 3h16v18l-8-7.6L4 21z"/>',more:'<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.500"/>'};
 
 NAV.splice(NAV.findIndex(x=>x[0]==='cards')+1,0,['reels',ic('<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8.500h18M8.500 3l3 5.500M14 3l3 5.500M10 12v5.500l5-2.750z"/>').replace('<svg','<svg class="ic"'),'MedReels']);
 V.reels=()=>'';
@@ -1955,7 +1992,7 @@ async function dbxScan(){falha='';clear();const g=gen;dir=null;locked=false;dirN
    for(const s of subs)pastas.push({...s,dono:foto&&p.nome?p:p.dono});
    const info=relatorio[conta.path]??={nome:conta.nome||'medreels',videos:0,imagens:[]};
    info.videos+=videos.length;info.imagens.push(...imagens);
-   for(const f of videos){pool.push({dbx:f.id,hash:f.content_hash,name:f.name,path:f.path_display.slice(1),pasta:conta.nome,chave:conta.path,data:Date.parse(f.server_modified)});total++}};
+   for(const f of videos){if(saved.has('dbx-'+f.content_hash))window.Reels.remember('dbx-'+f.content_hash,{dbx:f.id,pasta:conta.nome});pool.push({dbx:f.id,hash:f.content_hash,name:f.name,path:f.path_display.slice(1),pasta:conta.nome,chave:conta.path,data:Date.parse(f.server_modified)});total++}};
   while(pastas.length){await Promise.all(pastas.splice(0,6).map(ler));if(g!==gen)return;fill()}}
  catch(e){if(g!==gen)return;scanning=false;return render(falha=e.message==='pasta'?'Pasta não encontrada no Dropbox. Confira o nome.':'Não foi possível acessar o Dropbox. Detalhe: '+e.message)}
  scanning=false;await fill();render()}
@@ -2089,9 +2126,47 @@ const baseDraw=draw;
 draw=function(){baseDraw();const was=shown;shown=view==='reels';root.hidden=!shown;document.body.style.overflow=shown?'hidden':'';
  if(shown){fit();queue.forEach(x=>shape(x.v));if(!was){paused=false;render();fill()}else play()}else if(was){pauseIcon.hidden=true;queue.forEach(e=>e.v?.pause())}
  if(!booted&&db)boot()};
+const meta=load('reelsMeta',{}),links={};
+const remember=(id,it)=>{meta[id]={dbx:it.dbx,pasta:it.pasta||'medreels'};keep('reelsMeta',meta)};
+root.addEventListener('click',e=>{const b=e.target.closest('[data-r="save"]'),x=queue[idx];if(b&&x&&!saved.has(x.id))remember(x.id,x.it)},true);
+window.Reels={saved,meta,remember,link:id=>links[id]??=meta[id]?.dbx&&dbx?tempLink(meta[id]).catch(()=>(delete links[id],'')):null,remove:id=>{saved.delete(id);keep('reelsSaved',[...saved]);sync()}};
 const baseWipe=A.wipe;
 A.wipe=async()=>{const before=S;await baseWipe();if(S!==before){clear();dir=null;dirName='';locked=false;seen.clear();seenQuick.clear();input.value='';liked.clear();saved.clear();notes={};gosto={};try{['reelsGosto','reelsLiked','reelsSaved','reelsNotes'].forEach(k=>localStorage.removeItem(k))}catch{}
  dbx=null;token='';tokenUntil=0;
  for(const k of['reelsDir','reelsSeen','reelsDbx'])db.transaction('k','readwrite').objectStore('k').delete(k);render()}};
 })();
-</script></body></html>
+</script><script>(()=>{
+let col=null,pick=null;
+const top_=document.createElement('header'),ov=document.createElement('div');top_.id='top';ov.id='ov';ov.hidden=true;document.body.append(top_,ov);
+top_.innerHTML='<b>'+logo('var(--acc)')+'<span>MedQuest</span></b><button data-a="go" data-v="more" aria-label="Mais"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>';
+const cols=()=>S.cols||=[];
+const items=()=>[...all().filter(q=>S.fav[q.k]).sort((a,b)=>String(S.fav[b.k]).localeCompare(S.fav[a.k])).map(q=>({k:q.k,q})),...[...Reels.saved].reverse().map(id=>({k:'r:'+id,id}))];
+const color=k=>{let n=0;for(const c of k)n=n*31+c.charCodeAt(0)>>>0;return`color-mix(in srgb,var(--acc) ${[100,80,65,50,35][n%5]}%,${['#000','#14213d','#2b0f3a'][(n>>>3)%3]})`};
+const tile=(x,attr='',tag='button')=>x.q?`<${tag} class="t" ${attr} style="background:${color(x.k)}">${esc(x.q.stem.split(/\s+/).slice(0,6).join(' '))}…</${tag}>`
+ :`<${tag} class="t" ${attr} aria-label="Reel de ${esc(Reels.meta[x.id]?.pasta||'medreels')}">▶ ${esc(Reels.meta[x.id]?.pasta||'Reel')}<video muted playsinline preload="metadata" data-th="${esc(x.id)}"></video></${tag}>`;
+const cover=(id,name,list)=>`<button data-a="col" data-v="${id}">${list.slice(0,4).map(x=>tile(x,'','span')).join('')}<b>${esc(name)}</b></button>`;
+V.fav=()=>{const its=items(),c=cols().find(c=>c.id===col),head=(t,back,right)=>`<div class="svh"><button class="ln" ${back} aria-label="Voltar">‹</button><h1>${t}</h1>${right}</div>`;
+ if(col===null)return head('Salvos','data-a="back"','<button class="ln" data-a="newcol">+ Nova coleção</button>')+`<div class="cg">${cover('all','Todos os posts',its)}${cols().map(c=>cover(c.id,c.name,its.filter(x=>c.items.includes(x.k)))).join('')}</div>`+(its.length?'':'<p class="mut">Toque no marcador de uma questão ou de um reel para salvar.</p>');
+ const list=c?its.filter(x=>c.items.includes(x.k)):its;
+ return head(c?esc(c.name):'Todos os posts','data-a="col" data-v=""',c?'<button class="ln" data-a="editcol">Editar</button>':'')+`<div class="tg">${list.map(x=>tile(x,`data-a="openit" data-v="${esc(x.k)}"`)).join('')}</div>`+(list.length?'':'<p class="mut">Nada salvo aqui ainda.</p>')+(c?'<button class="ln" data-a="delcol">Excluir coleção</button>':'')};
+const hydrate=()=>document.querySelectorAll('video[data-th]:not([src])').forEach(v=>Reels.link(v.dataset.th)?.then(u=>{if(u)v.src=u+'#t=0.5'}));
+const close=()=>{ov.hidden=true;ov.innerHTML='';pick=null};
+const modal=(title,body,back)=>{ov.hidden=false;ov.innerHTML=`<div class="md" role="dialog" aria-modal="true" aria-label="${title}"><header>${back?'<button data-n="back" aria-label="Voltar">‹</button>':'<button data-n="x" aria-label="Fechar">✕</button>'}<b>${title}</b>${back?'<button data-n="x" aria-label="Fechar">✕</button>':'<span></span>'}</header>${body}</div>`;hydrate()};
+const step1=()=>modal('Nova coleção',`<input maxlength="300" placeholder="Nome da coleção" aria-label="Nome da coleção" value="${esc(pick.name)}"><small>${pick.name.length}/300</small><button class="ln" data-n="next" ${pick.name.trim()?'':'disabled'}>Avançar</button>`);
+const step2=()=>modal('Adicionar de Salvos',`<div class="tg">${items().map(x=>tile(x,`data-n="sel" data-k="${esc(x.k)}" aria-pressed="${pick.sel.has(x.k)}"`)).join('')}</div><button class="ln" data-n="done">Concluído</button>`,!pick.id);
+ov.oninput=e=>{pick.name=e.target.value;ov.querySelector('small').textContent=pick.name.length+'/300';ov.querySelector('[data-n=next]').disabled=!pick.name.trim()};
+ov.onclick=e=>{const b=e.target.closest('[data-n]'),n=b?.dataset.n;if(e.target===ov||n==='x')return close();if(!n)return;
+ if(n==='next')step2();else if(n==='back')step1();
+ else if(n==='sel'){const k=b.dataset.k;pick.sel.has(k)?pick.sel.delete(k):pick.sel.add(k);b.setAttribute('aria-pressed',pick.sel.has(k))}
+ else if(n==='done'){const c=cols().find(c=>c.id===pick.id);if(c)c.items=[...pick.sel];else cols().push({id:Date.now().toString(36),name:pick.name.trim(),items:[...pick.sel]});close();save();draw()}
+ else if(n==='unsave'){Reels.remove(b.dataset.k);close();draw()}};
+Object.assign(A,{col(v){col=v||null},newcol(){pick={name:'',sel:new Set};step1()},
+ editcol(){const c=cols().find(c=>c.id===col);pick={id:c.id,name:c.name,sel:new Set(c.items)};step2()},
+ async delcol(){if(await ask('Excluir esta coleção? Os itens continuam salvos.')){S.cols=cols().filter(c=>c.id!==col);col=null}},
+ openit(k){if(!k.startsWith('r:')){const q=all().find(q=>q.k===k);if(q)start([q]);return}
+  const id=k.slice(2),link=Reels.link(id);if(!link)return tell('Este vídeo ainda não está disponível. Abra o MedReels e tente de novo.');
+  modal('Reel','<video controls autoplay loop playsinline></video><button class="ln" data-n="unsave" data-k="'+esc(id)+'">Remover dos salvos</button>');const v=ov.querySelector('video');link.then(u=>v.src=u)}});
+const base=draw;draw=function(){if(view!=='fav'&&view!=='study')col=null;document.body.dataset.view=view;base();hydrate()};
+})();
+</script>
+</body></html>
