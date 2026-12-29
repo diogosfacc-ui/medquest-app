@@ -172,10 +172,14 @@ input[type=file]{width:100%}input[type=file]::file-selector-button{font:inherit;
 .task .tcount{font-size:1.1rem;font-weight:600;margin:10px 0 8px}
 @media(max-width:700px){nav button::after{font-size:12px!important}}
 /* MedCards */
-.card{text-align:center;overflow-wrap:anywhere}.card .back{text-align:left;line-height:1.6}.card .back p{margin:10px 0 0}.pill{display:inline-block;padding:4px 14px;margin:3px 4px;border-radius:20px;font-size:.8rem;font-weight:600;letter-spacing:.3px;line-height:1.5;color:#fff}
+.card{text-align:center;overflow-wrap:anywhere}.card .verso{text-align:left;line-height:1.6}.card .verso p{margin:10px 0 0}.pill{display:inline-block;padding:4px 14px;margin:3px 4px;border-radius:20px;font-size:.8rem;font-weight:600;letter-spacing:.3px;line-height:1.5;color:#fff}
 .card hr{border:0;border-top:1px solid var(--line);margin:16px 0}.card ul,.card ol{display:inline-block;text-align:left;margin:6px 0;padding-left:22px}
 .card table{width:100%;border-collapse:collapse;font-size:85%;margin:6px 0}.card th,.card td{border:1px solid var(--mut);padding:5px;text-align:center;vertical-align:middle}
 .cz{color:#4f9cff;font-weight:700}.flash{min-height:260px;font-size:1.1rem}
+.card .resp{background:#c5e8da;background:color-mix(in srgb,var(--acc) 22%,var(--card));color:var(--ink);border-radius:12px;padding:16px;text-align:center;font-weight:600;line-height:1.5}
+.card .expl{margin-top:18px}.card .rot{display:block;text-align:left}.card .ponto{border-top:1px solid var(--line);margin-top:18px;padding-top:14px;text-align:left;line-height:1.6}.card .ponto .rot{color:var(--acc)}
+.card .expl ul,.card .expl ol{display:block}
+@media(max-width:700px){.card .resp{padding:14px 12px}.card .verso{font-size:1rem}}
 .cnt{display:flex;flex-wrap:wrap;gap:10px;font-size:.8rem;font-weight:600}.cnt i{font-style:normal}.cnt .n{color:#4f9cff}.cnt .l{color:var(--no)}.cnt .r{color:var(--ok)}
 .rate{display:flex;gap:8px;position:sticky;bottom:12px}.rate button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:10px 4px;background:var(--card)}.rate .p{background:var(--acc);padding:14px}
 .task .mcpart{border-top:1px solid var(--line);margin-top:18px;padding-top:6px}.task .cnt{margin-top:8px}#dlg .stack label{display:flex;flex-direction:column;gap:4px}#dlg .stack input{width:100%}
@@ -1188,7 +1192,7 @@ home(){if(!S.lists.length&&!S.decks.length)return`<header><h1>Bem-vindo ao MedQu
  (needPerm?`<p class="note">Backup automático pausado. <button data-a="perm">Reativar</button></p>`:old&&!handle&&Object.keys(S.seen).length?`<p class="note">${S.lastBackup?'Último backup há mais de 7 dias.':'Você ainda não fez backup.'} <button data-a="exp" data-v="full">Salvar agora</button></p>`:'')},
 area(){const a=curArea,qs=all().filter(q=>areaOf(q.topic)===a);
  return`<header><h1>${a}</h1></header><button class="p wide" data-a="studyarea" data-v="">Estudar toda a área (${qs.length})</button><div class="tiles">${topics(qs).map(t=>{const x=qs.filter(q=>q.topic===t),n=x.filter(q=>q.k in S.hist).length;return`<button class="tile" data-a="studyarea" data-v="${esc(t)}"><b>${esc(t)}</b><small>${n} de ${x.length}</small>${bar(n,x.length)}</button>`}).join('')}</div>`},
-sync(){return`<header><h1>Sincronização</h1><p class="mut">Sincronize antes de começar a estudar e ao terminar.</p></header>${syncCard()}`},
+sync(){return`<header><h1>Sincronização</h1></header>${syncCard()}`},
 study(){if(!cur)return wizard();
  const q=cur.qs[cur.i];if(!q)return`<section><h2>${frase(cur)}</h2><p>${cur.qs.filter(x=>cur.ans[x.k]&&cur.ans[x.k]===x.ref.g).length} acertos em ${cur.qs.length} questões.</p><div class="row"><button data-a="jump" data-v="${cur.qs.length-1}">Voltar às questões</button><button class="p" data-a="go" data-v="home">Início</button></div></section>`;
  const g=q.ref.g,m=sel(q),n=cur.qs.length,done=cur.qs.filter(sel).length;
@@ -1404,9 +1408,11 @@ async function syncNow(){
 function syncOff(){sy=null;syErr=false;syMsg='';store().delete('sync')}
 function loadSync(){const g=db.transaction('k').objectStore('k').get('sync');g.onsuccess=()=>{if(g.result){sy=g.result;draw()}};navigator.storage?.persist?.()}
 const unsent=()=>!sy.base||!same(shared(),sy.base);
-const syncButton=()=>`<button class="p" data-a="syncnow" ${syBusy?'disabled':''}>${syBusy?'Sincronizando…':'⟳ Sincronizar'}</button>`;
-function syncBar(){return sy?`<div class="row syncbar">${syncButton()}<small>${syErr?'⚠ '+esc(syMsg):unsent()?'● Há mudanças não enviadas':sy.at?'Última sincronização: '+sy.at:''}</small></div>`:'<div class="row syncbar"><button data-a="go" data-v="theme">⟳ Configurar sincronização</button></div>'}
-function syncCard(){return`<section>`+(sy?`<p class="mut">Repositório <b>${esc(sy.repo)}</b><br>${syErr?'⚠ '+esc(syMsg):sy.at?'Última sincronização: '+sy.at:'Ainda não sincronizado.'}${unsent()?'<br>● Há mudanças não enviadas':''}</p><div class="row">${syncButton()}</div><p class="mut">Junta o que mudou neste aparelho e na nuvem. É o botão do dia a dia.</p><div class="row"><button data-a="syncup" ${syBusy?'disabled':''}>↑ Enviar para a nuvem</button><button data-a="syncdown" ${syBusy?'disabled':''}>↓ Baixar da nuvem</button></div><p class="mut">Substituem um lado pelo outro: bancos, correções, sessões e progresso.</p><button class="link" data-a="syncoff">Desconectar</button>`
+const sIc=d=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const SI={up:sIc('<path d="M12 19V5M6 11l6-6 6 6"/>'),down:sIc('<path d="M12 5v14M6 13l6 6 6-6"/>'),sync:sIc('<path d="M20 11a8 8 0 0 0-14-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4l2-2M20 20v-5h-5"/>'),warn:sIc('<path d="M12 3l10 18H2zM12 10v5M12 18h.01"/>')};
+const syncButton=()=>`<button class="p" data-a="syncnow" ${syBusy?'disabled':''}>${syBusy?'Sincronizando…':SI.sync+' Sincronizar'}</button>`;
+function syncBar(){return sy?`<div class="row syncbar">${syncButton()}<small>${syErr?'⚠ '+esc(syMsg):unsent()?'● Há mudanças não enviadas':sy.at?'Última sincronização: '+sy.at:''}</small></div>`:`<div class="row syncbar"><button data-a="go" data-v="theme">${SI.sync} Configurar sincronização</button></div>`}
+function syncCard(){return`<section>`+(sy?`${syErr?`<p class="mut">${SI.warn} ${esc(syMsg)}</p>`:''}<div class="stack syops">${syncButton()}<button data-a="syncup" ${syBusy?'disabled':''}>${SI.up} Enviar para a nuvem</button><button data-a="syncdown" ${syBusy?'disabled':''}>${SI.down} Baixar da nuvem</button></div><button class="link" data-a="syncoff">Desconectar</button>`
  :`<p class="mut">Use o mesmo repositório privado do GitHub e um token em cada aparelho.</p><div class="stack"><input id="syrepo" placeholder="usuario/medquest-dados" autocapitalize="off" autocomplete="off" aria-label="Repositório"><input id="sytoken" type="password" placeholder="Token (github_pat_…)" autocomplete="off" aria-label="Token"><button class="p" data-a="syncon">Conectar</button></div>`)+'</section>'}
 async function syncConnect(){
   const repo=$('#syrepo').value.trim().replace(/^https:\/\/github\.com\//,'').replace(/\/$/,''),token=$('#sytoken').value.trim();
@@ -1476,7 +1482,7 @@ function mcNext(){const qs=(mcs.id?S.decks.filter(d=>d.id===mcs.id):S.decks).map
  return{card,nw:nw.length,learn:learn.length,rev:rev.length}}
 
 /* ----- apresentação no estilo do baralho de referência ----- */
-const SAFE=new Set(['B','STRONG','I','EM','U','BR','HR','UL','OL','LI','TABLE','THEAD','TBODY','TR','TH','TD','SUB','SUP','P']);
+const SAFE=new Set(['B','STRONG','I','EM','U','BR','HR','UL','OL','LI','TABLE','THEAD','TBODY','TR','TH','TD','SUB','SUP','P','DIV']);
 /* o texto vem de IA e da sincronização: só passam essas tags, sem nenhum atributo */
 function clean_(html){const doc=new DOMParser().parseFromString(String(html??''),'text/html');
  const walk=n=>[...n.childNodes].map(x=>{if(x.nodeType===3)return esc(x.textContent);if(x.nodeType!==1||/^(SCRIPT|STYLE)$/.test(x.tagName))return'';const inner=walk(x),t=x.tagName.toLowerCase();return SAFE.has(x.tagName)?(t==='br'||t==='hr'?`<${t}>`:`<${t}>${inner}</${t}>`):inner}).join('');
@@ -1487,7 +1493,10 @@ const pills=n=>pill(n.theme,'66,133,244')+(n.type==='vf'?pill('Verdadeiro ou Fal
 const cloze=(html,ord,show)=>html.replace(/\{\{c(\d+)::([\s\S]*?)(?:::([\s\S]*?))?\}\}/g,(m,n,a,h)=>+n!==ord?a:show?`<span class="cz">${a}</span>`:`<span class="cz">[${h||'...'}]</span>`);
 function face(n,ord,show){let f=clean_(n.front);if(n.type==='cloze')f=cloze(f,ord,show);else if(n.type==='vf')f='<b>Verdadeiro ou Falso: </b>'+f;
  let b=clean_(n.back);if(n.type==='vf')b=`<b style="color:rgb(${n.truth?'120,160,90':'191,97,106'})">${n.truth?'Verdadeiro':'Falso'}!</b> `+b;
- return`<div class="card">${pills(n)}<hr>${f}${show&&b?`<hr class="ans"><div class="back">${b}</div>`:''}</div>`}
+ const ans=n.type==='cloze'?'':clean_(n.answer),point=clean_(n.point);
+ /* cards antigos (sem resposta separada nem ponto-chave) continuam como eram */
+ if(ans||point)b=(ans?`<div class="resp">${ans}</div>`:'')+(b?`<div class="expl"><b class="rot">Explicação:</b>${b}</div>`:'')+(point?`<div class="ponto"><b class="rot">Ponto-chave:</b><div>${point}</div></div>`:'');
+ return`<div class="card">${pills(n)}<hr>${f}${show&&b?`<hr class="ans"><div class="verso">${b}</div>`:''}</div>`}
 
 /* ----- escolha das questões ----- */
 const mcHas=()=>new Set(S.decks.flatMap(d=>d.notes.map(n=>n.q)));
@@ -1499,55 +1508,55 @@ function mcSummary(){const n=mcPicked().length,[, ,a,b]=MC_LEVELS[mcw.level];ret
 
 /* ----- pedido à IA e leitura da resposta ----- */
 function mcPrompt(qs){const[,, a,b]=MC_LEVELS[mcw.gen?.level||mcw.level],cut=(x,n)=>String(x||'').replace(/\s+/g,' ').slice(0,n);
- return`Você é um professor de medicina experiente, que prepara alunos para provas de residência no Brasil. Vai transformar questões comentadas em flashcards Anki.
+ return`Você é um professor de medicina especialista em preparação para provas de residência no Brasil. Sua função é analisar questões comentadas de um banco de questões e transformá-las em flashcards estilo Anki de alta qualidade conceitual e visual.
 
-META: um aluno que estude só os seus cards deve entender o assunto de cada questão a ponto de explicá-lo a um colega e de acertar, meses depois, uma questão DIFERENTE sobre o mesmo tema. Card que só faz repetir um nome, um número ou o gabarito não cumpre a meta. A questão é o ponto de partida; o assunto é o alvo.
+OBJETIVO PEDAGÓGICO
+O aluno já pratica raciocínio clínico resolvendo as questões do banco. A função dos flashcards NÃO é simular casos clínicos, mas sim consolidar os conceitos, mecanismos, critérios e detalhes técnicos indispensáveis para resolver aquela questão com segurança — além de expandir os pontos-chave do mesmo tema que costumam ser cobrados sob outros ângulos.
 
-ETAPA 1 — MAPEIE antes de escrever. Para cada questão, identifique:
-(a) o conceito central que ela testa;
-(b) o mecanismo (fisiopatologia, anatomia, farmacologia ou lógica da conduta) que torna a resposta correta;
-(c) por que cada alternativa errada é errada, e em que cenário ela seria a certa;
-(d) os diagnósticos, condutas ou estruturas que se confundem com a resposta, e o dado que os separa;
-(e) como a banca poderia cobrar o mesmo tema de outro modo.
-Registre isso em "mapa", uma linha densa por questão. Os cards devem cobrir o mapa.
+ETAPA 1 — MAPEAMENTO CONCEITUAL (campo "mapa")
+Antes de criar os cards, analise cada questão e sua resolução, registrando uma linha densa por questão em "mapa":
+1. Conceitos-núcleo exigidos para acertar a questão sem dúvida.
+2. Mecanismos subjacentes (fisiopatologia, farmacologia, anatomia ou racional da conduta) presentes na resolução e no conhecimento médico consolidado.
+3. Pontos de expansão: critérios, exceções, contraindicações, valores ou diagnósticos/condutas diferenciais do mesmo assunto que outra banca poderia cobrar.
+4. Padronização de headers ("subtopico"): defina poucos subtópicos claros e bem organizados para agrupar os cards por assunto (ex.: "Farmacologia dos Anestésicos Locais", "Técnica de Sutura em Face"), evitando criar um título diferente para cada card.
 
-ETAPA 2 — ESCREVA de ${a} a ${b} cards por questão, cada um sobre um ponto diferente. Entre eles, obrigatoriamente:
-- um de MECANISMO (por quê? como isso leva àquilo?);
-- um de APLICAÇÃO: minicaso novo, com os dados necessários para decidir, ou "o que muda se...";
-- um de DISCRIMINAÇÃO: o que separa a resposta do seu principal concorrente.
-Os demais: critérios, classificações, números, exceções e armadilhas que de fato caem. Se o número pedido não bastar para o que é essencial, ultrapasse; se o tema for estreito, aprofunde o mecanismo em vez de criar trivialidades.
+ETAPA 2 — CRIAÇÃO DOS FLASHCARDS (${a} a ${b} cards por questão)
+- Cada card deve explorar um ângulo diferente do mapa, sem redundância entre cards do mesmo lote.
+- PROIBIDO criar casos clínicos fictícios ("Paciente de X anos chega com..."). Vá direto ao conceito, mecanismo, critério ou relação técnica.
+- PROIBIDO usar verdadeiro ou falso. Use exclusivamente "basic" e "cloze".
 
-FRENTE
-- Uma pergunta precisa, que exija recordar ou raciocinar e tenha uma resposta defensável.
-- Autossuficiente: nunca cite "a questão", "o caso acima" ou letras de alternativas.
-- Não entregue a resposta no enunciado. Evite "O que é X?", perguntas de sim/não e "cite todas as características de X".
-- Lista longa vira vários cards, ou um card que pede o critério que organiza a lista.
+ESCOLHA DO TIPO DE CARD ("basic" vs. "cloze")
+- Use "cloze" quando o foco for fixar informações pontuais, fórmulas, valores de referência, doses máximas, classificações, estruturas anatômicas ou condições específicas dentro de uma frase rica em contexto (ex.: "A dose máxima de lidocaína sem vasoconstritor é de {{c1::5 mg/kg}}, enquanto com vasoconstritor sobe para {{c2::7 mg/kg}} devido à redução da absorção sistêmica.").
+  * No "cloze", o campo "verso" NUNCA fica vazio: ele traz a explicação completa do porquê daquele dado e suas implicações práticas.
+- Use "basic" para compreensão profunda, mecanismos, relações de causa e efeito, justificativas de conduta e diferenciação entre conceitos.
+  * Evite perguntas rasas de definição ("O que é X?" ou "Qual o valor de X?"). Prefira perguntas que testem entendimento real (ex.: "Por que a presença de inflamação ou abscesso reduz a eficácia dos anestésicos locais?", "Qual o racional farmacológico para associar epinefrina à lidocaína e em quais locais essa associação deve ser evitada?").
 
-VERSO — é onde o aluno aprende. Estrutura:
-1. A resposta em <b>negrito</b>, na primeira linha: curta, é o que o aluno precisa ter lembrado.
-2. <p><b>Por quê:</b> a cadeia causal completa, passo a passo, sem saltos.</p>
-3. Um ou dois blocos, conforme o que ensinar mais: <p><b>Não confunda:</b> ...</p>, <p><b>Na prova:</b> a pista ou a pegadinha típica</p>, <p><b>Se mudasse:</b> ...</p>
-Em geral, 60 a 150 palavras. Cada frase deve acrescentar informação: nada de reafirmar a resposta, elogiar o tema ou escrever "é importante lembrar". Explicações como "pois é o padrão-ouro" ou "por ser mais comum" não explicam: diga o que o torna padrão-ouro ou mais comum.
+ESTRUTURA DO VERSO (o app monta o layout; você só preenche os campos)
+- "resposta" (SOMENTE em cards "basic"): a resposta do cartão, clara e objetiva, em 1 ou 2 frases curtas (ou uma sequência curta, ex.: "I → II → III"). Texto simples, podendo usar <br> e <b>. Em cards "cloze", NÃO inclua este campo: a resposta já aparece na própria frase.
+- "verso" (todos os cards): a explicação. NÃO escreva o título "Explicação:" (o app já o coloca) e NÃO repita a resposta no começo.
+- "pontochave" (todos os cards): 1 a 3 frases sobre COMO essa informação é cobrada no ENAMED: o tipo de raciocínio exigido, o ângulo mais provável da pergunta e a pegadinha ou distrator comum. NÃO invente estatísticas, anos, números de questões nem afirme que o tema já caiu na prova, a menos que isso conste nos dados fornecidos. Texto simples, sem o título "Ponto-chave:" (o app já o coloca).
 
-EXEMPLO
-Ruim — frente: "Qual hérnia é lateral aos vasos epigástricos?" verso: "Indireta."
-Bom — frente: "Homem de 22 anos tem abaulamento inguinal que desce até o escroto. Na cirurgia, o saco sai lateralmente aos vasos epigástricos inferiores. Que hérnia é e qual a origem do defeito?"
-verso: "<b>Inguinal indireta, por persistência do conduto peritoniovaginal.</b><p><b>Por quê:</b> o testículo desce pelo canal inguinal levando um prolongamento do peritônio, que normalmente se oblitera. Se permanece pérvio, há um trajeto pronto para o conteúdo abdominal entrar pelo anel inguinal profundo, que é lateral aos vasos epigástricos, e seguir o funículo até o escroto.</p><p><b>Não confunda:</b> a direta é medial aos vasos, no triângulo de Hesselbach, por fraqueza adquirida da fáscia transversal; tende a surgir em homens mais velhos e raramente chega ao escroto.</p>"
+VARIABILIDADE E ORGANIZAÇÃO VISUAL DA EXPLICAÇÃO (campo "verso")
+- Cada assunto pede uma apresentação diferente: NÃO engesse todos os cards com rótulos repetitivos como "Por quê:", "Na prova:" ou "Não confunda:". Varie a estrutura de acordo com o conteúdo:
+  * Mecanismos e fisiopatologia: explicação fluida e bem conectada.
+  * Critérios, contraindicações ou etapas: lista com marcadores (<ul><li>) bem escaneável.
+  * Comparação direta entre dois fármacos, técnicas ou condições: tabela compacta de 2 colunas com células curtas.
+- Baseie-se fortemente na resolução comentada fornecida, enriquecendo-a com precisão técnica para que o verso seja completo, didático e claro de ler.
+- REGRAS ESTRITAS DE HTML (para não quebrar o layout):
+  * Envolva TODO o conteúdo do "verso" dentro de uma única tag <div>...</div>. Nunca deixe tags soltas na raiz do verso.
+  * Use apenas: <div>, <p>, <b>, <br>, <ul>, <li>, <table>, <tr>, <th>, <td>.
+  * Se usar <table>, limite rigorosamente a 2 colunas e textos curtos por célula (se houver muito texto, use <ul><li> no lugar).
+  * Proibido Markdown (**, ##, -), atributos HTML (style, class) ou aspas duplas dentro das strings JSON (use aspas simples quando precisar citar algo).
+  * Idioma: Português.
 
-FIDELIDADE
-- Parta do enunciado e do comentário; complete com conhecimento médico consolidado quando o comentário for raso ou ausente.
-- Não invente números, doses, critérios ou diretrizes. Sem certeza de um dado, deixe-o fora.
-- Se o comentário ou o gabarito contrariar o consenso atual, ensine o consenso e avise no verso.
+REVISÃO FINAL ANTES DE GERAR O JSON
+1. A pergunta é 100% autossuficiente (sem citar "a questão", "o enunciado" ou "a alternativa")?
+2. Algum card virou caso clínico ou "O que é X?" superficial? Reescreva.
+3. Todo "verso" começa com <div> e termina com </div>, sem tabelas largas? Todo card tem "pontochave" e todo card "basic" tem "resposta"?
+4. A última questão recebeu exatamente o mesmo nível de profundidade e cuidado que a primeira?
 
-FORMATO
-- "basic" é o padrão. "cloze" só para termos, valores ou sequências em frase que dê contexto; a frente tem lacunas {{c1::termo}} e o "verso" traz a explicação (não o deixe vazio). "vf" no máximo um por questão, só para pegadinha real; a frente é a afirmação, "verdadeiro" é true ou false e o verso explica.
-- Use <ul><li> ou <table> quando compararem melhor que o texto. HTML simples, sem atributos e sem markdown. Português.
-
-REVISÃO FINAL: antes de responder, reescreva todo card que (1) se resolva por decoreba de uma palavra sem ensinar nada no verso, (2) tenha explicação que só repete a resposta, (3) só faça sentido para quem leu a questão ou (4) duplique outro. Não encurte os últimos cards: a última questão merece o mesmo cuidado da primeira. Se não couber tudo em uma resposta, entregue menos questões completas, sem empobrecer nenhuma, mantendo o JSON válido.
-
-Responda SOMENTE com um bloco de código JSON, neste formato:
-{"mapa":["Q1: ...","Q2: ..."],"cards":[{"questao":1,"tipo":"basic","subtopico":"Hérnia Inguinal","frente":"...","verso":"..."},{"questao":1,"tipo":"cloze","subtopico":"...","frente":"A fáscia de {{c1::Scarpa}}...","verso":"..."},{"questao":2,"tipo":"vf","subtopico":"...","frente":"...","verdadeiro":false,"verso":"..."}]}
-Nas strings, use aspas simples no lugar de aspas duplas.
+Responda SOMENTE com um bloco de código JSON válido neste formato:
+{"mapa":["Q1: ...","Q2: ..."],"cards":[{"questao":1,"tipo":"cloze","subtopico":"Nome do Tópico","frente":"Texto com {{c1::lacuna}} contextualizada.","verso":"<div><p>Desenvolvimento completo e claro...</p></div>","pontochave":"Como o ENAMED cobra essa informação."},{"questao":1,"tipo":"basic","subtopico":"Nome do Tópico","frente":"Pergunta conceitual ou de mecanismo?","resposta":"Resposta direta e clara.","verso":"<div><p>Explicação detalhada do mecanismo e pontos adicionais relevantes sobre o tema.</p></div>","pontochave":"Como o ENAMED cobra essa informação."}]}
 
 QUESTÕES
 
@@ -1559,10 +1568,11 @@ Gabarito: ${q.g||'não informado'}
 Comentário: ${cut(q.com,8000)||'sem comentário'}`).join('\n\n')}
 function mcRead(text,qs){const i=text.indexOf('{'),j=text.lastIndexOf('}');let data;
  data=lerJSON(text);
- const out=[];for(const c of data.cards||[]){const q=qs[c.questao-1];let type=['basic','cloze','vf'].includes(c.tipo)?c.tipo:'basic';const front=clean_(c.frente).trim(),back=clean_(c.verso).trim();
+ const out=[];for(const c of data.cards||[]){if(c.tipo==='vf')continue;const q=qs[c.questao-1];let type=c.tipo==='cloze'?'cloze':'basic';const front=clean_(c.frente).trim(),back=clean_(c.verso).trim(),point=clean_(c.pontochave).trim();
   if(type==='cloze'&&!/\{\{c[1-9]\d*::/.test(front))type='basic';
-  if(!q||!front||type==='basic'&&!back||type==='vf'&&typeof c.verdadeiro!=='boolean')continue;
-  out.push({type,front,back,q:q.k,theme:q.topic,sub:String(c.subtopico||q.sub||'').slice(0,60),...(type==='vf'&&{truth:c.verdadeiro})})}
+  const answer=type==='basic'?clean_(c.resposta).trim():'';
+  if(!q||!front||type==='basic'&&!back&&!answer)continue;
+  out.push({type,front,back,answer,point,q:q.k,theme:q.topic,sub:String(c.subtopico||q.sub||'').slice(0,60)})}
  if(!out.length)throw Error('Não reconheci nenhum flashcard na resposta.');return out}
 const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 function mcAdd(deckId,cards,used){const d=S.decks.find(x=>x.id===deckId);if(!d)return false;
@@ -1577,8 +1587,8 @@ const mcConfig=id=>{const x=S.decks.find(d=>d.id===id);return mcDialog(`<h3>Ajus
  async(v,d)=>{if(v==='ok'){x.name=d.querySelector('#mn').value.trim()||x.name;const num=(s,f)=>{const n=parseInt(d.querySelector(s).value);return n>=0?n:f};x.newPerDay=num('#mnd',x.newPerDay);x.revPerDay=num('#mrd',x.revPerDay)}
   else if(v==='del'&&await ask(`Excluir o baralho "${x.name}" e o progresso dos cards?`)){for(const c of cardsOf(x))delete S.srs[c.key];S.decks.splice(S.decks.indexOf(x),1);if(view==='deck')view=back.pop()||'cards'}})};
 const mcFind=nid=>{for(const d of S.decks){const n=d.notes.find(x=>x.id===nid);if(n)return[d,n]}return[]};
-function mcEdit(nid){const[,n]=mcFind(nid);if(!n)return;return mcDialog(`<h3>Editar card</h3><div class="stack"><label class="mut">Frente<textarea id="ef">${esc(n.front)}</textarea></label><label class="mut">Verso<textarea id="eb">${esc(n.back)}</textarea></label></div><div class="dfoot" style="margin-top:14px"><button value="">Cancelar</button><button class="p" value="ok">Salvar</button></div>`,
- (v,d)=>{const f=clean_(d.querySelector('#ef').value).trim();if(!f)return;if(n.type==='cloze'&&!/\{\{c[1-9]\d*::/.test(f))return void setTimeout(()=>tell('Um card cloze precisa de ao menos uma lacuna {{c1::...}}.'),0);n.front=f;n.back=clean_(d.querySelector('#eb').value).trim()})}
+function mcEdit(nid){const[,n]=mcFind(nid);if(!n)return;return mcDialog(`<h3>Editar card</h3><div class="stack"><label class="mut">Frente<textarea id="ef">${esc(n.front)}</textarea></label>${n.type==='cloze'?'':`<label class="mut">Resposta<textarea id="ea">${esc(n.answer||'')}</textarea></label>`}<label class="mut">Explicação<textarea id="eb">${esc(n.back)}</textarea></label><label class="mut">Ponto-chave<textarea id="ep">${esc(n.point||'')}</textarea></label></div><div class="dfoot" style="margin-top:14px"><button value="">Cancelar</button><button class="p" value="ok">Salvar</button></div>`,
+ (v,d)=>{const f=clean_(d.querySelector('#ef').value).trim();if(!f)return;if(n.type==='cloze'&&!/\{\{c[1-9]\d*::/.test(f))return void setTimeout(()=>tell('Um card cloze precisa de ao menos uma lacuna {{c1::...}}.'),0);n.front=f;n.back=clean_(d.querySelector('#eb').value).trim();const a=d.querySelector('#ea');if(a)n.answer=clean_(a.value).trim();n.point=clean_(d.querySelector('#ep').value).trim()})}
 async function mcRemove(nid){const[d,n]=mcFind(nid);if(!n||!await ask('Excluir este card?'+(ords(n).length>1?' Todas as lacunas dele saem junto.':'')))return;
  for(const o of ords(n))delete S.srs[o?n.id+'#'+o:n.id];d.notes.splice(d.notes.indexOf(n),1);if(mcs){mcs.shown=false;mcs.key=null}}
 
@@ -1677,7 +1687,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
  if(a==='back'&&view==='study'&&wiz.open&&!cur){e.stopPropagation();wiz.open=false;draw()}
  if(a==='agrid'){S.areaList=!S.areaList;save();draw()}},true);
 const tut=(p)=>`<details class="tut"><summary>Tutorial</summary><ol>${p.map(x=>`<li>${x}</li>`).join('')}</ol></details>`;
-syncCard=(o=>()=>o()+tut(['No GitHub, crie um repositório <b>privado</b> só para os dados.','Em Settings → Developer settings → Fine-grained tokens, gere um token só para esse repositório, com permissão Contents: Read and write.','Cole o repositório e o token aqui. Repita nos outros aparelhos.']))(syncCard);
+syncCard=(o=>()=>o()+(sy?'':tut(['No GitHub, crie um repositório <b>privado</b> só para os dados.','Em Settings → Developer settings → Fine-grained tokens, gere um token só para esse repositório, com permissão Contents: Read and write.','Cole o repositório e o token aqui. Repita nos outros aparelhos.'])))(syncCard);
 
 
 /* ---- ícones e estatísticas ---- */
@@ -1709,7 +1719,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
 }}
 {const c=V.cards.bind(V);V.cards=()=>{const html=c();if(!S.lists.length||mcw.open||mcMan)return html;
  const has=mcHas(),n=all().filter(q=>S.seen[q.k]===day()&&!has.has(q.k)).length;
- return html.replace('</header>',`</header><button class="wide quick" data-a="mctoday" ${n?'':'disabled'}>${svg('<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>').replace('<svg','<svg class="ic"')} Criar flashcards das questões de hoje (${n})</button>`)}}
+ return html.replace('</header>',`</header><button class="wide quick" data-a="mctoday" ${n?'':'disabled'}>Criar flashcards das questões de hoje (${n})</button>`)}}
 {const st=V.stats;V.stats=()=>'<header><h1>Estatísticas</h1></header>'+st().replace('<header><h1>Estatísticas</h1></header>','').replace('class="seg"','class="seg s2"')}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const{a,v}=b.dataset;
  if(a==='go'&&v==='cards')mcw.open=false;
@@ -1857,6 +1867,15 @@ if(db)draw()}
 #reels .rv-frame{top:12px;bottom:12px;width:calc((100cqh - 24px)*9/16);left:calc(50% - (100cqh - 24px)*9/32);right:auto;border-radius:10px;border:1px solid #333}
 #reels .rv-side{right:auto;left:calc(50% + (100cqh - 24px)*9/32 + 16px)}}
 @media(hover:none),(max-width:699px){#reels .rv-arrows{display:none}}
+#reels .rv-lock{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;background:#0009;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#reels .rv-lock span{width:88px;height:88px;border-radius:50%;background:#ffffff26;display:grid;place-items:center;margin-bottom:22px}
+#reels .rv-lock span svg{width:46px;height:46px}
+#reels .rv-lock h2{margin:0;font-size:1.85rem;line-height:1.15;color:#fff}
+#reels .rv-lock p{margin:16px 0 30px;font-size:1.15rem;color:#fffb}
+#reels .rv-lock button{width:min(280px,100%);min-height:54px;border-radius:999px;background:#f2f2f2;color:#111;font-weight:700;font-size:1.05rem}
+#app .syops+.link{display:block;margin:18px auto 4px}
+/* travado: a tela inteira do reels fica atrás do desfoque */
+#reels.locked .rv-arrows{display:none}
 #reels [hidden]{display:none!important}
 /* sete itens no menu do celular: rótulos sem corte */
 @media(max-width:440px){body:not(.focus) nav{padding-left:0;padding-right:0}body:not(.focus) nav button{padding-left:0;padding-right:0;border-width:0}body:not(.focus) nav button span{font-size:9.5px!important;letter-spacing:-.02em}}
@@ -1885,6 +1904,7 @@ root.innerHTML=`<div class="rv-frame"><div class="rv-stage" aria-label="Vídeo. 
 <div class="rv-top"><button data-r="back" aria-label="Voltar aos salvos" hidden>${ic('<path d="m15 5-7 7 7 7"/>')}</button><b>Reels</b><button data-r="mute"></button></div>
 <div class="rv-sheet" hidden><header><b>Comentários</b><button data-r="close" aria-label="Fechar">✕</button></header><div class="rv-list"></div><div class="rv-write"><input maxlength="500" placeholder="Adicione um comentário…" aria-label="Comentário"><button class="p" data-r="post">Publicar</button></div></div></div>
 <div class="rv-side"><button data-r="like" aria-label="Curtir">${ic(ICON.heart)}<small></small></button><button data-r="comment" aria-label="Comentar">${ic(ICON.comment)}<small></small></button><button data-r="save" aria-label="Salvar">${ic(ICON.save)}</button><div class="rv-more"><button data-r="menu" aria-label="Mais opções">${ic(ICON.more)}</button><div class="rv-menu" hidden><button data-r="reset">Zerar vistos</button><button data-r="fotos">Diagnóstico das fotos</button></div></div></div>
+<div class="rv-lock" role="dialog" aria-labelledby="rv-lock-t" hidden><span>${ic('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><path d="M12 16h.01" stroke-width="3"/>')}</span><h2 id="rv-lock-t">Quer continuar<br>assistindo?</h2><p>Faça sua tarefa de hoje!</p><button data-a="daily" data-v="">Fazer minha tarefa</button></div>
 <div class="rv-arrows"><button data-r="prev" aria-label="Vídeo anterior">${ic(ICON.up)}</button><button data-r="next" aria-label="Próximo vídeo">${ic(ICON.down)}</button></div>
 <input type="file" id="reels-in" webkitdirectory multiple hidden>`;
 document.body.append(root);
@@ -1952,6 +1972,17 @@ function aprender(e){const k=e?.it.chave,dur=e?.v?.duration;if(!k||e.pontuado||!
  let n=parte>=1.5?2:parte>=.9?1:t<2?-1:parte-.5;
  if(liked.has(e.id))n+=2;if(saved.has(e.id))n+=2.5;if(notes[e.id]?.length)n+=1.5;
  gosto[k]=Math.max(-6,Math.min(10,(gosto[k]||0)*.9+n));keep('reelsGosto',gosto)}
+
+/* limite diário: com a tarefa do dia pendente, só LIMITE vídeos diferentes; cumprida a tarefa, sem limite */
+const LIMITE=10;
+const hoje=()=>{const h=load('reelsDay',null);return h?.d===day()?h:{d:day(),ids:[]}};
+const pendente=()=>task().pend.length>0||mcSum().pend>0;
+const barrado=e=>{if(!e)return false;const h=hoje();return!h.ids.includes(e.id)&&h.ids.length>=LIMITE&&pendente()};
+const contar=e=>{const h=hoje();if(!h.ids.includes(e.id)){h.ids.push(e.id);keep('reelsDay',h)}};
+function cadeado(on){const box=q_('.rv-lock');box.hidden=!on;root.classList.toggle('locked',on);
+ if(!on)return;q_('.rv-menu').hidden=q_('.rv-sheet').hidden=true;
+ /* leva direto ao que falta: questões primeiro, depois flashcards */
+ q_('.rv-lock button').dataset.a=task().pend.length?'daily':'mcstudy'}
 
 /* sorteia (roleta) até haver AHEAD vídeos prontos depois do atual */
 async function fill(){if(filling||feed)return;filling=true;const g=gen;
@@ -2029,7 +2060,7 @@ function make(e){const s=document.createElement('div');s.className='rv-slide';co
  v.playsInline=true;v.loop=true;v.preload='auto';v.muted=true;v.disableRemotePlayback=true;
  e.url=e.link||URL.createObjectURL(e.file);e.el=s;e.v=v;
  v.onerror=()=>fail(e);v.onloadedmetadata=()=>{if(!v.videoWidth)fail(e);else shape(v)};
- v.onplaying=()=>{if(queue[idx]===e)mark(e)};
+ v.onplaying=()=>{if(queue[idx]!==e)return;if(barrado(e))return v.pause();if(shown)contar(e);mark(e)};
  v.ontimeupdate=()=>{const d=v.currentTime-e.t;e.t=v.currentTime;if(queue[idx]===e&&d>0&&d<1.5)e.visto=(e.visto||0)+d};
  v.src=e.url;s.append(v);stage.append(s)}
 function drop(e){if(!e.el)return;e.v.onerror=e.v.onplaying=e.v.onloadedmetadata=null;e.v.pause();e.v.removeAttribute('src');e.v.load();if(!e.link)URL.revokeObjectURL(e.url);e.el.remove();e.el=e.v=e.url=null}
@@ -2072,16 +2103,18 @@ function render(error=falha){
 
 function play(){const e=queue[idx];
  queue.forEach(x=>{if(x.v&&x!==e){x.v.pause();x.v.muted=true}});
- pauseIcon.hidden=!(shown&&e&&paused);
+ const trava=shown&&barrado(e);cadeado(trava);
+ pauseIcon.hidden=!(shown&&e&&paused&&!trava);
  if(!e?.v)return;
+ if(trava){e.v.muted=true;return e.v.pause()}
  if(!shown||paused||document.hidden||$('#dlg').open)return e.v.pause();
- e.v.muted=muted;if(!e.v.paused)return mark(e);
+ e.v.muted=muted;if(!e.v.paused){contar(e);return mark(e)}
  e.v.play().catch(err=>{if(err.name!=='NotAllowedError'||queue[idx]!==e)return;
   /* sem toque prévio o navegador só libera vídeo mudo */
   muted=true;e.v.muted=true;e.v.play().catch(()=>{paused=true;pauseIcon.hidden=false});render()})}
 
-function go(d){q_('.rv-menu').hidden=q_('.rv-sheet').hidden=true;q_('.rv-write input').value='';clearTimeout(tapTimer);tapTimer=0;const n=idx+d,max=queue.length-(endSlide?0:1);if(n<0||n>max){place();return}
- const old=queue[idx],nxt=queue[n];if(!feed)aprender(old);if(old?.v)old.v.pause();
+function go(d){q_('.rv-menu').hidden=q_('.rv-sheet').hidden=true;q_('.rv-write input').value='';clearTimeout(tapTimer);tapTimer=0;const n=idx+d,max=queue.length-(endSlide?0:1);if(n<0||n>max||d>0&&barrado(queue[idx])){place();return}
+ const old=queue[idx],nxt=queue[n];if(!feed&&!barrado(old))aprender(old);if(old?.v)old.v.pause();
  idx=n;paused=false;bar.style.transform='scaleX(0)';
  if(nxt?.v&&nxt.v.currentTime)nxt.v.currentTime=0;
  render();fill()}
