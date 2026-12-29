@@ -1,0 +1,17 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Teste Gemini</title>
+<pre id="o" style="white-space:pre-wrap;word-break:break-word;font-size:15px">Testando…</pre>
+<script>
+const KEY='AQ.Ab8RN6KUv0SYVh8fss-cMPL0b2It_c2HEnLuylhMyD6mZZCOHw',B='https://generativelanguage.googleapis.com/v1beta/models',o=document.getElementById('o');
+const body=JSON.stringify({contents:[{parts:[{text:'Diga ok'}]}]}),J={'Content-Type':'application/json'};
+async function t(nome,url,opt){try{const r=await fetch(url,opt),j=await r.json().catch(()=>({}));
+  o.textContent+=`\n\n${nome}: ${r.status}`+(r.ok?' OK':`\n${j.error?.message||''}\nmotivo: ${j.error?.details?.find(d=>d.reason)?.reason||j.error?.status||'-'}`)}
+ catch(e){o.textContent+=`\n\n${nome}: falha de rede (${e.message})`}}
+(async()=>{o.textContent='Resultado';
+ await t('A. listar modelos',`${B}?pageSize=2&key=${KEY}`);
+ for(const m of['gemini-3.8-flash','gemini-3.5-flash-lite']){
+  await t(`B. gerar, chave na URL (${m})`,`${B}/${m}:generateContent?key=${KEY}`,{method:'POST',headers:J,body});
+  await t(`C. gerar, chave no cabeçalho (${m})`,`${B}/${m}:generateContent`,{method:'POST',headers:{...J,'x-goog-api-key':KEY},body})}
+ try{const s=await(await fetch('index.html',{cache:'no-store'})).text();
+  o.textContent+=`\n\nD. index.html publicado: ${s.includes(KEY)?'tem esta chave':'NÃO tem esta chave'}; ${s.includes('generateContent?key=')?'versão nova':'versão ANTIGA'}`}
+ catch{o.textContent+='\n\nD. index.html: não verificado (abra esta página no site publicado)'}})();
+</script></html>
