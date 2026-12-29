@@ -1516,7 +1516,7 @@ function mcNewDeck(qs){const ts=[...new Set(qs.map(q=>q.topic))],d={id:rid(),nam
 
 /* ----- Gemini: geração automática ----- */
 /* COLE ENTRE AS ASPAS o endereço do Worker (a chave fica guardada nele, nunca aqui) */
-const GEMINI_PROXY='';
+const GEMINI_PROXY='https://medquest-gemini.diogosousaconta0001.workers.dev/';
 const GEMINI_MODELS=['gemini-3.8-flash','gemini-3.5-flash-lite'];
 let mcGen=null; /* geração em andamento */
 const mcRedraw=()=>{if(view==='cards'||view==='home')syDraw()};
