@@ -1,5 +1,6 @@
 /* rede primeiro (recebe atualizações); sem internet, usa a cópia guardada. Não toca nas chamadas ao GitHub. */
-const C='medquest-v35',F=['./','index.html','manifest.json','icon-192.png','icon-512.png','icon-maskable.png'];
+const C='medquest-v48',F=['./','index.html','manifest.json','icon-192.png','icon-512.png','icon-maskable.png',
+ 'cena/cena.js','cena/img/sala_amanhecer_desk.webp','cena/img/sala_dia_desk.webp','cena/img/sala_entardecer_desk.webp','cena/img/sala_noite_desk.webp','cena/integracao.js','cena/img/casual_1.webp','cena/img/casual_2.webp','cena/img/ceu_amanhecer.webp','cena/img/ceu_dia.webp','cena/img/ceu_entardecer.webp','cena/img/ceu_noite.webp','cena/img/chuva.webp','cena/img/gato.webp','cena/img/neve.webp','cena/img/pijama_1.webp','cena/img/pijama_2.webp','cena/img/planta_bom.webp','cena/img/planta_medio.webp','cena/img/planta_ruim.webp','cena/img/sala_amanhecer.webp','cena/img/sala_dia.webp','cena/img/sala_entardecer.webp','cena/img/sala_noite.webp'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('medquest')&&n!==C).map(n=>caches.delete(n)))).then(()=>clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
