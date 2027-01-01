@@ -1,0 +1,21 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Teste da cena</title>
+<style>body{margin:0 auto;max-width:960px;padding:16px;background:#121526;color:#eee;font:15px system-ui}label{display:inline-block;margin:10px 16px 0 0}</style>
+<div id="lugar"></div>
+<label>Hora <select id="hora"></select></label>
+<label>Planta <select id="planta"><option value="">automática</option><option value="ruim">ruim</option><option value="medio">médio</option><option value="bom">bom</option></select></label>
+<label>Clima (só à noite) <select id="clima"><option value="auto">automático</option><option value="">limpo</option><option>chuva</option><option>neve</option></select></label>
+<script src="cena.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const cena = CenaMedQuest.criar({ base: 'img/' });
+$('lugar').append(cena.el);
+$('hora').add(new Option('agora', ''));
+for (let h = 0; h < 24; h++) $('hora').add(new Option(h + 'h', h));
+document.onchange = () => {
+  const o = {};
+  if ($('hora').value) o.hora = +$('hora').value;
+  if ($('planta').value) o.planta = $('planta').value;
+  if ($('clima').value !== 'auto') o.clima = $('clima').value || null;
+  cena.forcar(o);
+};
+</script></html>
